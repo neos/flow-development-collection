@@ -80,6 +80,13 @@ class ResourceTypeConverter extends AbstractTypeConverter
     const CONFIGURATION_COLLECTION_NAME = 'collectionName';
 
     /**
+     * Allow overriding the default collection name with the "__collectionName" property in the source array, {@see getCollectionName}
+     *
+     * @var string
+     */
+    const CONFIGURATION_ALLOW_COLLECTION_OVERRIDE = 'allowCollectionOverride';
+
+    /**
      * @var array<string>
      */
     protected $sourceTypes = ['string', 'array', UploadedFileInterface::class];
@@ -252,7 +259,7 @@ class ResourceTypeConverter extends AbstractTypeConverter
             $resource = $this->resourceManager->getResourceBySha1($hash);
         }
         if ($resource === null) {
-            $collectionName = $source['collectionName'] ?? $this->getCollectionName($source, $configuration);
+            $collectionName = $this->getCollectionName($source, $configuration);
             if (isset($source['data']) && isset($source['filename'])) {
                 $resource = $this->resourceManager->importResourceFromContent(base64_decode($source['data']), $source['filename'], $collectionName, $givenResourceIdentity);
             } elseif ($hash !== null) {
@@ -340,16 +347,17 @@ class ResourceTypeConverter extends AbstractTypeConverter
         if ($configuration === null) {
             return ResourceManager::DEFAULT_PERSISTENT_COLLECTION_NAME;
         }
-        $collectionName = $configuration->getConfigurationValue(ResourceTypeConverter::class, self::CONFIGURATION_COLLECTION_NAME) ?: ResourceManager::DEFAULT_PERSISTENT_COLLECTION_NAME;
+        $configuredCollectionName = $configuration->getConfigurationValue(self::class, self::CONFIGURATION_COLLECTION_NAME);
+        $collectionName = $configuredCollectionName ?: ResourceManager::DEFAULT_PERSISTENT_COLLECTION_NAME;
+        if (!$configuredCollectionName || $configuration->getConfigurationValue(self::class, self::CONFIGURATION_ALLOW_COLLECTION_OVERRIDE) === true) {
+            if ($source instanceof FlowUploadedFile && $source->getCollectionName() !== null) {
+                $collectionName = $source->getCollectionName();
+            }
 
-        if ($source instanceof FlowUploadedFile && $source->getCollectionName() !== null) {
-            $collectionName = $source->getCollectionName();
+            if (is_array($source) && isset($source['__collectionName']) && $source['__collectionName'] !== '') {
+                $collectionName = $source['__collectionName'];
+            }
         }
-
-        if (is_array($source) && isset($source['__collectionName']) && $source['__collectionName'] !== '') {
-            $collectionName = $source['__collectionName'];
-        }
-
         if ($this->resourceManager->getCollection($collectionName) === null) {
             throw new InvalidPropertyMappingConfigurationException(sprintf('The selected resource collection named "%s" does not exist, a resource could not be imported.', $collectionName), 1416687475);
         }
