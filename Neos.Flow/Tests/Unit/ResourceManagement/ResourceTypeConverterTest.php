@@ -246,13 +246,16 @@ class ResourceTypeConverterTest extends UnitTestCase
     /**
      * @test
      */
-    public function convertFromIgnoresCollectionNameKeyInSource()
+    public function convertFromThrowsExceptionIfCollectionNameKeyInSourceDoesNotMatchConfiguredCollection()
     {
         $mockConfiguration = $this->getMockBuilder(PropertyMappingConfigurationInterface::class)->getMock();
         $mockConfiguration->method('getConfigurationValue')->willReturnMap([
             [ResourceTypeConverter::class, ResourceTypeConverter::CONFIGURATION_COLLECTION_NAME, 'configured'],
         ]);
-        $this->mockResourceManager->expects(self::once())->method('importResourceFromContent')->with('content', 'test.png', 'configured')->willReturn(new PersistentResource());
+        $this->mockResourceManager->expects(self::never())->method('importResourceFromContent');
+
+        $this->expectException(InvalidPropertyMappingConfigurationException::class);
+        $this->expectExceptionCode(1794922042);
 
         $this->resourceTypeConverter->convertFrom(['data' => base64_encode('content'), 'filename' => 'test.png', 'collectionName' => 'fromSource'], PersistentResource::class, [], $mockConfiguration);
     }
@@ -260,10 +263,10 @@ class ResourceTypeConverterTest extends UnitTestCase
     /**
      * @test
      */
-    public function convertFromIgnoresCollectionNameKeyInSourceIfNoCollectionIsConfigured()
+    public function convertFromUsesCollectionNameKeyFromSourceIfNoCollectionIsConfigured()
     {
         $mockConfiguration = $this->getMockBuilder(PropertyMappingConfigurationInterface::class)->getMock();
-        $this->mockResourceManager->expects(self::once())->method('importResourceFromContent')->with('content', 'test.png', ResourceManager::DEFAULT_PERSISTENT_COLLECTION_NAME)->willReturn(new PersistentResource());
+        $this->mockResourceManager->expects(self::once())->method('importResourceFromContent')->with('content', 'test.png', 'fromSource')->willReturn(new PersistentResource());
 
         $this->resourceTypeConverter->convertFrom(['data' => base64_encode('content'), 'filename' => 'test.png', 'collectionName' => 'fromSource'], PersistentResource::class, [], $mockConfiguration);
     }
@@ -307,7 +310,24 @@ class ResourceTypeConverterTest extends UnitTestCase
     /**
      * @test
      */
-    public function convertFromIgnoresCollectionNameFromSourceIfCollectionIsConfiguredAndOverrideIsNotAllowed()
+    public function convertFromThrowsExceptionIfCollectionNameFromSourceDoesNotMatchConfiguredCollectionAndOverrideIsNotAllowed()
+    {
+        $mockConfiguration = $this->getMockBuilder(PropertyMappingConfigurationInterface::class)->getMock();
+        $mockConfiguration->method('getConfigurationValue')->willReturnMap([
+            [ResourceTypeConverter::class, ResourceTypeConverter::CONFIGURATION_COLLECTION_NAME, 'configured'],
+        ]);
+        $this->mockResourceManager->expects(self::never())->method('importResourceFromContent');
+
+        $this->expectException(InvalidPropertyMappingConfigurationException::class);
+        $this->expectExceptionCode(1794922042);
+
+        $this->resourceTypeConverter->convertFrom(['data' => base64_encode('content'), 'filename' => 'test.png', '__collectionName' => 'fromSource'], PersistentResource::class, [], $mockConfiguration);
+    }
+
+    /**
+     * @test
+     */
+    public function convertFromAcceptsCollectionNameFromSourceIfItMatchesConfiguredCollection()
     {
         $mockConfiguration = $this->getMockBuilder(PropertyMappingConfigurationInterface::class)->getMock();
         $mockConfiguration->method('getConfigurationValue')->willReturnMap([
@@ -315,7 +335,7 @@ class ResourceTypeConverterTest extends UnitTestCase
         ]);
         $this->mockResourceManager->expects(self::once())->method('importResourceFromContent')->with('content', 'test.png', 'configured')->willReturn(new PersistentResource());
 
-        $this->resourceTypeConverter->convertFrom(['data' => base64_encode('content'), 'filename' => 'test.png', '__collectionName' => 'fromSource'], PersistentResource::class, [], $mockConfiguration);
+        $this->resourceTypeConverter->convertFrom(['data' => base64_encode('content'), 'filename' => 'test.png', '__collectionName' => 'configured'], PersistentResource::class, [], $mockConfiguration);
     }
 
     public static function nonTrueAllowCollectionOverrideValues(): array
@@ -331,14 +351,17 @@ class ResourceTypeConverterTest extends UnitTestCase
      * @test
      * @dataProvider nonTrueAllowCollectionOverrideValues
      */
-    public function convertFromIgnoresCollectionNameFromSourceIfAllowCollectionOverrideIsNotStrictlyTrue($allowCollectionOverride)
+    public function convertFromThrowsExceptionIfCollectionNameFromSourceDoesNotMatchConfiguredCollectionAndAllowCollectionOverrideIsNotStrictlyTrue($allowCollectionOverride)
     {
         $mockConfiguration = $this->getMockBuilder(PropertyMappingConfigurationInterface::class)->getMock();
         $mockConfiguration->method('getConfigurationValue')->willReturnMap([
             [ResourceTypeConverter::class, ResourceTypeConverter::CONFIGURATION_COLLECTION_NAME, 'configured'],
             [ResourceTypeConverter::class, ResourceTypeConverter::CONFIGURATION_ALLOW_COLLECTION_OVERRIDE, $allowCollectionOverride],
         ]);
-        $this->mockResourceManager->expects(self::once())->method('importResourceFromContent')->with('content', 'test.png', 'configured')->willReturn(new PersistentResource());
+        $this->mockResourceManager->expects(self::never())->method('importResourceFromContent');
+
+        $this->expectException(InvalidPropertyMappingConfigurationException::class);
+        $this->expectExceptionCode(1794922042);
 
         $this->resourceTypeConverter->convertFrom(['data' => base64_encode('content'), 'filename' => 'test.png', '__collectionName' => 'fromSource'], PersistentResource::class, [], $mockConfiguration);
     }
@@ -390,7 +413,7 @@ class ResourceTypeConverterTest extends UnitTestCase
     /**
      * @test
      */
-    public function convertFromIgnoresCollectionNameFromUploadedFileIfCollectionIsConfiguredAndOverrideIsNotAllowed()
+    public function convertFromReturnsErrorIfCollectionNameFromUploadedFileDoesNotMatchConfiguredCollectionAndOverrideIsNotAllowed()
     {
         $mockConfiguration = $this->getMockBuilder(PropertyMappingConfigurationInterface::class)->getMock();
         $mockConfiguration->method('getConfigurationValue')->willReturnMap([
@@ -399,10 +422,12 @@ class ResourceTypeConverterTest extends UnitTestCase
         $uploadedFile = new FlowUploadedFile(Utils::streamFor('content'), 7, \UPLOAD_ERR_OK, 'test.png', 'image/png');
         $uploadedFile->setCollectionName('fromSource');
 
-        $mockResource = $this->getMockBuilder(PersistentResource::class)->getMock();
-        $this->mockResourceManager->expects(self::once())->method('importResource')->with(self::anything(), 'configured')->willReturn($mockResource);
+        $this->mockResourceManager->expects(self::never())->method('importResource');
+        $mockLogger = $this->getMockBuilder(LoggerInterface::class)->getMock();
+        $mockLogger->expects(self::once())->method('warning')->with(self::anything(), self::callback(static fn (array $context) => $context['exception'] instanceof InvalidPropertyMappingConfigurationException && $context['exception']->getCode() === 1794922042));
+        $this->inject($this->resourceTypeConverter, 'logger', $mockLogger);
 
-        self::assertSame($mockResource, $this->resourceTypeConverter->convertFrom($uploadedFile, PersistentResource::class, [], $mockConfiguration));
+        self::assertInstanceOf(FlowError\Error::class, $this->resourceTypeConverter->convertFrom($uploadedFile, PersistentResource::class, [], $mockConfiguration));
     }
 
     /**
