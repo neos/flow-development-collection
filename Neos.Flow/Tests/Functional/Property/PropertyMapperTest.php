@@ -309,6 +309,57 @@ class PropertyMapperTest extends FunctionalTestCase
         self::assertInstanceOf(Fixtures\TestClass::class, $mappingResult);
     }
 
+    public static function excludedSourcePropertyNames(): array
+    {
+        return [
+            ['name'],
+            ['NAME'],
+            ['Name'],
+            ['nAME'],
+        ];
+    }
+
+    /**
+     * @test
+     * @dataProvider excludedSourcePropertyNames
+     */
+    public function propertiesExcludedViaAllowAllPropertiesExceptAreNotMapped(string $sourcePropertyName): void
+    {
+        $configuration = $this->propertyMapper->buildPropertyMappingConfiguration();
+        $configuration->allowAllPropertiesExcept('name');
+
+        $this->assertPropertyIsNotMapped($sourcePropertyName, $configuration);
+    }
+
+    /**
+     * @test
+     * @dataProvider excludedSourcePropertyNames
+     */
+    public function propertiesExcludedViaSkipPropertiesAreNotMapped(string $sourcePropertyName): void
+    {
+        $configuration = $this->propertyMapper->buildPropertyMappingConfiguration();
+        $configuration->allowAllProperties()->skipProperties('name');
+
+        $this->assertPropertyIsNotMapped($sourcePropertyName, $configuration);
+    }
+
+    private function assertPropertyIsNotMapped(string $sourcePropertyName, PropertyMappingConfigurationInterface $configuration): void
+    {
+        $source = [
+            $sourcePropertyName => 'Smilla',
+            'size' => '42',
+        ];
+        try {
+            $result = $this->propertyMapper->convert($source, Fixtures\TestClass::class, $configuration);
+        } catch (Exception $exception) {
+            // refusing to map the source is a valid outcome, too
+            self::assertTrue(true);
+            return;
+        }
+        self::assertInstanceOf(Fixtures\TestClass::class, $result);
+        self::assertNull($result->getName());
+    }
+
     /**
      * Add and persist a test entity, and return the identifier of the newly created
      * entity.
