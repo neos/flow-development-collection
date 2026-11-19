@@ -73,8 +73,8 @@ class CachePoolTest extends BaseTestCase
         new CachePool($identifier, $mockBackend);
     }
 
-    
-    
+
+
     /**
      * @test
      */
@@ -130,6 +130,34 @@ class CachePoolTest extends BaseTestCase
         $cacheItem->expiresAfter($theLifetime);
         $backend = $this->prepareDefaultBackend();
         $backend->expects(self::once())->method('set')->with(self::equalTo('PsrCacheTest'), self::equalTo(serialize($theString)), self::equalTo([]), self::equalTo($theLifetime, 1));
+
+        $cache = new CachePool('CachePool', $backend);
+        $cache->save($cacheItem);
+    }
+
+    /**
+     * @test
+     */
+    public function saveWithLifetimeZeroRemovesItemsFromBackend()
+    {
+        $cacheItem = new CacheItem('PsrCacheTest', true, 'Just some value');
+        $cacheItem->expiresAfter(0);
+        $backend = $this->prepareDefaultBackend();
+        $backend->expects(self::once())->method('remove')->with(self::equalTo('PsrCacheTest'));
+
+        $cache = new CachePool('CachePool', $backend);
+        $cache->save($cacheItem);
+    }
+
+    /**
+     * @test
+     */
+    public function saveWithNegativeLifetimeRemovesItemsFromBackend()
+    {
+        $cacheItem = new CacheItem('PsrCacheTest', true, 'Just some value');
+        $cacheItem->expiresAfter(-1000);
+        $backend = $this->prepareDefaultBackend();
+        $backend->expects(self::once())->method('remove')->with(self::equalTo('PsrCacheTest'));
 
         $cache = new CachePool('CachePool', $backend);
         $cache->save($cacheItem);
