@@ -12,14 +12,18 @@ namespace Neos\Flow\Tests\Unit\ResourceManagement;
  */
 
 use Neos\Flow\Persistence\PersistenceManagerInterface;
+use Neos\Flow\Property\PropertyMappingConfiguration;
+use Neos\Flow\Property\PropertyMappingConfigurationInterface;
 use Neos\Flow\ResourceManagement\Exception;
 use Neos\Flow\ResourceManagement\PersistentResource;
 use Neos\Flow\ResourceManagement\ResourceManager;
 use Neos\Flow\ResourceManagement\ResourceTypeConverter;
 use Neos\Flow\Tests\UnitTestCase;
 use Neos\Error\Messages as FlowError;
+use org\bovigo\vfs\vfsStream;
 use Psr\Http\Message\UploadedFileInterface;
 use Psr\Log\LoggerInterface;
+use function PHPUnit\Framework\equalTo;
 
 /**
  * Test case for the ResourceTypeConverter class
@@ -94,7 +98,7 @@ class ResourceTypeConverterTest extends UnitTestCase
         $source = ['error' => \UPLOAD_ERR_NO_FILE];
         self::assertNull($this->resourceTypeConverter->convertFrom($source, PersistentResource::class));
     }
-    
+
     /**
      * @test
      */
@@ -117,6 +121,21 @@ class ResourceTypeConverterTest extends UnitTestCase
     {
         $source = ['error' => \UPLOAD_ERR_NO_FILE, 'hash' => ''];
         self::assertNull($this->resourceTypeConverter->convertFrom($source, PersistentResource::class));
+    }
+
+    /**
+     * @test
+     */
+    public function convertFromNeverImportsResourcesWithInvalidHash()
+    {
+        $source = [
+            'filename' => 'test.txt',
+            'collectionName' => 'persistent',
+            'hash' => 'ce2ca76b0b4b82d6f88cca2466938c33b71144a5/some/path'
+        ];
+
+        $this->mockResourceManager->expects(self::never())->method('importResource');
+        $this->resourceTypeConverter->convertFrom($source, PersistentResource::class);
     }
 
     /**
