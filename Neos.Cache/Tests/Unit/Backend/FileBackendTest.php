@@ -215,6 +215,24 @@ class FileBackendTest extends BaseTestCase
     /**
      * @test
      */
+    public function setThrowsExceptionIfForFrozenCacheDataEntryIdentifier()
+    {
+        $this->expectExceptionCode(1795091249);
+        $this->expectException(\InvalidArgumentException::class);
+
+        $entryIdentifier = 'FrozenCache.data';
+
+        $backend = $this->getMockBuilder(FileBackend::class)
+            ->setMethods(['setTag', 'writeCacheFile'])
+            ->disableOriginalConstructor()
+            ->getMock();
+
+        $backend->set($entryIdentifier, 'cache data');
+    }
+
+    /**
+     * @test
+     */
     public function setCacheDetectsAndLoadsAFrozenCache()
     {
         $mockCache = $this->createMock(AbstractFrontend::class);
