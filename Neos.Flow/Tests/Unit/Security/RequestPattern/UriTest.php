@@ -29,6 +29,8 @@ class UriTest extends UnitTestCase
             ['uriPath' => '', 'pattern' => '/some/nice/.*', 'shouldMatch' => false],
             ['uriPath' => '/some/nice/path/to/index.php', 'pattern' => '/some/nice/.*', 'shouldMatch' => true],
             ['uriPath' => '/some/other/path', 'pattern' => '.*/other/.*', 'shouldMatch' => true],
+            ['uriPath' => '/Some/Path/Url', 'pattern' => '/some/path.*', 'shouldMatch' => true],
+            ['uriPath' => '/%53ome/%50ath/%55rl', 'pattern' => '/some/path.*', 'shouldMatch' => true],
         ];
     }
 
