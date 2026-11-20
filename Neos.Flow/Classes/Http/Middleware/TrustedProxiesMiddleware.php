@@ -205,7 +205,7 @@ class TrustedProxiesMiddleware implements MiddlewareInterface
      */
     protected function ipIsTrustedProxy($ipAddress): bool
     {
-        if (filter_var($ipAddress, FILTER_VALIDATE_IP) === false) {
+        if (filter_var($ipAddress, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4 | FILTER_FLAG_IPV6) === false) {
             return false;
         }
         $allowedProxies = $this->settings['proxies'];
@@ -254,41 +254,59 @@ class TrustedProxiesMiddleware implements MiddlewareInterface
         }
 
         $ipAddress = $server['REMOTE_ADDR'];
-        $trustedIpHeaders = $this->getTrustedProxyHeaderValues(self::HEADER_CLIENT_IP, $request);
-        $trustedIpHeader = [];
-        while ($trustedIpHeaders->valid()) {
-            $trustedIpHeader = $trustedIpHeaders->current();
-            if ($trustedIpHeader === null || empty($this->settings['proxies'])) {
-                return $server['REMOTE_ADDR'];
+
+        $trustedProxyHeaderValues = $this->getTrustedProxyHeaderValues(self::HEADER_CLIENT_IP, $request);
+
+        /** @var string[] $ipCandidates */
+        $ipCandidates = [];
+        foreach ($trustedProxyHeaderValues as $trustedProxyHeaderValue) {
+            if ($trustedProxyHeaderValue !== null) {
+                array_push($ipCandidates, ...$trustedProxyHeaderValue);
             }
-            $ipAddress = reset($trustedIpHeader);
-            if (filter_var($ipAddress, FILTER_VALIDATE_IP, FILTER_FLAG_NO_RES_RANGE | FILTER_FLAG_NO_PRIV_RANGE) !== false) {
-                break;
-            }
-            $trustedIpHeaders->next();
         }
 
-        if ($this->settings['proxies'] === '*') {
+        if (empty($ipCandidates) || empty($this->settings['proxies'])) {
             return $ipAddress;
         }
 
-        $ipAddress = false;
-        foreach (array_reverse($trustedIpHeader) as $headerIpAddress) {
-            if (preg_match('/^\[([^]]+)]:(\d+)$/', $headerIpAddress, $matches)) { // IPv6 with port [ip]:port
-                $ipAddress = $matches[1];
-            } elseif (filter_var($headerIpAddress, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6)) { // IPv6 without port
-                $ipAddress = $headerIpAddress;
-            } elseif (strpos($headerIpAddress, ':') !== false) { // IPv4 with port
-                $parts = explode(':', $headerIpAddress);
-                if (count($parts) === 2) {
-                    $ipAddress = $parts[0];
+        // with trusted proxies * we pick the first valid item from the left
+        if ($this->settings['proxies'] === '*') {
+            foreach ($ipCandidates as $ipCandidate) {
+                if (preg_match('/^\[([^]]+)]:(\d+)$/', $ipCandidate, $matches)) { // IPv6 with port [ip]:port
+                    return $matches[1];
+                } elseif (filter_var($ipCandidate, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6)) { // IPv6 without port
+                    return $ipCandidate;
+                } elseif (strpos($ipCandidate, ':') !== false) { // IPv4 with port
+                    $parts = explode(':', $ipCandidate);
+                    if (count($parts) === 2) {
+                        return $parts[0];
+                    }
+                } elseif (filter_var($ipCandidate, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4)) { // IPv4 address
+                    return $ipCandidate;
                 }
-            } elseif (filter_var($headerIpAddress, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4)) { // IPv4 address
-                $ipAddress = $headerIpAddress;
             }
+            return $ipAddress;
+        }
 
-            if ($ipAddress !== false && !$this->ipIsTrustedProxy($ipAddress)) {
-                break;
+        // with explicitly configured proxies we pick the first valid item from the right that is not trusted proxy
+        if ($this->ipIsTrustedProxy($ipAddress)) {
+            foreach (array_reverse($ipCandidates) as $ipCandidateString) {
+                $ipCandidate = null;
+                if (preg_match('/^\[([^]]+)]:(\d+)$/', $ipCandidateString, $matches)) { // IPv6 with port [ip]:port
+                    $ipCandidate = $matches[1];
+                } elseif (filter_var($ipCandidateString, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6)) { // IPv6 without port
+                    $ipCandidate = $ipCandidateString;
+                } elseif (strpos($ipCandidateString, ':') !== false) { // IPv4 with port
+                    $parts = explode(':', $ipCandidateString);
+                    if (count($parts) === 2) {
+                        $ipCandidate = $parts[0];
+                    }
+                } elseif (filter_var($ipCandidateString, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4)) { // IPv4 address
+                    $ipCandidate = $ipCandidateString;
+                }
+                if (is_string($ipCandidate) && !$this->ipIsTrustedProxy($ipCandidate)) {
+                    return $ipCandidate;
+                }
             }
         }
 
