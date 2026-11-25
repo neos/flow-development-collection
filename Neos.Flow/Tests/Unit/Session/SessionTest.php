@@ -24,6 +24,7 @@ use Neos\Cache\EnvironmentConfiguration;
 use Neos\Flow\Core\Bootstrap;
 use Neos\Flow\ObjectManagement\ObjectManagerInterface;
 use Neos\Flow\Security\Context;
+use Neos\Flow\Session\Aspect\LazyLoadingAspect;
 use Neos\Flow\Session\Exception\SessionNotStartedException;
 use Neos\Flow\Session\Session;
 use Neos\Flow\Session\SessionManager;
@@ -111,7 +112,11 @@ class SessionTest extends UnitTestCase
         $this->mockSecurityContext = $this->createMock(Context::class);
 
         $this->mockObjectManager = $this->createMock(ObjectManagerInterface::class);
-        $this->mockObjectManager->expects(self::any())->method('get')->with(Context::class)->will(self::returnValue($this->mockSecurityContext));
+        $this->mockObjectManager->expects(self::any())->method('get')->willReturnMap([
+            [Context::class, $this->mockSecurityContext],
+            [LazyLoadingAspect::class, $this->createMock(LazyLoadingAspect::class)],
+        ]);
+        $this->mockObjectManager->expects(self::any())->method('getSessionInstances')->willReturn([]);
     }
 
     /**
@@ -933,6 +938,56 @@ class SessionTest extends UnitTestCase
         $this->inject($session, 'started', true);
         self::assertFalse($session->hasKey('session 1 key 1'));
         self::assertFalse($session->hasKey('session 1 key 2'));
+    }
+
+    /**
+     * @test
+     */
+    public function destroyForgetsSessionScopedInstancesOfTheCurrentSession()
+    {
+        $sessionInstance = new \stdClass();
+
+        $mockLazyLoadingAspect = $this->createMock(LazyLoadingAspect::class);
+        $mockLazyLoadingAspect->expects(self::once())->method('resetSessionInstances');
+
+        $mockObjectManager = $this->createMock(ObjectManagerInterface::class);
+        $mockObjectManager->method('get')->willReturnMap([
+            [Context::class, $this->mockSecurityContext],
+            [LazyLoadingAspect::class, $mockLazyLoadingAspect],
+        ]);
+        $mockObjectManager->method('getSessionInstances')->willReturn([$sessionInstance]);
+        $mockObjectManager->method('getObjectNameByClassName')->with(\stdClass::class)->willReturn('Some.Session:Object');
+        $mockObjectManager->expects(self::once())->method('forgetInstance')->with('Some.Session:Object');
+
+        $session = new Session();
+        $this->inject($session, 'objectManager', $mockObjectManager);
+        $this->inject($session, 'settings', $this->settings);
+        $this->inject($session, 'metaDataCache', $this->createCache('Meta'));
+        $this->inject($session, 'storageCache', $this->createCache('Storage'));
+        $session->initializeObject();
+
+        $session->start();
+        $session->destroy(__METHOD__);
+    }
+
+    /**
+     * @test
+     */
+    public function destroyDoesNotForgetSessionScopedInstancesWhenDestroyingARemoteSession()
+    {
+        $mockObjectManager = $this->createMock(ObjectManagerInterface::class);
+        $mockObjectManager->expects(self::never())->method('getSessionInstances');
+        $mockObjectManager->expects(self::never())->method('forgetInstance');
+
+        $session = new Session('ZPjPj3A0Opd7JeDoe7rzUQYCoDMcxscb', '6e988eaa-7010-4ee8-bfb8-96ea4b40ec16', 1354293259, []);
+        $this->inject($session, 'objectManager', $mockObjectManager);
+        $this->inject($session, 'settings', $this->settings);
+        $this->inject($session, 'metaDataCache', $this->createCache('Meta'));
+        $this->inject($session, 'storageCache', $this->createCache('Storage'));
+        $session->initializeObject();
+
+        $session->start();
+        $session->destroy(__METHOD__);
     }
 
     /**
