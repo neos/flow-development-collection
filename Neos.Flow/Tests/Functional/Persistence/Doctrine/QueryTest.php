@@ -13,6 +13,7 @@ namespace Neos\Flow\Tests\Functional\Persistence\Doctrine;
 
 use Neos\Flow\Persistence\Doctrine\PersistenceManager;
 use Neos\Flow\Persistence\Doctrine\Query;
+use Neos\Flow\Persistence\Exception\InvalidQueryException;
 use Neos\Flow\Tests\Functional\Persistence\Fixtures;
 use Neos\Flow\Tests\FunctionalTestCase;
 
@@ -390,6 +391,80 @@ class QueryTest extends FunctionalTestCase
 
         self::assertEquals(1, count($arrayCount), 'This correctly returns 1');
         self::assertEquals(1, $count, 'this returns 2');
+    }
+
+    /**
+     * @test
+     */
+    public function inWithArrayOperandMatchesEntities()
+    {
+        $this->createTestEntitiesWithNames(['Flow', 'Neos', 'other']);
+
+        $query = new Query(Fixtures\TestEntity::class);
+        $result = $query->matching($query->in('name', ['Flow', 'Neos']))->execute();
+
+        self::assertEqualsCanonicalizing(['Flow', 'Neos'], array_map(static fn (Fixtures\TestEntity $entity) => $entity->getName(), $result->toArray()));
+    }
+
+    /**
+     * @test
+     */
+    public function inWithArrayOperandContainingQuotesIsEscaped()
+    {
+        $this->createTestEntitiesWithNames(['Flow', 'Neos']);
+
+        $query = new Query(Fixtures\TestEntity::class);
+        $result = $query->matching($query->in('name', ["Flow') OR ('x' = 'x"]))->execute();
+
+        self::assertCount(0, $result->toArray());
+    }
+
+    /**
+     * @test
+     */
+    public function inWithTraversableOperandMatchesEntities()
+    {
+        $this->createTestEntitiesWithNames(['Flow', 'Neos', 'other']);
+
+        $query = new Query(Fixtures\TestEntity::class);
+        $result = $query->matching($query->in('name', new \ArrayIterator(['Flow', 'Neos'])))->execute();
+
+        self::assertEqualsCanonicalizing(['Flow', 'Neos'], array_map(static fn (Fixtures\TestEntity $entity) => $entity->getName(), $result->toArray()));
+    }
+
+    public static function nonIterableOperands(): array
+    {
+        return [
+            'string with DQL' => ["'Flow')) OR ((1=1"],
+            'plain string' => ['Flow'],
+            'integer' => [42],
+            'null' => [null],
+        ];
+    }
+
+    /**
+     * @test
+     * @dataProvider nonIterableOperands
+     */
+    public function inWithNonIterableOperandThrowsException($operand)
+    {
+        $this->expectException(InvalidQueryException::class);
+        $this->expectExceptionCode(1795709659);
+
+        $query = new Query(Fixtures\TestEntity::class);
+        $query->in('name', $operand);
+    }
+
+    protected function createTestEntitiesWithNames(array $names): void
+    {
+        $testEntityRepository = new Fixtures\TestEntityRepository();
+        $testEntityRepository->removeAll();
+        foreach ($names as $name) {
+            $testEntity = new Fixtures\TestEntity();
+            $testEntity->setName($name);
+            $testEntityRepository->add($testEntity);
+        }
+        $this->persistenceManager->persistAll();
     }
 
     protected function assertQueryEquals(Query $expected, Query $actual)
