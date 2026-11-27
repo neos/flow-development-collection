@@ -13,19 +13,19 @@ namespace Neos\Flow\Tests\Unit\ResourceManagement;
  * information, please view the LICENSE file which was distributed with this
  * source code.
  */
+use GuzzleHttp\Psr7\Utils;
 use Neos\Error\Messages as FlowError;
 use Neos\Flow\Persistence\PersistenceManagerInterface;
+use Neos\Flow\Property\Exception\InvalidPropertyMappingConfigurationException;
+use Neos\Flow\Property\PropertyMappingConfigurationInterface;
+use Neos\Flow\ResourceManagement\CollectionInterface;
 use Neos\Flow\ResourceManagement\Exception;
 use Neos\Flow\ResourceManagement\PersistentResource;
 use Neos\Flow\ResourceManagement\ResourceManager;
 use Neos\Flow\ResourceManagement\ResourceTypeConverter;
 use Neos\Flow\Tests\UnitTestCase;
-use PHPUnit\Framework\Attributes\Test;
-use Neos\Flow\Property\Exception\InvalidPropertyMappingConfigurationException;
-use Neos\Flow\Property\PropertyMappingConfigurationInterface;
-use Neos\Flow\ResourceManagement\CollectionInterface;
-use GuzzleHttp\Psr7\Utils;
 use Neos\Http\Factories\FlowUploadedFile;
+use PHPUnit\Framework\Attributes\Test;
 use Psr\Http\Message\UploadedFileInterface;
 use Psr\Log\LoggerInterface;
 

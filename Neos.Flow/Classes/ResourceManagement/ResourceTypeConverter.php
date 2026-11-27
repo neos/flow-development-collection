@@ -85,7 +85,7 @@ class ResourceTypeConverter extends AbstractTypeConverter
      *
      * @var string
      */
-    const CONFIGURATION_ALLOW_COLLECTION_OVERRIDE = 'allowCollectionOverride';
+    public const CONFIGURATION_ALLOW_COLLECTION_OVERRIDE = 'allowCollectionOverride';
 
     /**
      * @var array<string>
