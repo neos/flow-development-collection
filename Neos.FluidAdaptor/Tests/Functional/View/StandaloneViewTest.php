@@ -355,4 +355,31 @@ class StandaloneViewTest extends FunctionalTestCase
         $actual = $standaloneView->render();
         self::assertSame($expected, $actual);
     }
+
+    public function conditionViewHelperTemplatesWithThenElseArguments(): array
+    {
+        return [
+            'ifAuthenticated tag syntax' => ['<f:security.ifAuthenticated then="Welcome back" else="Hello {name}" />', 'Hello Sebastian &lt;script&gt;alert(&quot;dangerous&quot;);&lt;/script&gt;'],
+            'ifAuthenticated inline syntax' => ['{f:security.ifAuthenticated(then: \'Welcome back\', else: name)}', 'Sebastian &lt;script&gt;alert(&quot;dangerous&quot;);&lt;/script&gt;'],
+            'ifHasErrors tag syntax' => ['<f:validation.ifHasErrors then="Please correct the errors" else="{name}" />', 'Sebastian &lt;script&gt;alert(&quot;dangerous&quot;);&lt;/script&gt;'],
+            'explicit raw opt-out' => ['<f:security.ifAuthenticated then="Welcome back" else="{name -> f:format.raw()}" />', 'Sebastian <script>alert("dangerous");</script>'],
+        ];
+    }
+
+    /**
+     * @test
+     * @dataProvider conditionViewHelperTemplatesWithThenElseArguments
+     */
+    public function thenAndElseArgumentsOfConditionViewHelpersAreEscaped(string $templateSource, string $expected): void
+    {
+        $httpRequest = $this->objectManager->get(ServerRequestFactoryInterface::class)->createServerRequest('GET', 'http://localhost');
+        $actionRequest = ActionRequest::fromHttpRequest($httpRequest);
+
+        $standaloneView = new StandaloneView($actionRequest);
+        $standaloneView->assign('name', 'Sebastian <script>alert("dangerous");</script>');
+        $standaloneView->setTemplateSource($templateSource);
+
+        $actual = $standaloneView->render();
+        self::assertSame($expected, trim($actual));
+    }
 }
