@@ -68,7 +68,7 @@ class JsonArrayTypeTest extends UnitTestCase
     {
         yield 'forbidden key __flow_object_type' => [['__flow_object_type' => 'whatever']];
         yield 'forbidden key __value_object_type' => [['__value_object_type' => 'whatever']];
-        yield 'forbidden nexted key __flow_object_type' => [['some_key' => ['__flow_object_type' => 'whatever']]];
+        yield 'forbidden nested key __flow_object_type' => [['some_key' => ['__flow_object_type' => 'whatever']]];
         yield 'forbidden nested key __value_object_type' => [['some_key' => ['__value_object_type' => 'whatever']]];
     }
 
