@@ -12,7 +12,13 @@ namespace Neos\FluidAdaptor\Tests\Functional\View;
  */
 
 use Neos\Flow\Cache\CacheManager;
+use Neos\Error\Messages\Error;
+use Neos\Error\Messages\Result;
 use Neos\Flow\Mvc\ActionRequest;
+use Neos\Flow\Security\Account;
+use Neos\Flow\Security\Authentication\AuthenticationProviderManager;
+use Neos\Flow\Security\Authentication\TokenAndProviderFactory;
+use Neos\Flow\Security\Authentication\TokenInterface;
 use Neos\Flow\Tests\FunctionalTestCase;
 use Neos\FluidAdaptor\Core\ViewHelper\Exception\WrongEnctypeException;
 use Neos\FluidAdaptor\View\Exception\InvalidTemplateResourceException;
@@ -359,10 +365,22 @@ class StandaloneViewTest extends FunctionalTestCase
     public function conditionViewHelperTemplatesWithThenElseArguments(): array
     {
         return [
+            'if tag syntax' => ['<f:if condition="{true}" then="Hello {name}" />', 'Hello Sebastian &lt;script&gt;alert(&quot;dangerous&quot;);&lt;/script&gt;'],
+            'if inline syntax' => ['{f:if(condition: true, then: name)}', 'Sebastian &lt;script&gt;alert(&quot;dangerous&quot;);&lt;/script&gt;'],
+            'if explicit raw opt-out' => ['<f:if condition="{true}" then="{name -> f:format.raw()}" />', 'Sebastian <script>alert("dangerous");</script>'],
+            'if tag syntax, else branch' => ['<f:if condition="{false}" then="Welcome back" else="Hello {name}" />', 'Hello Sebastian &lt;script&gt;alert(&quot;dangerous&quot;);&lt;/script&gt;'],
+            'if inline syntax, else branch' => ['{f:if(condition: false, then: \'Welcome back\', else: name)}', 'Sebastian &lt;script&gt;alert(&quot;dangerous&quot;);&lt;/script&gt;'],
+            'if explicit raw opt-out, else branch' => ['<f:if condition="{false}" then="Welcome back" else="{name -> f:format.raw()}" />', 'Sebastian <script>alert("dangerous");</script>'],
+            'ifAuthenticated tag syntax, then branch' => ['<f:security.ifAuthenticated then="Welcome back {name}" else="Hello" />', 'Welcome back Sebastian &lt;script&gt;alert(&quot;dangerous&quot;);&lt;/script&gt;', true],
+            'ifAuthenticated inline syntax, then branch' => ['{f:security.ifAuthenticated(then: name, else: \'Hello\')}', 'Sebastian &lt;script&gt;alert(&quot;dangerous&quot;);&lt;/script&gt;', true],
+            'ifAuthenticated explicit raw opt-out, then branch' => ['<f:security.ifAuthenticated then="{name -> f:format.raw()}" else="Hello" />', 'Sebastian <script>alert("dangerous");</script>', true],
             'ifAuthenticated tag syntax' => ['<f:security.ifAuthenticated then="Welcome back" else="Hello {name}" />', 'Hello Sebastian &lt;script&gt;alert(&quot;dangerous&quot;);&lt;/script&gt;'],
             'ifAuthenticated inline syntax' => ['{f:security.ifAuthenticated(then: \'Welcome back\', else: name)}', 'Sebastian &lt;script&gt;alert(&quot;dangerous&quot;);&lt;/script&gt;'],
+            'ifAuthenticated explicit raw opt-out' => ['<f:security.ifAuthenticated then="Welcome back" else="{name -> f:format.raw()}" />', 'Sebastian <script>alert("dangerous");</script>'],
+            'ifHasErrors tag syntax, then branch' => ['<f:validation.ifHasErrors then="Please correct {name}" else="All good" />', 'Please correct Sebastian &lt;script&gt;alert(&quot;dangerous&quot;);&lt;/script&gt;', false, true],
+            'ifHasErrors inline syntax, then branch' => ['{f:validation.ifHasErrors(then: name, else: \'All good\')}', 'Sebastian &lt;script&gt;alert(&quot;dangerous&quot;);&lt;/script&gt;', false, true],
+            'ifHasErrors explicit raw opt-out, then branch' => ['<f:validation.ifHasErrors then="{name -> f:format.raw()}" else="All good" />', 'Sebastian <script>alert("dangerous");</script>', false, true],
             'ifHasErrors tag syntax' => ['<f:validation.ifHasErrors then="Please correct the errors" else="{name}" />', 'Sebastian &lt;script&gt;alert(&quot;dangerous&quot;);&lt;/script&gt;'],
-            'explicit raw opt-out' => ['<f:security.ifAuthenticated then="Welcome back" else="{name -> f:format.raw()}" />', 'Sebastian <script>alert("dangerous");</script>'],
         ];
     }
 
@@ -370,10 +388,18 @@ class StandaloneViewTest extends FunctionalTestCase
      * @test
      * @dataProvider conditionViewHelperTemplatesWithThenElseArguments
      */
-    public function thenAndElseArgumentsOfConditionViewHelpersAreEscaped(string $templateSource, string $expected): void
+    public function thenAndElseArgumentsOfConditionViewHelpersAreEscaped(string $templateSource, string $expected, bool $authenticated = false, bool $withValidationErrors = false): void
     {
         $httpRequest = $this->objectManager->get(ServerRequestFactoryInterface::class)->createServerRequest('GET', 'http://localhost');
         $actionRequest = ActionRequest::fromHttpRequest($httpRequest);
+        if ($authenticated) {
+            $this->authenticateTestingAccount($actionRequest);
+        }
+        if ($withValidationErrors) {
+            $validationResults = new Result();
+            $validationResults->addError(new Error('Some validation error'));
+            $actionRequest->setArgument('__submittedArgumentValidationResults', $validationResults);
+        }
 
         $standaloneView = new StandaloneView($actionRequest);
         $standaloneView->assign('name', 'Sebastian <script>alert("dangerous");</script>');
@@ -381,5 +407,20 @@ class StandaloneViewTest extends FunctionalTestCase
 
         $actual = $standaloneView->render();
         self::assertSame($expected, trim($actual));
+    }
+
+    /**
+     * Authenticates an account via the TestingProvider without requiring testable security (and thus persistence)
+     */
+    private function authenticateTestingAccount(ActionRequest $actionRequest): void
+    {
+        $this->authenticationManager = $this->objectManager->get(AuthenticationProviderManager::class);
+        $this->testingProvider = $this->objectManager->get(TokenAndProviderFactory::class)->getProviders()['TestingProvider'];
+        $this->testingProvider->setAuthenticationStatus(TokenInterface::AUTHENTICATION_SUCCESSFUL);
+        $this->testingProvider->setAccount(new Account());
+
+        $this->securityContext->clearContext();
+        $this->securityContext->setRequest($actionRequest);
+        $this->authenticationManager->authenticate();
     }
 }
