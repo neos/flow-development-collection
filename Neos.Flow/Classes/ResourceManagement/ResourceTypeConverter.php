@@ -80,6 +80,13 @@ class ResourceTypeConverter extends AbstractTypeConverter
     const CONFIGURATION_COLLECTION_NAME = 'collectionName';
 
     /**
+     * Allow overriding the default collection name with the "__collectionName" property in the source array, {@see getCollectionName}
+     *
+     * @var string
+     */
+    const CONFIGURATION_ALLOW_COLLECTION_OVERRIDE = 'allowCollectionOverride';
+
+    /**
      * @var array<string>
      */
     protected $sourceTypes = ['string', 'array', UploadedFileInterface::class];
@@ -252,7 +259,7 @@ class ResourceTypeConverter extends AbstractTypeConverter
             $resource = $this->resourceManager->getResourceBySha1($hash);
         }
         if ($resource === null) {
-            $collectionName = $source['collectionName'] ?? $this->getCollectionName($source, $configuration);
+            $collectionName = $this->getCollectionName($source, $configuration);
             if (isset($source['data']) && isset($source['filename'])) {
                 $resource = $this->resourceManager->importResourceFromContent(base64_decode($source['data']), $source['filename'], $collectionName, $givenResourceIdentity);
             } elseif ($hash !== null) {
@@ -327,8 +334,9 @@ class ResourceTypeConverter extends AbstractTypeConverter
 
     /**
      * Get the collection name this resource will be stored in. Default will be ResourceManager::DEFAULT_PERSISTENT_COLLECTION_NAME
-     * The propertyMappingConfiguration CONFIGURATION_COLLECTION_NAME will directly override the default. Then if CONFIGURATION_ALLOW_COLLECTION_OVERRIDE is true
-     * and __collectionName is in the $source this will finally be the value.
+     * The propertyMappingConfiguration CONFIGURATION_COLLECTION_NAME will directly override the default.
+     * A collection requested by the $source (__collectionName) is used if no collection is configured or if CONFIGURATION_ALLOW_COLLECTION_OVERRIDE is true.
+     * Otherwise, if it differs from the configured collection, an exception is thrown.
      *
      * @param array|UploadedFileInterface $source
      * @param PropertyMappingConfigurationInterface|null $configuration
@@ -340,16 +348,20 @@ class ResourceTypeConverter extends AbstractTypeConverter
         if ($configuration === null) {
             return ResourceManager::DEFAULT_PERSISTENT_COLLECTION_NAME;
         }
-        $collectionName = $configuration->getConfigurationValue(ResourceTypeConverter::class, self::CONFIGURATION_COLLECTION_NAME) ?: ResourceManager::DEFAULT_PERSISTENT_COLLECTION_NAME;
-
-        if ($source instanceof FlowUploadedFile && $source->getCollectionName() !== null) {
-            $collectionName = $source->getCollectionName();
+        $configuredCollectionName = $configuration->getConfigurationValue(self::class, self::CONFIGURATION_COLLECTION_NAME);
+        $collectionName = $configuredCollectionName ?: ResourceManager::DEFAULT_PERSISTENT_COLLECTION_NAME;
+        $requestedCollectionName = null;
+        if ($source instanceof FlowUploadedFile) {
+            $requestedCollectionName = $source->getCollectionName();
+        } elseif (is_array($source)) {
+            $requestedCollectionName = $source['__collectionName'] ?? $source['collectionName'] ?? null;
         }
-
-        if (is_array($source) && isset($source['__collectionName']) && $source['__collectionName'] !== '') {
-            $collectionName = $source['__collectionName'];
+        if (!empty($requestedCollectionName) && $requestedCollectionName !== $collectionName) {
+            if ($configuredCollectionName && $configuration->getConfigurationValue(self::class, self::CONFIGURATION_ALLOW_COLLECTION_OVERRIDE) !== true) {
+                throw new InvalidPropertyMappingConfigurationException(sprintf('The requested resource collection "%s" does not match the configured collection "%s". To allow this, set the PropertyMappingConfiguration value "%s" to true.', $requestedCollectionName, $configuredCollectionName, self::CONFIGURATION_ALLOW_COLLECTION_OVERRIDE), 1794922042);
+            }
+            $collectionName = $requestedCollectionName;
         }
-
         if ($this->resourceManager->getCollection($collectionName) === null) {
             throw new InvalidPropertyMappingConfigurationException(sprintf('The selected resource collection named "%s" does not exist, a resource could not be imported.', $collectionName), 1416687475);
         }
