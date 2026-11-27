@@ -64,6 +64,25 @@ class JsonArrayTypeTest extends UnitTestCase
         self::assertEquals("{\n    \"0\": \"simplestring\",\n    \"1\": 1,\n    \"2\": {\n        \"0\": \"nestedArray\"\n    }\n}", $json);
     }
 
+    public function forbiddenKeysYieldExceptionDataProvider(): \Generator
+    {
+        yield 'forbidden key __flow_object_type' => [['__flow_object_type' => 'whatever']];
+        yield 'forbidden key __value_object_type' => [['__value_object_type' => 'whatever']];
+        yield 'forbidden nexted key __flow_object_type' => [['some_key' => ['__flow_object_type' => 'whatever']]];
+        yield 'forbidden nested key __value_object_type' => [['some_key' => ['__value_object_type' => 'whatever']]];
+    }
+
+    /**
+     * @dataProvider forbiddenKeysYieldExceptionDataProvider
+     * @test
+     */
+    public function forbiddenKeysYieldException(array $data): void
+    {
+        $this->inject($this->jsonArrayTypeMock, 'persistenceManager', $this->createMock(PersistenceManagerInterface::class));
+        $this->expectException(\RuntimeException::class);
+        $this->jsonArrayTypeMock->convertToDatabaseValue($data, $this->abstractPlatformMock);
+    }
+
     /**
      * @test
      * @return void
@@ -219,4 +238,5 @@ class JsonArrayTypeTest extends UnitTestCase
         /** @var FloatBasedValueObject $valueObject */
         $this->assertEquals(17.777, $valueObject->getValue());
     }
+
 }
