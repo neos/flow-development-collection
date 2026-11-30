@@ -122,6 +122,30 @@ final class CachePoolTest extends BaseTestCase
     }
 
     #[Test]
+    public function saveWithLifetimeZeroRemovesItemsFromBackend(): void
+    {
+        $cacheItem = new CacheItem('PsrCacheTest', true, 'Just some value');
+        $cacheItem->expiresAfter(0);
+        $backend = $this->prepareDefaultBackend();
+        $backend->expects(self::once())->method('remove')->with(self::equalTo('PsrCacheTest'));
+
+        $cache = new CachePool('CachePool', $backend);
+        $cache->save($cacheItem);
+    }
+
+    #[Test]
+    public function saveWithNegativeLifetimeRemovesItemsFromBackend(): void
+    {
+        $cacheItem = new CacheItem('PsrCacheTest', true, 'Just some value');
+        $cacheItem->expiresAfter(-1000);
+        $backend = $this->prepareDefaultBackend();
+        $backend->expects(self::once())->method('remove')->with(self::equalTo('PsrCacheTest'));
+
+        $cache = new CachePool('CachePool', $backend);
+        $cache->save($cacheItem);
+    }
+
+    #[Test]
     public function getItemFetchesValueFromBackend(): void
     {
         $theString = 'Just some value';
