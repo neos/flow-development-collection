@@ -46,8 +46,8 @@ class Ip
             $bits = null;
             $subnet = $range;
         } else {
-            [$subnet, $bitsString] = explode('/', $range);
-            if (!is_numeric($bitsString)) {
+            [$subnet, $bitsString] = explode('/', $range, 2);
+            if (!ctype_digit($bitsString) || (int)$bitsString > 128) {
                 return false;
             }
             $bits = (int)$bitsString;
