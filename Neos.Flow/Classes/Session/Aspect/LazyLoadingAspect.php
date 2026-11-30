@@ -73,6 +73,14 @@ class LazyLoadingAspect
     }
 
     /**
+     * Forgets all registered objects of scope session, e.g. after the session has been destroyed.
+     */
+    public function resetSessionInstances(): void
+    {
+        $this->sessionOriginalInstances = [];
+    }
+
+    /**
      * Before advice for all methods annotated with "@Flow\Session(autoStart=true)".
      * Those methods will trigger a session initialization if a session does not exist
      * yet.

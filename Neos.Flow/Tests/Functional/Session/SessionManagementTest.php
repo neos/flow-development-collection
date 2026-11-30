@@ -12,6 +12,7 @@ namespace Neos\Flow\Tests\Functional\Session;
  */
 
 use Neos\Flow\Mvc\Routing\Route;
+use Neos\Flow\Security\SessionDataContainer;
 use Neos\Flow\Tests\FunctionalTestCase;
 use Neos\Flow\Session;
 
@@ -106,5 +107,29 @@ class SessionManagementTest extends FunctionalTestCase
         $response = $this->browser->request('http://localhost/test/session');
         self::assertTrue($response->hasHeader('Set-Cookie'), 'Available Cookies are: ' . implode(', ', array_keys($response->getHeader('Set-Cookie'))));
         self::assertStringContainsString('Flow_Testing_Session', implode(',', $response->getHeader('Set-Cookie')));
+    }
+
+    /**
+     * Session scoped objects must not survive Session::destroy(), otherwise they
+     * leak into a new session started later in the same request (for example by
+     * a flash message after a logout).
+     *
+     * @test
+     */
+    public function sessionScopedObjectsDoNotSurviveSessionDestroy()
+    {
+        $session = $this->objectManager->get(Session\SessionInterface::class);
+        $session->start();
+
+        $oldContainer = $this->objectManager->get(SessionDataContainer::class);
+        $oldContainer->setCsrfProtectionTokens(['token-of-previous-user' => true]);
+
+        $session->destroy('Functional test');
+        $session->start();
+
+        $newContainer = $this->objectManager->get(SessionDataContainer::class);
+        self::assertNotSame($oldContainer, $newContainer, 'Session scoped instance survived Session::destroy()');
+        self::assertSame([], $newContainer->getCsrfProtectionTokens());
+        self::assertSame([], $oldContainer->getCsrfProtectionTokens());
     }
 }
