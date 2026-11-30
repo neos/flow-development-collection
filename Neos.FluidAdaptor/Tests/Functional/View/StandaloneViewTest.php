@@ -370,7 +370,7 @@ final class StandaloneViewTest extends FunctionalTestCase
         $standaloneView->setTemplateSource($templateSource);
 
         $actual = $standaloneView->render();
-        self::assertSame($expected, trim($actual->getContents()));
+        self::assertSame($expected, trim($actual));
     }
 
     /**
