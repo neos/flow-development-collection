@@ -310,9 +310,9 @@ interface QueryInterface
      * matches if the property's value is contained in the multivalued operand.
      *
      * @param string $propertyName The name of the property to compare against
-     * @param mixed $operand The value to compare with, multivalued
+     * @param iterable $operand The value to compare with, multivalued
      * @return object
-     * @throws Exception\InvalidQueryException if used on a multi-valued property
+     * @throws Exception\InvalidQueryException if used on a multi-valued property or if the operand is not iterable
      * @api
      */
     public function in(string $propertyName, $operand);

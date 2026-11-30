@@ -106,7 +106,7 @@ class PropertyMappingConfiguration implements PropertyMappingConfigurationInterf
      */
     public function shouldMap($propertyName)
     {
-        if (isset($this->propertiesNotToBeMapped[$propertyName])) {
+        if (isset($this->propertiesNotToBeMapped[strtolower((string)$propertyName)])) {
             return false;
         }
 
@@ -130,7 +130,7 @@ class PropertyMappingConfiguration implements PropertyMappingConfigurationInterf
      */
     public function shouldSkip($propertyName)
     {
-        return isset($this->propertiesToSkip[$propertyName]);
+        return isset($this->propertiesToSkip[strtolower((string)$propertyName)]);
     }
 
     /**
@@ -176,7 +176,7 @@ class PropertyMappingConfiguration implements PropertyMappingConfigurationInterf
     public function skipProperties(string ...$propertyNames)
     {
         foreach ($propertyNames as $propertyName) {
-            $this->propertiesToSkip[$propertyName] = $propertyName;
+            $this->propertiesToSkip[strtolower($propertyName)] = $propertyName;
         }
         return $this;
     }
@@ -196,7 +196,7 @@ class PropertyMappingConfiguration implements PropertyMappingConfigurationInterf
         $this->mapUnknownProperties = true;
 
         foreach ($propertyNames as $propertyName) {
-            $this->propertiesNotToBeMapped[$propertyName] = $propertyName;
+            $this->propertiesNotToBeMapped[strtolower($propertyName)] = $propertyName;
         }
         return $this;
     }

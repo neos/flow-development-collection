@@ -25,6 +25,7 @@ use Neos\Flow\ResourceManagement\ResourceManager;
 use Neos\Flow\ResourceManagement\ResourceTypeConverter;
 use Neos\Flow\Tests\UnitTestCase;
 use Neos\Http\Factories\FlowUploadedFile;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Psr\Http\Message\UploadedFileInterface;
 use Psr\Log\LoggerInterface;
@@ -116,6 +117,19 @@ final class ResourceTypeConverterTest extends UnitTestCase
     {
         $source = ['error' => \UPLOAD_ERR_NO_FILE, 'hash' => ''];
         self::assertNull($this->resourceTypeConverter->convertFrom($source, PersistentResource::class));
+    }
+
+    #[Test]
+    public function convertFromNeverImportsResourcesWithInvalidHash()
+    {
+        $source = [
+            'filename' => 'test.txt',
+            'collectionName' => 'persistent',
+            'hash' => 'ce2ca76b0b4b82d6f88cca2466938c33b71144a5/some/path'
+        ];
+
+        $this->mockResourceManager->expects(self::never())->method('importResource');
+        $this->resourceTypeConverter->convertFrom($source, PersistentResource::class);
     }
 
     #[Test]
@@ -308,10 +322,8 @@ final class ResourceTypeConverterTest extends UnitTestCase
         ];
     }
 
-    /**
-     * @test
-     * @dataProvider nonTrueAllowCollectionOverrideValues
-     */
+    #[Test]
+    #[DataProvider('nonTrueAllowCollectionOverrideValues')]
     public function convertFromThrowsExceptionIfCollectionNameFromSourceDoesNotMatchConfiguredCollectionAndAllowCollectionOverrideIsNotStrictlyTrue($allowCollectionOverride)
     {
         $mockConfiguration = $this->getMockBuilder(PropertyMappingConfigurationInterface::class)->getMock();

@@ -48,6 +48,7 @@ class Uri implements RequestPatternInterface
         if (!isset($this->options['uriPattern'])) {
             throw new InvalidRequestPatternException('Missing option "uriPattern" in the Uri request pattern configuration', 1446224530);
         }
-        return (bool)preg_match('/^' . str_replace('/', '\/', $this->options['uriPattern']) . '$/', $request->getHttpRequest()->getUri()->getPath());
+        $path = rawurldecode($request->getHttpRequest()->getUri()->getPath());
+        return (bool)preg_match('/^' . str_replace('/', '\/', $this->options['uriPattern']) . '$/i', $path);
     }
 }
