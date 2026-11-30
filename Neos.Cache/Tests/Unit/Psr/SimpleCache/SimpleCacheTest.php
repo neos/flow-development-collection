@@ -244,4 +244,46 @@ class SimpleCacheTest extends BaseTestCase
         $result = $simpleCache->has('notExisting');
         self::assertEquals(false, $result);
     }
+
+    public function lifetimeIsHandledCorrectlyDataProvider(): \Generator
+    {
+        yield 'null is passed trough' => [null, null];
+        yield 'integer is passed trough' => [10000, 10000];
+
+        // the interval must be calculated fresh as the meaning will change
+        // with months-length, daylight savings time or leap years
+        // that is why the expected time has to be calculated fresh
+        $dateIntervals = [
+            'with months and years' => 'P1Y2M',
+            'with days and weeks' => 'P1W2D',
+            'with days and time' => 'P1W2DT1H30M',
+        ];
+        foreach ($dateIntervals as $key => $value) {
+            $now = new \DateTimeImmutable();
+            $interval = new \DateInterval($value);
+            yield 'DateInterval ' . $key => [$interval, $now->add($interval)->getTimestamp() - $now->getTimestamp()];
+        }
+
+        // date intervals based on time are not changing depending on the current date
+        yield 'DateInterval with time is converted to integer' => [new \DateInterval('PT1H30M5S'), 5405];
+
+        yield 'lifetime zero triggers instant removed' => [0, null, true];
+        yield 'negative lifetime triggers instant removal' => [-1000, null, true];
+    }
+
+    /**
+     * @test
+     * @dataProvider lifetimeIsHandledCorrectlyDataProvider
+     */
+    public function lifetimeIsHandledCorrectly(\DateInterval|int|null $lifetime, ?int $expected, $expectRemoval = false)
+    {
+        if ($expectRemoval) {
+            $this->mockBackend->expects(self::once())->method('remove')->with('key');
+        } else {
+            $this->mockBackend->expects(self::once())->method('set')->with('key', 's:5:"value";', [], $expected);
+        }
+
+        $simpleCache = $this->createSimpleCache();
+        $simpleCache->set('key', 'value', $lifetime);
+    }
 }
