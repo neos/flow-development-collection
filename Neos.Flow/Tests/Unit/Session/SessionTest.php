@@ -889,6 +889,8 @@ class SessionTest extends UnitTestCase
 
         $this->inject($session1, 'settings', $this->settings);
         $this->inject($session2, 'settings', $this->settings);
+        $this->inject($session1, 'objectManager', $this->mockObjectManager);
+        $this->inject($session2, 'objectManager', $this->mockObjectManager);
 
         $metaDataCache = $this->createCache('Meta');
         $storageCache = $this->createCache('Storage');
