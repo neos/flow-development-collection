@@ -24,6 +24,7 @@ use Neos\Flow\Log\Utility\LogEnvironment;
 use Neos\Flow\Persistence\Doctrine\Exception\DatabaseConnectionException;
 use Neos\Flow\Persistence\Doctrine\Exception\DatabaseException;
 use Neos\Flow\Persistence\Doctrine\Exception\DatabaseStructureException;
+use Neos\Flow\Persistence\Exception\InvalidQueryException;
 use Neos\Flow\Persistence\QueryInterface;
 use Neos\Flow\Persistence\QueryResultInterface;
 use Neos\Utility\Unicode\Functions as UnicodeFunctions;
@@ -552,12 +553,17 @@ class Query implements QueryInterface
      * matches if the property's value is contained in the multivalued operand.
      *
      * @param string $propertyName The name of the property to compare against
-     * @param mixed $operand The value to compare with, multivalued
+     * @param iterable $operand The value to compare with, multivalued
      * @return object
+     * @throws InvalidQueryException if the operand is not iterable
      * @api
      */
     public function in(string $propertyName, $operand)
     {
+        if (!is_iterable($operand)) {
+            throw new InvalidQueryException(sprintf('The "in" operator needs an array or Traversable as operand, %s given.', get_debug_type($operand)), 1795709659);
+        }
+        // Doctrine's Expr::in() quotes the operand elements as DQL literals; a non-iterable operand would be inserted as raw DQL.
         // Take care: In cannot be needled at the moment! DQL escapes it, but only as literals, making caching a bit harder.
         // This is a todo for Doctrine 2.1
         return $this->queryBuilder->expr()->in($this->getPropertyNameWithAlias($propertyName), $operand);
