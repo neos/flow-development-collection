@@ -13,7 +13,6 @@ namespace Neos\Flow\Tests\Unit\ResourceManagement;
  * information, please view the LICENSE file which was distributed with this
  * source code.
  */
-use PHPUnit\Framework\Attributes\Test;
 use GuzzleHttp\Psr7\Utils;
 use Neos\Error\Messages as FlowError;
 use Neos\Flow\Persistence\PersistenceManagerInterface;
@@ -26,6 +25,8 @@ use Neos\Flow\ResourceManagement\ResourceManager;
 use Neos\Flow\ResourceManagement\ResourceTypeConverter;
 use Neos\Flow\Tests\UnitTestCase;
 use Neos\Http\Factories\FlowUploadedFile;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
 use Psr\Http\Message\UploadedFileInterface;
 use Psr\Log\LoggerInterface;
 
@@ -321,10 +322,8 @@ final class ResourceTypeConverterTest extends UnitTestCase
         ];
     }
 
-    /**
-     * @test
-     * @dataProvider nonTrueAllowCollectionOverrideValues
-     */
+    #[Test]
+    #[DataProvider('nonTrueAllowCollectionOverrideValues')]
     public function convertFromThrowsExceptionIfCollectionNameFromSourceDoesNotMatchConfiguredCollectionAndAllowCollectionOverrideIsNotStrictlyTrue($allowCollectionOverride)
     {
         $mockConfiguration = $this->getMockBuilder(PropertyMappingConfigurationInterface::class)->getMock();
