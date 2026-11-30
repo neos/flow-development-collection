@@ -619,11 +619,11 @@ class Session implements CookieEnabledInterface
      */
     protected function forgetSessionInstances(): void
     {
-        if ($this->objectManager === null) {
-            return;
-        }
         foreach ($this->objectManager->getSessionInstances() as $sessionInstance) {
-            $this->objectManager->forgetInstance($this->objectManager->getObjectNameByClassName(get_class($sessionInstance)));
+            $objectName = $this->objectManager->getObjectNameByClassName(get_class($sessionInstance));
+            if ($objectName !== false) {
+                $this->objectManager->forgetInstance($objectName);
+            }
         }
         $this->objectManager->get(Aspect\LazyLoadingAspect::class)->resetSessionInstances();
     }
