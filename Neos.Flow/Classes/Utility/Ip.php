@@ -59,14 +59,14 @@ class Ip
             return false;
         }
 
-        // treat v4 in v6 as v4 ips ... like ::ffff:127.0.0.2 === 127.0.0.2
+        // IPv4-mapped IPv6 addresses (::ffff:a.b.c.d) are compared as IPv4
         $v4inv6prefix = "\0\0\0\0\0\0\0\0\0\0\xff\xff";
         if (strlen($ip) === 16 && strncmp($ip, $v4inv6prefix, 12) === 0) {
             $ip = substr($ip, 12);
         }
         if (strlen($subnet) === 16 && strncmp($subnet, $v4inv6prefix, 12) === 0) {
             $subnet = substr($subnet, 12);
-            $bits = $bits === null ? null : (int) max(0, $bits - 96);
+            $bits = $bits === null ? null : (int)max(0, $bits - 96);
         }
 
         // ensure same length of ip and subnet

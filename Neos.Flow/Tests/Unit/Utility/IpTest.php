@@ -90,7 +90,7 @@ class IpTest extends \Neos\Flow\Tests\UnitTestCase
             ['2001:db8::/65', '2001:db8:0:0:7fff::', true],
             ['2001:db8::/65', '2001:db8:0:0:8000::', false],
 
-            // IPv6: last bits anc complete mask
+            // IPv6: last bits and complete mask
             ['2001:db8::/127', '2001:db8::1', true],
             ['2001:db8::/127', '2001:db8::2', false],
             ['2001:db8::1/128', '2001:db8::1', true],
