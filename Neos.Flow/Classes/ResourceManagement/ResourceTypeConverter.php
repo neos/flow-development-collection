@@ -250,8 +250,7 @@ class ResourceTypeConverter extends AbstractTypeConverter
                 throw new InvalidPropertyMappingConfigurationException('Creation of resource objects with identity not allowed. To enable this, you need to set the PropertyMappingConfiguration Value "CONFIGURATION_IDENTITY_CREATION_ALLOWED" to true');
             }
         }
-
-        if (isset($source['hash']) && preg_match('/[0-9a-f]{40}/', $source['hash'])) {
+        if (isset($source['hash']) && is_string($source['hash']) && preg_match('/^[0-9a-f]{40}$/', $source['hash']) === 1) {
             $hash = $source['hash'];
         }
 
