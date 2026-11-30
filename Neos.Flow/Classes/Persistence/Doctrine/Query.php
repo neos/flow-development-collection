@@ -555,7 +555,7 @@ class Query implements QueryInterface
      * matches if the property's value is contained in the multivalued operand.
      *
      * @param string $propertyName The name of the property to compare against
-     * @param iterable $operand The value to compare with, multivalued
+     * @param iterable<mixed> $operand The value to compare with, multivalued
      * @return object
      * @throws InvalidQueryException if the operand is not iterable
      * @api
