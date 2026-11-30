@@ -210,7 +210,7 @@ final class FileBackendTest extends BaseTestCase
         $entryIdentifier = 'FrozenCache.data';
 
         $backend = $this->getMockBuilder(FileBackend::class)
-            ->setMethods(['setTag', 'writeCacheFile'])
+            ->onlyMethods(['writeCacheFile'])
             ->disableOriginalConstructor()
             ->getMock();
 
