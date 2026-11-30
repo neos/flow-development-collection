@@ -74,7 +74,7 @@ final class JsonArrayTypeTest extends UnitTestCase
     {
         $this->inject($this->jsonArrayTypeMock, 'persistenceManager', $this->createMock(PersistenceManagerInterface::class));
         $this->expectException(\RuntimeException::class);
-        $this->jsonArrayTypeMock->convertToDatabaseValue($data, $this->abstractPlatformMock);
+        $this->jsonArrayTypeMock->convertToDatabaseValue($data, $this->createStub(AbstractPlatform::class));
     }
 
     /**
