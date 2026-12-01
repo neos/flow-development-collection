@@ -32,11 +32,13 @@ final class UriTest extends UnitTestCase
         yield ['uriPath' => '', 'pattern' => '/some/nice/.*', 'shouldMatch' => false];
         yield ['uriPath' => '/some/nice/path/to/index.php', 'pattern' => '/some/nice/.*', 'shouldMatch' => true];
         yield ['uriPath' => '/some/other/path', 'pattern' => '.*/other/.*', 'shouldMatch' => true];
+        yield ['uriPath' => '/Some/Path/Url', 'pattern' => '/some/path.*', 'shouldMatch' => true];
+        yield ['uriPath' => '/%53ome/%50ath/%55rl', 'pattern' => '/some/path.*', 'shouldMatch' => true];
     }
 
     #[DataProvider('matchRequestDataProvider')]
     #[Test]
-    public function matchRequestTests($uriPath, $pattern, $shouldMatch)
+    public function matchRequestTests($uriPath, $pattern, $shouldMatch): void
     {
         $mockActionRequest = $this->createMock(ActionRequest::class);
 
