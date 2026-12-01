@@ -1,0 +1,105 @@
+`8.3.24 (2026-12-01) <https://github.com/neos/flow-development-collection/releases/tag/8.3.24>`_
+================================================================================================
+
+Overview of merged pull requests
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+BUGFIX: Trusted ProxiesMiddleware resolves clientIp correctly when multiple addresses are passed
+------------------------------------------------------------------------------------------------
+
+When proxies are configured explicitly or via cidr pattern the clientIp is resolved to the rightmost valid ip-address, while skipping over proxy IPs and invalid IPs.
+When proxies are trusted globally ``proxies: "*"`` the clientIp is resolved to the leftmost valid ip-address.
+
+* Packages: ``Flow``
+
+BUGFIX: Forget session scoped objects on Session::destroy()
+-----------------------------------------------------------
+
+
+
+* Packages: ``Flow``
+
+BUGFIX: CidrMatch handles v4 in v6 address correctly
+----------------------------------------------------
+
+v4inv6 ip addresses are now converted to v4 while adjusting the number of significant bits.
+This ensures that the significant parts of a v4inv6 address are still compared and not the leading zeros.
+
+* Packages: ``Flow``
+
+BUGFIX: Escape then/else arguments of FluidAdaptor condition ViewHelpers
+------------------------------------------------------------------------
+
+
+
+* Packages: ``FluidAdaptor``
+
+BUGFIX: Prevent persisting of forged serialized entities or value objects
+-------------------------------------------------------------------------
+
+The JsonArrayType and ObjectArray now throw en exception during encoding if they encounter the array-keys ``__flow_object_type`` or ``__value_object_type``.
+
+* Packages: ``Flow``
+
+BUGFIX: Normalize property names in PropertyMappingConfiguration exclusion lists
+--------------------------------------------------------------------------------
+
+Property names passed to allowAllPropertiesExcept() and skipProperties()
+are now normalized, so that shouldMap() and shouldSkip() behave
+consistently regardless of the notation of the source property name.
+
+* Packages: ``Flow``
+
+BUGFIX: Anchored hash pattern in ResourceTypeConverter
+------------------------------------------------------
+
+
+
+* Packages: ``Flow``
+
+BUGFIX: Reject non-iterable operands in Doctrine Query::in()
+------------------------------------------------------------
+
+
+
+* Packages: ``Flow``
+
+BUGFIX: `RequestPattern/Uri` matches case insensitive and encoded urls
+----------------------------------------------------------------------
+
+The Uri-RequestPattern are adjusted:
+- pathes are decoded before matching
+- pathes now match case insensitive
+
+This ensures the behavior of the uri-filter is now parallel to the handling of dynamic route parts that also supports percent encoded urls.
+
+* Packages: ``Flow``
+
+BUGFIX: PSR6/16 Caches handle lifetime according to spec
+--------------------------------------------------------
+
+PSR16 CacheInterface (Simple Cache):
+
+- If items are ``set`` with a ``lifetime`` of ``0`` or negative the key is removed from the backend. This is needed because the previous semantic that 0 means indefinite storage while common in flow is not specified in the PSR.
+- The calculation of the lifetime from DateInterval is corrected
+
+PSR6 CacheItemPoolInterface (Caching Interface):
+
+- If items are saved with a lifetime of 0 or negative the key is removed from the backend. This is needed because the previous semantic that 0 means indefinite storage while common in flow is not specified in the PSR.
+
+* Packages: ``Cache``
+
+BUGFIX: Respect configured collection in ResourceTypeConverter
+--------------------------------------------------------------
+
+If a collection name is configured via the property mapping
+configuration, it can no longer be overridden by the source unless
+the new option ``allowCollectionOverride`` is set to ``true``.
+
+The ``collectionName`` key of the source is no longer evaluated,
+``__collectionName`` is the only supported way to specify a collection.
+
+* Packages: ``Flow``
+
+`Detailed log <https://github.com/neos/flow-development-collection/compare/8.3.23...8.3.24>`_
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
