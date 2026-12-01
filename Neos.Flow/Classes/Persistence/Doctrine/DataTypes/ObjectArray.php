@@ -134,7 +134,10 @@ class ObjectArray extends Types\ArrayType
     {
         assert($this->persistenceManager instanceof PersistenceManagerInterface);
 
-        foreach ($array as &$value) {
+        foreach ($array as $key => &$value) {
+            if ($key === '__flow_object_type' || $key === '__value_object_type') {
+                throw new \RuntimeException(sprintf('"%s" is not allowed as array key', $key), 1795783322);
+            }
             if (is_array($value)) {
                 $this->encodeObjectReferences($value);
             }
