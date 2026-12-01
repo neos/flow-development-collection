@@ -162,6 +162,7 @@ class CachePool implements CacheItemPoolInterface
 
     /**
      * Persists a cache item immediately.
+     * If the expirationDate of the saved item is in the past an instant removal is triggered.
      *
      * @param CacheItemInterface $item
      * @return bool
@@ -179,7 +180,11 @@ class CachePool implements CacheItemPoolInterface
             $lifetime = $expiresAt->getTimestamp() - (new \DateTime())->getTimestamp();
         }
 
-        $this->backend->set($item->getKey(), serialize($item->get()), [], $lifetime);
+        if ($lifetime === null || $lifetime > 0) {
+            $this->backend->set($item->getKey(), serialize($item->get()), [], $lifetime);
+        } else {
+            $this->backend->remove($item->getKey());
+        }
         return true;
     }
 
