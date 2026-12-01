@@ -259,7 +259,7 @@ class TrustedProxiesMiddleware implements MiddlewareInterface
             return $ipAddress;
         }
 
-        // with trusted proxies * we pick the first valid item from the left
+        // with trusted proxies * we pick the first valid item from the left (SPOOFABLE -> DEPRECATED)
         if ($this->settings['proxies'] === '*') {
             foreach ($ipCandidates as $ipCandidate) {
                 if (preg_match('/^\[([^]]+)]:(\d+)$/', $ipCandidate, $matches)) { // IPv6 with port [ip]:port
