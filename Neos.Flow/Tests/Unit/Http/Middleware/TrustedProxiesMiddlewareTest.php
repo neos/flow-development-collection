@@ -607,7 +607,7 @@ final class TrustedProxiesMiddlewareTest extends UnitTestCase
         self::assertEquals($expectedIp, $trustedRequest->getAttribute(ServerRequestAttributes::CLIENT_IP));
     }
 
-    public function multipleTrustedHeadersDataProvider(): \Generator
+    public static function multipleTrustedHeadersDataProvider(): \Generator
     {
         yield 'client ip header list' => [['clientIp' => 'Client-Ip,X-Forwarded-For', 'host' => 'X-Forwarded-Host', 'port' => 'X-Forwarded-Port', 'proto' => 'X-Forwarded-Proto']];
         yield 'host header list' => [['clientIp' => 'X-Forwarded-For', 'host' => 'X-Forwarded-Host, Forwarded', 'port' => 'X-Forwarded-Port', 'proto' => 'X-Forwarded-Proto']];
@@ -618,18 +618,16 @@ final class TrustedProxiesMiddlewareTest extends UnitTestCase
 
     /**
      * @param array|string $headers
-     * @test
-     * @dataProvider multipleTrustedHeadersDataProvider
      */
+    #[Test]
+    #[DataProvider('multipleTrustedHeadersDataProvider')]
     public function injectSettingsThrowsExceptionIfMultipleHeadersAreConfigured(array|string $headers): void
     {
         $this->expectException(InvalidConfigurationException::class);
         (new TrustedProxiesMiddleware())->injectSettings(['http' => ['trustedProxies' => ['proxies' => ['10.0.0.1'], 'headers' => $headers]]]);
     }
 
-    /**
-     * @test
-     */
+    #[Test]
     public function injectSettingsAcceptsSingleHeaders(): void
     {
         $middleware = new TrustedProxiesMiddleware();
@@ -642,7 +640,7 @@ final class TrustedProxiesMiddlewareTest extends UnitTestCase
      * A client supplied private, reserved or invalid left-most X-Forwarded-For entry
      * must not make the client IP fall back to the address of the trusted proxy.
      */
-    public function clientSuppliedForwardedForDataProvider(): \Generator
+    public static function clientSuppliedForwardedForDataProvider(): \Generator
     {
         yield 'no client value' => [null, '203.0.113.66', '203.0.113.66'];
         yield 'public client value' => ['198.51.100.1', '203.0.113.66', '203.0.113.66'];
@@ -652,10 +650,8 @@ final class TrustedProxiesMiddlewareTest extends UnitTestCase
         yield 'private peer address' => [null, '192.168.178.50', '192.168.178.50'];
     }
 
-    /**
-     * @test
-     * @dataProvider clientSuppliedForwardedForDataProvider
-     */
+    #[Test]
+    #[DataProvider('clientSuppliedForwardedForDataProvider')]
     public function clientSuppliedForwardedForValuesDoNotResolveToTrustedProxy(?string $clientForwardedFor, string $peerAddress, string $expectedIp): void
     {
         $this->withTrustedProxiesSettings([
