@@ -433,12 +433,32 @@ By default, no proxies are trusted (unless the environment variable ``FLOW_HTTP_
 direct request informations will be used.
 If you specify trusted proxy addresses, by default only the ``X-Forwarded-*`` headers are accepted.
 
+Each of the ``headers`` options must name exactly one header. Lists of headers (e.g. ``'Client-Ip,X-Forwarded-For'``)
+are not supported and lead to an ``InvalidConfigurationException``: a proxy only overwrites or appends to the header it
+is responsible for, so any other listed header would be passed through unchanged from the client, which could then
+choose which value is used. Configure exactly the header your proxy sets.
+
+The client IP address is determined from the configured client IP header as follows:
+
+* With a list of trusted proxies, the header is read from right to left and the first valid IP address that is not a
+  trusted proxy is used. If there is none, the address of the directly connected machine (``REMOTE_ADDR``) is used.
+* With ``proxies: '*'``, the left-most valid IP address of the header is used, which is fully controlled by the client.
+
+.. warning::
+
+	Setting ``Neos.Flow.http.trustedProxies.proxies`` to ``'*'`` trusts *every* client as a proxy. Any client can then
+	freely choose the client IP address, host, port and protocol of the request, which can bypass IP based security
+	measures, rate limiting or logging. Only use it in local development environments and **never in production**.
+
+	The value ``'*'`` is deprecated and will be removed with Flow 10.0. Configure the actual addresses or address ranges
+	of your proxies instead.
+
 .. note::
 
 	On some container environments like ddev, the container acts as a proxy to provide port mapping and hence needs
 	to be allowed in this setting. Otherwise the URLs generated will likely not work and end up with something along
-	the lines of 'https://flow.ddev.local:80'. Therefore you probably need to set ``Neos.Flow.http.trustedProxies.proxies``
-	setting to '*' in your Development environment ``Settings.yaml``.
+	the lines of 'https://flow.ddev.local:80'. Therefore you need to trust the address range of the container network
+	in your ``Development`` context ``Settings.yaml`` (using ``'*'`` there works as well, but is deprecated).
 
 You can also specify the list of IP addresses or address ranges in comma separated format, which is useful for using in the
 environment variable ``FLOW_HTTP_TRUSTED_PROXIES``::
@@ -448,12 +468,6 @@ environment variable ``FLOW_HTTP_TRUSTED_PROXIES``::
 	    http:
 	      trustedProxies:
 	        proxies: '216.246.40.0/24,216.246.100.0/24'
-
-Also, for backwards compatibility the following headers are trusted for providing the client IP address:
-
-	Client-Ip, X-Forwarded-For, X-Forwarded, X-Cluster-Client-Ip, Forwarded-For, Forwarded
-
-Those headers will be checked from left to right and the first set header will be used for determining the client address.
 
 Response
 --------
