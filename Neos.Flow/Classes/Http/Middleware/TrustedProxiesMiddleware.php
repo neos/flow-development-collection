@@ -167,11 +167,7 @@ class TrustedProxiesMiddleware implements MiddlewareInterface
      *
      * @param string $type One of the HEADER_* constants
      * @param ServerRequestInterface $request The request to get the trusted proxy header from
-<<<<<<< HEAD
-     * @return \Generator<array<mixed>|null> Yields the array of the values for this header type or yields NULL if this header type should not be trusted
-=======
      * @return string[]|null The values of the header for this type or NULL if it is not set or should not be trusted
->>>>>>> security/9.1
      */
     protected function getTrustedProxyHeaderValues($type, ServerRequestInterface $request): ?array
     {
