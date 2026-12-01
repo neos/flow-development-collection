@@ -331,6 +331,19 @@ Or you can define it in your property mapping configuration like this::
 Both variants would import the uploaded resource into a collection named *images*.
 All import methods in the ``ResourceManager`` described above allow setting the collection as well.
 
+.. note::
+	If a collection is configured in the property mapping configuration, the collection specified in the template
+	has to match it, otherwise the conversion fails with an exception. To let the template choose a different
+	collection anyway, set the ``CONFIGURATION_ALLOW_COLLECTION_OVERRIDE`` option to ``true``::
+
+		$propertyMappingConfiguration
+			->forProperty('originalResource')
+			->setTypeConverterOption(
+				\Neos\Flow\ResourceManagement\ResourceTypeConverter::class,
+				\Neos\Flow\ResourceManagement\ResourceTypeConverter::CONFIGURATION_ALLOW_COLLECTION_OVERRIDE,
+				true
+			);
+
 .. tip::
 	If you want to see the internals of file uploads you can check the ``ResourceTypeConverter`` code.
 

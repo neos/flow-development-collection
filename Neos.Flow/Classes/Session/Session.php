@@ -603,6 +603,7 @@ class Session implements CookieEnabledInterface
 
         if ($this->remote !== true) {
             $this->sessionCookie->expire();
+            $this->forgetSessionInstances();
         }
 
         $this->removeSessionMetaDataCacheEntry($this->sessionIdentifier);
@@ -611,6 +612,20 @@ class Session implements CookieEnabledInterface
         $this->sessionIdentifier = null;
         $this->storageIdentifier = null;
         $this->tags = [];
+    }
+
+    /**
+     * Removes all instances of objects with scope session
+     */
+    protected function forgetSessionInstances(): void
+    {
+        foreach ($this->objectManager->getSessionInstances() as $sessionInstance) {
+            $objectName = $this->objectManager->getObjectNameByClassName(get_class($sessionInstance));
+            if ($objectName !== false) {
+                $this->objectManager->forgetInstance($objectName);
+            }
+        }
+        $this->objectManager->get(Aspect\LazyLoadingAspect::class)->resetSessionInstances();
     }
 
     /**

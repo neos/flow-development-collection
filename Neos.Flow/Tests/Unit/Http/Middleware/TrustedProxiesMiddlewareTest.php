@@ -11,6 +11,7 @@ namespace Neos\Flow\Tests\Unit\Http\Middleware;
  * source code.
  */
 
+use Neos\Flow\Configuration\Exception\InvalidConfigurationException;
 use Neos\Flow\Tests\Unit\Http\Fixtures\SpyRequestHandler;
 use Psr\Http\Server\RequestHandlerInterface;
 use Neos\Flow\Http\Middleware\TrustedProxiesMiddleware;
@@ -72,7 +73,7 @@ class TrustedProxiesMiddlewareTest extends UnitTestCase
         $this->withTrustedProxiesSettings([
             'proxies' => '*',
             'headers' => [
-                'clientIp' => 'Client-Ip,X-Forwarded-For,X-Forwarded,X-Cluster-Client-Ip,Forwarded-For,Forwarded',
+                'clientIp' => 'X-Forwarded-For',
                 'host' => 'X-Forwarded-Host',
                 'port' => 'X-Forwarded-Port',
                 'proto' => 'X-Forwarded-Proto',
@@ -152,16 +153,16 @@ class TrustedProxiesMiddlewareTest extends UnitTestCase
     {
         return [
             [[], '17.172.224.47'],
-            [['HTTP_CLIENT_IP' => 'murks'], '17.172.224.47'],
-            [['HTTP_CLIENT_IP' => '17.149.160.49'], '17.149.160.49'],
-            [['HTTP_CLIENT_IP' => '17.149.160.49', 'HTTP_X_FORWARDED_FOR' => '123.123.123.123'], '17.149.160.49'],
+            [['HTTP_X_FORWARDED_FOR' => 'murks'], '17.172.224.47'],
+            [['HTTP_CLIENT_IP' => '17.149.160.49'], '17.172.224.47'],
+            [['HTTP_CLIENT_IP' => '17.149.160.49', 'HTTP_X_FORWARDED_FOR' => '123.123.123.123'], '123.123.123.123'],
             [['HTTP_X_FORWARDED_FOR' => '123.123.123.123'], '123.123.123.123'],
             [['HTTP_X_FORWARDED_FOR' => '123.123.123.123', 'HTTP_X_FORWARDED' => '209.85.148.101'], '123.123.123.123'],
-            [['HTTP_X_FORWARDED_FOR' => '123.123.123', 'HTTP_FORWARDED_FOR' => '209.85.148.101'], '209.85.148.101'],
-            [['HTTP_X_FORWARDED_FOR' => '192.168.178.1', 'HTTP_FORWARDED_FOR' => '209.85.148.101'], '209.85.148.101'],
+            [['HTTP_X_FORWARDED_FOR' => '123.123.123', 'HTTP_FORWARDED_FOR' => '209.85.148.101'], '17.172.224.47'],
+            [['HTTP_X_FORWARDED_FOR' => '192.168.178.1', 'HTTP_FORWARDED_FOR' => '209.85.148.101'], '192.168.178.1'],
             [['HTTP_X_FORWARDED_FOR' => '123.123.123.123, 209.85.148.101, 209.85.148.102'], '123.123.123.123'],
-            [['HTTP_X_CLUSTER_CLIENT_IP' => '209.85.148.101, 209.85.148.102'], '209.85.148.101'],
-            [['HTTP_FORWARDED_FOR' => '209.85.148.101'], '209.85.148.101'],
+            [['HTTP_X_FORWARDED_FOR' => '123.123.123.123,209.85.148.101'], '123.123.123.123'],
+            [['HTTP_X_CLUSTER_CLIENT_IP' => '209.85.148.101, 209.85.148.102'], '17.172.224.47'],
             [['REMOTE_ADDR' => '127.0.0.1'], '127.0.0.1'],
             [['HTTP_X_FORWARDED_FOR' => '2607:ff10:c5:509a::1'], '2607:ff10:c5:509a::1'],
         ];
@@ -607,5 +608,129 @@ class TrustedProxiesMiddlewareTest extends UnitTestCase
         $request = $this->serverRequestFactory->createServerRequest('GET', new Uri($requestUri), $server);
         $trustedRequest = $this->callWithRequest($request);
         self::assertEquals($expectedUri, (string)$trustedRequest->getUri());
+    }
+
+    public function clientIpDataProvider (): \Generator
+    {
+        yield 'empty proxies return server address' => ['17.172.224.47', [], '10.0.0.1', '17.172.224.47'];
+
+        // trust all (pick first valid from left, fallback to remote address)
+        yield '* falls back to list'            => ['17.172.224.47', '*', null, '17.172.224.47'];
+        yield '* detects single forward header' => ['17.172.224.47', '*', '10.0.0.1', '10.0.0.1'];
+        yield '* uses first valid from list'    => ['17.172.224.47', '*', 'unknown, 10.0.0.2, 10.0.0.3', '10.0.0.2'];
+
+        // single trusted proxie-patterns (first valid that is not a trusted proxy from right, fallback to remote address)
+        yield 'proxy pattern - no ip given'         => ['12.0.0.4', ['12.0.0.1/24'], null, '12.0.0.4'];
+        yield 'proxy pattern - no trusted ip found' => ['14.0.0.4', ['12.0.0.1/24'], '13.0.0.1, 13.0.0.2, 13.0.0.3', '14.0.0.4'];
+        yield 'proxy pattern - trusted ip first'    => ['12.0.0.4', ['12.0.0.1/24'], '12.0.0.1, 13.0.0.2, 13.0.0.3', '13.0.0.3'];
+        yield 'proxy pattern - trusted ip last'     => ['12.0.0.4', ['12.0.0.1/24'], '13.0.0.1, 13.0.0.2, 12.0.0.3', '13.0.0.2'];
+        yield 'proxy pattern - all trusted'         => ['12.0.0.4', ['12.0.0.1/24'], '12.0.0.1, 12.0.0.2, 12.0.0.3', '12.0.0.4'];
+
+        // multiple trusted proxie-patterns(first valid that is not a trusted proxy from right, fallback to remote address)
+        yield 'proxy patterns - no ip given'         => ['12.0.0.4', ['12.0.0.1/24','13.0.0.1/24'], null, '12.0.0.4'];
+        yield 'proxy patterns - no trusted ip found' => ['14.0.0.4', ['12.0.0.1/24','13.0.0.1/24'], '14.0.0.1, 13.0.0.2, 16.0.0.3', '14.0.0.4'];
+        yield 'proxy patterns - trusted ip1 first'   => ['12.0.0.4', ['12.0.0.1/24','13.0.0.1/24'], '14.0.0.1, 14.0.0.2, 13.0.0.3', '14.0.0.2'];
+        yield 'proxy patterns - trusted ip2 first'   => ['12.0.0.4', ['12.0.0.1/24','13.0.0.1/24'], '14.0.0.1, 14.0.0.2, 12.0.0.3', '14.0.0.2'];
+   }
+
+    /**
+     * @param string[]|string $trustedProxyConfiguration
+     * @test
+     * @dataProvider clientIpDataProvider
+     */
+    public function trustedProxyCorrectlyDeterminesClientIpHeaders(
+        string $remoteAddress,
+        array|string $trustedProxyConfiguration,
+        ?string $forwardedForHeader,
+        string $expectedIp)
+    {
+        $serverEnvironment = [
+            'HTTP_USER_AGENT' => 'Flow/' . FLOW_VERSION_BRANCH . '.x',
+            'HTTP_HOST' => 'flow.neos.io',
+            'SERVER_NAME' => 'neos.io',
+            'SERVER_ADDR' => '217.29.36.55',
+            'SERVER_PORT' => 80,
+            'REMOTE_ADDR' => $remoteAddress,
+            'SCRIPT_FILENAME' => FLOW_PATH_WEB . 'index.php',
+            'SERVER_PROTOCOL' => 'HTTP/1.1',
+            'SCRIPT_NAME' => '/index.php',
+            'PHP_SELF' => '/index.php',
+
+        ];
+
+        if ($forwardedForHeader !== null) {
+            $serverEnvironment['HTTP_X_FORWARDED_FOR'] = $forwardedForHeader;
+        }
+
+        $this->withTrustedProxiesSettings([
+            'proxies' => $trustedProxyConfiguration,
+            'headers' => [TrustedProxiesMiddleware::HEADER_CLIENT_IP => 'X-Forwarded-For']
+        ]);
+
+        $request = $this->serverRequestFactory->createServerRequest('GET', new Uri('https://acme.com'), $serverEnvironment);
+        $trustedRequest = $this->callWithRequest($request);
+
+        self::assertEquals($expectedIp, $trustedRequest->getAttribute(ServerRequestAttributes::CLIENT_IP));
+    }
+
+    public function multipleTrustedHeadersDataProvider(): \Generator
+    {
+        yield 'client ip header list' => [['clientIp' => 'Client-Ip,X-Forwarded-For', 'host' => 'X-Forwarded-Host', 'port' => 'X-Forwarded-Port', 'proto' => 'X-Forwarded-Proto']];
+        yield 'host header list' => [['clientIp' => 'X-Forwarded-For', 'host' => 'X-Forwarded-Host, Forwarded', 'port' => 'X-Forwarded-Port', 'proto' => 'X-Forwarded-Proto']];
+        yield 'port header list' => [['clientIp' => 'X-Forwarded-For', 'host' => 'X-Forwarded-Host', 'port' => 'X-Forwarded-Port,X-Port', 'proto' => 'X-Forwarded-Proto']];
+        yield 'proto header list' => [['clientIp' => 'X-Forwarded-For', 'host' => 'X-Forwarded-Host', 'port' => 'X-Forwarded-Port', 'proto' => 'X-Forwarded-Proto,Forwarded']];
+        yield 'single string header list' => ['X-Forwarded-For,Forwarded'];
+    }
+
+    /**
+     * @param array|string $headers
+     * @test
+     * @dataProvider multipleTrustedHeadersDataProvider
+     */
+    public function injectSettingsThrowsExceptionIfMultipleHeadersAreConfigured(array|string $headers): void
+    {
+        $this->expectException(InvalidConfigurationException::class);
+        (new TrustedProxiesMiddleware())->injectSettings(['http' => ['trustedProxies' => ['proxies' => ['10.0.0.1'], 'headers' => $headers]]]);
+    }
+
+    /**
+     * @test
+     */
+    public function injectSettingsAcceptsSingleHeaders(): void
+    {
+        $middleware = new TrustedProxiesMiddleware();
+        $middleware->injectSettings(['http' => ['trustedProxies' => ['proxies' => ['10.0.0.1'], 'headers' => ['clientIp' => 'X-Forwarded-For', 'host' => 'X-Forwarded-Host', 'port' => 'X-Forwarded-Port', 'proto' => 'X-Forwarded-Proto']]]]);
+        $middleware->injectSettings(['http' => ['trustedProxies' => ['proxies' => ['10.0.0.1'], 'headers' => 'Forwarded']]]);
+        $this->expectNotToPerformAssertions();
+    }
+
+    /**
+     * A client supplied private, reserved or invalid left-most X-Forwarded-For entry
+     * must not make the client IP fall back to the address of the trusted proxy.
+     */
+    public function clientSuppliedForwardedForDataProvider(): \Generator
+    {
+        yield 'no client value' => [null, '203.0.113.66', '203.0.113.66'];
+        yield 'public client value' => ['198.51.100.1', '203.0.113.66', '203.0.113.66'];
+        yield 'private client value' => ['10.0.0.1', '203.0.113.66', '203.0.113.66'];
+        yield 'loopback client value' => ['127.0.0.1', '203.0.113.66', '203.0.113.66'];
+        yield 'invalid client value' => ['unknown', '203.0.113.66', '203.0.113.66'];
+        yield 'private peer address' => [null, '192.168.178.50', '192.168.178.50'];
+    }
+
+    /**
+     * @test
+     * @dataProvider clientSuppliedForwardedForDataProvider
+     */
+    public function clientSuppliedForwardedForValuesDoNotResolveToTrustedProxy(?string $clientForwardedFor, string $peerAddress, string $expectedIp): void
+    {
+        $this->withTrustedProxiesSettings([
+            'proxies' => ['192.168.178.10'],
+            'headers' => [TrustedProxiesMiddleware::HEADER_CLIENT_IP => 'X-Forwarded-For']
+        ]);
+        $forwardedFor = $clientForwardedFor === null ? $peerAddress : $clientForwardedFor . ', ' . $peerAddress;
+        $request = $this->serverRequestFactory->createServerRequest('GET', new Uri('http://acme.com'), ['REMOTE_ADDR' => '192.168.178.10', 'HTTP_X_FORWARDED_FOR' => $forwardedFor]);
+        $trustedRequest = $this->callWithRequest($request);
+        self::assertSame($expectedIp, $trustedRequest->getAttribute(ServerRequestAttributes::CLIENT_IP));
     }
 }
