@@ -68,7 +68,9 @@ Neos:
         # Alternatively, you can provide a comma separated list of address ranges, which is useful when
         # specifying the addresses through the environment variable.
         #
-        # If you are unsure, you can set the option to "*" to trust all proxies, but this is not recommended.
+        # The value "*" trusts every client as a proxy. It is only meant for local development environments (e.g. ddev),
+        # NEVER use it in production: any client can then spoof its IP address, host, port and protocol, which may
+        # bypass IP based security measures. "*" is deprecated and will be removed with Flow 10.0.
         #
         # proxies:
         #   - '216.246.40.0/24'
@@ -76,7 +78,7 @@ Neos:
         proxies: '%env:FLOW_HTTP_TRUSTED_PROXIES%'
 
         # Defines request headers which are trusted from proxies to override important request information
-        # Each value can be a single header or a comma separated list of headers
+        # Each value must be a single header name; lists of headers are not supported.
         headers:
           clientIp: 'X-Forwarded-For'
           host: 'X-Forwarded-Host'
