@@ -72,6 +72,16 @@ class TrustedProxiesMiddleware implements MiddlewareInterface
         if (is_array($this->settings['proxies']) && in_array('*', $this->settings['proxies'], true)) {
             throw new InvalidConfigurationException('The Neos.Flow.http.trustedProxies.proxies setting is an array of IP addresses or address ranges (in CIDR notation) but also contains the string "*". Did you intend to allow all proxies? If so set the setting to the explicit string "*".', 1564659250);
         }
+
+        // Only a single header per type is supported. With a list of headers the result would depend on which of
+        // the headers the client chose to send, as every header that is not overwritten by the proxy is passed through.
+        $headers = $this->settings['headers'] ?? [];
+        $headerSettings = is_array($headers) ? $headers : ['*' => $headers];
+        foreach ($headerSettings as $type => $header) {
+            if (is_string($header) && str_contains($header, ',')) {
+                throw new InvalidConfigurationException(sprintf('The Neos.Flow.http.trustedProxies.headers setting%s must contain a single header name, got "%s". Lists of headers are not supported anymore, because they allow clients to choose which header is evaluated. Configure only the header your proxy sets.', $type === '*' ? '' : ' for "' . $type . '"', $header), 1796058239);
+            }
+        }
     }
 
 
@@ -148,40 +158,27 @@ class TrustedProxiesMiddleware implements MiddlewareInterface
     }
 
     /**
-     * Get the values of trusted proxy header.
+     * Get the values of the trusted proxy header for the given type.
      *
      * @param string $type One of the HEADER_* constants
      * @param ServerRequestInterface $request The request to get the trusted proxy header from
-     * @return \Generator<array|null> Yields the array of the values for this header type or yields NULL if this header type should not be trusted
+     * @return string[]|null The values of the header for this type or NULL if it is not set or should not be trusted
      */
-    protected function getTrustedProxyHeaderValues($type, ServerRequestInterface $request)
+    protected function getTrustedProxyHeaderValues($type, ServerRequestInterface $request): ?array
     {
         if (isset($this->settings['headers']) && is_string($this->settings['headers'])) {
-            $trustedHeaders = $this->settings['headers'];
+            $trustedHeader = $this->settings['headers'];
         } else {
-            $trustedHeaders = $this->settings['headers'][$type] ?? '';
+            $trustedHeader = $this->settings['headers'][$type] ?? '';
         }
-        if ($trustedHeaders === '' || !$request->getAttribute(ServerRequestAttributes::TRUSTED_PROXY)) {
-            yield null;
-            return;
+        $trustedHeader = trim($trustedHeader);
+        if ($trustedHeader === '' || !$request->getAttribute(ServerRequestAttributes::TRUSTED_PROXY) || !$request->hasHeader($trustedHeader)) {
+            return null;
         }
-        $trustedHeaders = array_map('trim', explode(',', $trustedHeaders));
-
-        foreach ($trustedHeaders as $trustedHeader) {
-            if (!$request->hasHeader($trustedHeader)) {
-                continue;
-            }
-            if (strtolower($trustedHeader) === 'forwarded') {
-                $forwardedHeaderValue = $this->getForwardedHeader($type, $request->getHeader($trustedHeader));
-                if ($forwardedHeaderValue !== null) {
-                    yield $forwardedHeaderValue;
-                }
-            } else {
-                yield array_map('trim', explode(', ', implode(',', $request->getHeader($trustedHeader))));
-            }
+        if (strtolower($trustedHeader) === 'forwarded') {
+            return $this->getForwardedHeader($type, $request->getHeader($trustedHeader));
         }
-
-        yield null;
+        return array_map('trim', explode(',', implode(',', $request->getHeader($trustedHeader))));
     }
 
     /**
@@ -193,7 +190,7 @@ class TrustedProxiesMiddleware implements MiddlewareInterface
      */
     protected function getFirstTrustedProxyHeaderValue($type, ServerRequestInterface $request)
     {
-        $values = $this->getTrustedProxyHeaderValues($type, $request)->current();
+        $values = $this->getTrustedProxyHeaderValues($type, $request);
         return $values !== null ? reset($values) : null;
     }
 
@@ -205,7 +202,7 @@ class TrustedProxiesMiddleware implements MiddlewareInterface
      */
     protected function ipIsTrustedProxy($ipAddress): bool
     {
-        if (filter_var($ipAddress, FILTER_VALIDATE_IP) === false) {
+        if (filter_var($ipAddress, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4 | FILTER_FLAG_IPV6) === false) {
             return false;
         }
         $allowedProxies = $this->settings['proxies'];
@@ -238,8 +235,9 @@ class TrustedProxiesMiddleware implements MiddlewareInterface
     /**
      * Get the most trusted client's IP address.
      *
-     * This is the right-most address in the trusted client IP header, that is not a trusted proxy address.
-     * If all proxies are trusted, this is the left-most address in the header.
+     * This is the right-most valid address in the trusted client IP header, that is not a trusted proxy address.
+     * If all proxies are trusted ("*", deprecated and only meant for development), this is the left-most valid
+     * address in the header.
      * If no proxies are trusted or no client IP header is trusted, this is the remote address of the machine
      * directly connected to the server.
      *
@@ -254,41 +252,51 @@ class TrustedProxiesMiddleware implements MiddlewareInterface
         }
 
         $ipAddress = $server['REMOTE_ADDR'];
-        $trustedIpHeaders = $this->getTrustedProxyHeaderValues(self::HEADER_CLIENT_IP, $request);
-        $trustedIpHeader = [];
-        while ($trustedIpHeaders->valid()) {
-            $trustedIpHeader = $trustedIpHeaders->current();
-            if ($trustedIpHeader === null || empty($this->settings['proxies'])) {
-                return $server['REMOTE_ADDR'];
-            }
-            $ipAddress = reset($trustedIpHeader);
-            if (filter_var($ipAddress, FILTER_VALIDATE_IP, FILTER_FLAG_NO_RES_RANGE | FILTER_FLAG_NO_PRIV_RANGE) !== false) {
-                break;
-            }
-            $trustedIpHeaders->next();
-        }
 
-        if ($this->settings['proxies'] === '*') {
+        $ipCandidates = $this->getTrustedProxyHeaderValues(self::HEADER_CLIENT_IP, $request) ?? [];
+
+        if (empty($ipCandidates) || empty($this->settings['proxies'])) {
             return $ipAddress;
         }
 
-        $ipAddress = false;
-        foreach (array_reverse($trustedIpHeader) as $headerIpAddress) {
-            if (preg_match('/^\[([^]]+)]:(\d+)$/', $headerIpAddress, $matches)) { // IPv6 with port [ip]:port
-                $ipAddress = $matches[1];
-            } elseif (filter_var($headerIpAddress, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6)) { // IPv6 without port
-                $ipAddress = $headerIpAddress;
-            } elseif (strpos($headerIpAddress, ':') !== false) { // IPv4 with port
-                $parts = explode(':', $headerIpAddress);
-                if (count($parts) === 2) {
-                    $ipAddress = $parts[0];
+        // with trusted proxies * we pick the first valid item from the left (SPOOFABLE -> DEPRECATED)
+        if ($this->settings['proxies'] === '*') {
+            foreach ($ipCandidates as $ipCandidate) {
+                if (preg_match('/^\[([^]]+)]:(\d+)$/', $ipCandidate, $matches)) { // IPv6 with port [ip]:port
+                    return $matches[1];
+                } elseif (filter_var($ipCandidate, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6)) { // IPv6 without port
+                    return $ipCandidate;
+                } elseif (strpos($ipCandidate, ':') !== false) { // IPv4 with port
+                    $parts = explode(':', $ipCandidate);
+                    if (count($parts) === 2) {
+                        return $parts[0];
+                    }
+                } elseif (filter_var($ipCandidate, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4)) { // IPv4 address
+                    return $ipCandidate;
                 }
-            } elseif (filter_var($headerIpAddress, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4)) { // IPv4 address
-                $ipAddress = $headerIpAddress;
             }
+            return $ipAddress;
+        }
 
-            if ($ipAddress !== false && !$this->ipIsTrustedProxy($ipAddress)) {
-                break;
+        // with explicitly configured proxies we pick the first valid item from the right that is not trusted proxy
+        if ($this->ipIsTrustedProxy($ipAddress)) {
+            foreach (array_reverse($ipCandidates) as $ipCandidateString) {
+                $ipCandidate = null;
+                if (preg_match('/^\[([^]]+)]:(\d+)$/', $ipCandidateString, $matches)) { // IPv6 with port [ip]:port
+                    $ipCandidate = $matches[1];
+                } elseif (filter_var($ipCandidateString, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6)) { // IPv6 without port
+                    $ipCandidate = $ipCandidateString;
+                } elseif (strpos($ipCandidateString, ':') !== false) { // IPv4 with port
+                    $parts = explode(':', $ipCandidateString);
+                    if (count($parts) === 2) {
+                        $ipCandidate = $parts[0];
+                    }
+                } elseif (filter_var($ipCandidateString, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4)) { // IPv4 address
+                    $ipCandidate = $ipCandidateString;
+                }
+                if (is_string($ipCandidate) && !$this->ipIsTrustedProxy($ipCandidate)) {
+                    return $ipCandidate;
+                }
             }
         }
 
