@@ -13,9 +13,8 @@ namespace Neos\Flow\Tests\Unit\Persistence\Doctrine\DataTypes;
 * information, please view the LICENSE file which was distributed with this
 * source code.
 */
-use PHPUnit\Framework\Attributes\Test;
+
 use Doctrine\DBAL\Platforms\AbstractPlatform;
-use PHPUnit\Framework\MockObject\MockObject;
 use Neos\Flow\Persistence\Doctrine\DataTypes\JsonArrayType;
 use Neos\Flow\Persistence\PersistenceManagerInterface;
 use Neos\Flow\Tests\Unit\Property\TypeConverter\Fixture\ArrayBasedValueObject;
@@ -24,6 +23,9 @@ use Neos\Flow\Tests\Unit\Property\TypeConverter\Fixture\FloatBasedValueObject;
 use Neos\Flow\Tests\Unit\Property\TypeConverter\Fixture\IntegerBasedValueObject;
 use Neos\Flow\Tests\Unit\Property\TypeConverter\Fixture\StringBasedValueObject;
 use Neos\Flow\Tests\UnitTestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\MockObject\MockObject;
 
 final class JsonArrayTypeTest extends UnitTestCase
 {
@@ -56,6 +58,23 @@ final class JsonArrayTypeTest extends UnitTestCase
         $this->inject($this->jsonArrayTypeMock, 'persistenceManager', $this->createStub(PersistenceManagerInterface::class));
         $json = $this->jsonArrayTypeMock->convertToDatabaseValue(['simplestring',1,['nestedArray']], $this->createStub(AbstractPlatform::class));
         self::assertEquals("{\n    \"0\": \"simplestring\",\n    \"1\": 1,\n    \"2\": {\n        \"0\": \"nestedArray\"\n    }\n}", $json);
+    }
+
+    public static function forbiddenKeysYieldExceptionDataProvider(): \Generator
+    {
+        yield 'forbidden key __flow_object_type' => [['__flow_object_type' => 'whatever']];
+        yield 'forbidden key __value_object_type' => [['__value_object_type' => 'whatever']];
+        yield 'forbidden nested key __flow_object_type' => [['some_key' => ['__flow_object_type' => 'whatever']]];
+        yield 'forbidden nested key __value_object_type' => [['some_key' => ['__value_object_type' => 'whatever']]];
+    }
+
+    #[Test]
+    #[DataProvider('forbiddenKeysYieldExceptionDataProvider')]
+    public function forbiddenKeysYieldException(array $data): void
+    {
+        $this->inject($this->jsonArrayTypeMock, 'persistenceManager', $this->createMock(PersistenceManagerInterface::class));
+        $this->expectException(\RuntimeException::class);
+        $this->jsonArrayTypeMock->convertToDatabaseValue($data, $this->createStub(AbstractPlatform::class));
     }
 
     /**
@@ -213,4 +232,5 @@ final class JsonArrayTypeTest extends UnitTestCase
         /** @var FloatBasedValueObject $valueObject */
         $this->assertEqualsWithDelta(17.777, $valueObject->getValue(), PHP_FLOAT_EPSILON);
     }
+
 }
