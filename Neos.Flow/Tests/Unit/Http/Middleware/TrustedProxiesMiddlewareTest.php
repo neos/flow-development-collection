@@ -592,8 +592,8 @@ final class TrustedProxiesMiddlewareTest extends UnitTestCase
         string $remoteAddress,
         array|string $trustedProxyConfiguration,
         ?string $forwardedForHeader,
-        string $expectedIp): void
-    {
+        string $expectedIp
+    ): void {
         $serverEnvironment = [
             'HTTP_USER_AGENT' => 'Flow/' . FLOW_VERSION_BRANCH . '.x',
             'HTTP_HOST' => 'flow.neos.io',
