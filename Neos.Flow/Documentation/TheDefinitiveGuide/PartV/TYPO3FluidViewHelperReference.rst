@@ -3,7 +3,7 @@
 TYPO3 Fluid ViewHelper Reference
 ================================
 
-This reference was automatically generated from code on 2024-03-14
+This reference was automatically generated from code on 2026-12-03
 
 
 .. _`TYPO3 Fluid ViewHelper Reference: f:alias`:
@@ -321,6 +321,56 @@ Will be nothing.
 
 
 
+.. _`TYPO3 Fluid ViewHelper Reference: f:constant`:
+
+f:constant
+----------
+
+Wrapper for PHPs :php:`constant` function.
+See https://www.php.net/manual/function.constant.php.
+
+Examples
+========
+
+Get built-in PHP constant
+-------------------------
+
+::
+
+   {f:constant(name: 'PHP_INT_MAX')}
+
+Output::
+
+   9223372036854775807
+   (Depending on CPU architecture).
+
+Get class constant
+------------------
+
+::
+
+   {f:constant(name: '\Vendor\Package\Class::CONSTANT')}
+
+Get enum value
+--------------
+
+::
+
+   {f:constant(name: '\Vendor\Package\Enum::CASE')}
+
+:Implementation: TYPO3Fluid\\Fluid\\ViewHelpers\\ConstantViewHelper
+
+
+
+
+Arguments
+*********
+
+* ``name`` (string, *optional*): String representation of a PHP constant or enum
+
+
+
+
 .. _`TYPO3 Fluid ViewHelper Reference: f:count`:
 
 f:count
@@ -430,7 +480,7 @@ Arguments
 
 * ``values`` (array, *optional*): The array or object implementing \ArrayAccess (for example \SplObjectStorage) to iterated over
 
-* ``as`` (strong): The name of the iteration variable
+* ``as`` (string): The name of the iteration variable
 
 
 
@@ -475,11 +525,11 @@ Output::
 Arguments
 *********
 
-* ``typeOnly`` (boolean, *optional*): If TRUE, debugs only the type of variables
+* ``typeOnly`` (boolean, *optional*): If true, debugs only the type of variables
 
 * ``levels`` (integer, *optional*): Levels to render when rendering nested objects/arrays
 
-* ``html`` (boolean, *optional*): Render HTML. If FALSE, output is indented plaintext
+* ``html`` (boolean, *optional*): Render HTML. If false, output is indented plaintext
 
 
 
@@ -521,8 +571,8 @@ Output content if condition is not met
 
 Output::
 
-    Everything inside the "else" tag is displayed if the condition evaluates to FALSE.
-    Otherwise nothing is outputted in this example.
+    Everything inside the "else" tag is displayed if the condition evaluates to false.
+    Otherwise, nothing is outputted in this example.
 
 :Implementation: TYPO3Fluid\\Fluid\\ViewHelpers\\ElseViewHelper
 
@@ -533,6 +583,37 @@ Arguments
 *********
 
 * ``if`` (boolean, *optional*): Condition expression conforming to Fluid boolean rules
+
+
+
+
+.. _`TYPO3 Fluid ViewHelper Reference: f:first`:
+
+f:first
+-------
+
+The FirstViewHelper returns the first item of an array.
+
+Example
+========
+
+::
+
+   <f:first value="{0: 'first', 1: 'second'}" />
+
+.. code-block:: text
+
+   first
+
+:Implementation: TYPO3Fluid\\Fluid\\ViewHelpers\\FirstViewHelper
+
+
+
+
+Arguments
+*********
+
+* ``value`` (array, *optional*)
 
 
 
@@ -615,7 +696,7 @@ Arguments
 
 * ``key`` (string, *optional*): Variable to assign array key to
 
-* ``reverse`` (boolean, *optional*): If TRUE, iterates in reverse
+* ``reverse`` (boolean, *optional*): If true, iterates in reverse
 
 * ``iteration`` (string, *optional*): The name of the variable to store iteration information (index, cycle, total, isFirst, isLast, isEven, isOdd)
 
@@ -795,11 +876,11 @@ Arguments
 
 * ``value`` (string, *optional*): Value to format
 
-* ``keepQuotes`` (boolean, *optional*): If TRUE quotes will not be replaced (ENT_NOQUOTES)
+* ``keepQuotes`` (boolean, *optional*): If true quotes will not be replaced (ENT_NOQUOTES)
 
 * ``encoding`` (string, *optional*): Encoding
 
-* ``doubleEncode`` (boolean, *optional*): If FALSE html entities will not be encoded
+* ``doubleEncode`` (boolean, *optional*): If false, html entities will not be encoded
 
 
 
@@ -1371,24 +1452,51 @@ f:if
 
 This ViewHelper implements an if/else condition.
 
-Conditions:
+Fluid Boolean Rules / Conditions:
+=================================
 
-As a condition is a boolean value, you can just use a boolean argument.
-Alternatively, you can write a boolean expression there.
+A condition is evaluated as a boolean value, so you can use any
+boolean argument, like a variable.
+Alternatively, you can use a full boolean expression.
+The entered expression is evaluated as a PHP expression. You can
+combine multiple expressions via :php:`&&` (logical AND) and
+:php:`||` (logical OR).
+
+An expression can also be prepended with the :php:`!` ("not") character,
+which will negate that expression.
+
+Have a look into the Fluid section of the "TYPO3 Explained" Documentation
+for more details about complex conditions.
+
 Boolean expressions have the following form:
 
-XX Comparator YY
+`is true` variant: `{variable}`::
 
-Comparator is one of: ==, !=, <, <=, >, >= and %
-The % operator converts the result of the % operation to boolean.
+      <f:if condition="{foo}">
+          Will be shown if foo is truthy.
+      </f:if>
 
-XX and YY can be one of:
+or `is false` variant: `!{variable}`::
 
-- number
-- Object Accessor
+      <f:if condition="!{foo}">
+          Will be shown if foo is falsy.
+      </f:if>
+
+or comparisons with expressions::
+
+      XX Comparator YY
+
+Comparator is one of: :php:`==, !=, <, <=, >, >=` and :php:`%`
+The :php:`%` operator (modulo) converts the result of the operation to
+boolean.
+
+`XX` and `YY` can be one of:
+
+- Number
+- String
+- Object Accessor (`object.property`)
 - Array
 - a ViewHelper
-- string
 
 ::
 
@@ -1401,8 +1509,9 @@ XX and YY can be one of:
       <f:if condition="{rank} == {k:bar()}">
           Checks if rank is equal to the result of the ViewHelper "k:bar"
       </f:if>
-      <f:if condition="{foo.bar} == 'stringToCompare'">
-          Will result in true if {foo.bar}'s represented value equals 'stringToCompare'.
+      <f:if condition="{object.property} == 'stringToCompare'">
+          Will result in true if {object.property}'s represented value
+          equals 'stringToCompare'.
       </f:if>
 
 Examples
@@ -1419,7 +1528,7 @@ Basic usage
 
 Output::
 
-    Everything inside the <f:if> tag is being displayed if the condition evaluates to TRUE.
+    Everything inside the <f:if> tag is being displayed if the condition evaluates to true.
 
 If / then / else
 ----------------
@@ -1431,16 +1540,16 @@ If / then / else
             This is being shown in case the condition matches.
         </f:then>
         <f:else>
-            This is being displayed in case the condition evaluates to FALSE.
+            This is being displayed in case the condition evaluates to false.
         </f:else>
     </f:if>
 
 Output::
 
-    Everything inside the "then" tag is displayed if the condition evaluates to TRUE.
-    Otherwise, everything inside the "else"-tag is displayed.
+    Everything inside the "then" tag is displayed if the condition evaluates to true.
+    Otherwise, everything inside the "else" tag is displayed.
 
-inline notation
+Inline notation
 ---------------
 
 ::
@@ -1449,8 +1558,31 @@ inline notation
 
 Output::
 
-    The value of the "then" attribute is displayed if the condition evaluates to TRUE.
-    Otherwise, everything the value of the "else"-attribute is displayed.
+    The value of the "then" attribute is displayed if the condition evaluates to true.
+    Otherwise, everything the value of the "else" attribute is displayed.
+
+Combining multiple conditions
+-----------------------------
+
+::
+
+    <f:if condition="{user.rank} > 100 && {user.type} == 'contributor'">
+        <f:then>
+            This is being shown in case both conditions match.
+        </f:then>
+        <f:else if="{user.rank} > 200 && ({user.type} == 'contributor' || {user.type} == 'developer')">
+            This is being displayed in case the first block of the condition evaluates to true and any condition in
+            the second condition block evaluates to true.
+        </f:else>
+        <f:else>
+            This is being displayed when none of the above conditions evaluated to true.
+        </f:else>
+    </f:if>
+
+Output::
+
+    Depending on which expression evaluated to true, that value is displayed.
+    If no expression matched, the contents inside the final "else" tag are displayed.
 
 :Implementation: TYPO3Fluid\\Fluid\\ViewHelpers\\IfViewHelper
 
@@ -1503,6 +1635,101 @@ Arguments
 *********
 
 * ``code`` (string, *optional*): Fluid code to be rendered as if it were part of the template rendering it. Can be passed as inline argument or tag content
+
+
+
+
+.. _`TYPO3 Fluid ViewHelper Reference: f:join`:
+
+f:join
+------
+
+The JoinViewHelper combines elements from an array into a single string.
+You can specify both a general separator and a special one for the last
+element, which serves as the delimiter between the elements.
+
+
+Examples
+========
+
+Simple join
+-----------
+::
+
+   <f:join value="{0: '1', 1: '2', 2: '3'}" />
+
+.. code-block:: text
+
+   123
+
+
+Join with separator
+-------------------
+
+::
+
+   <f:join value="{0: '1', 1: '2', 2: '3'}" separator=", " />
+
+.. code-block:: text
+
+   1, 2, 3
+
+
+Join with separator, and special one for the last
+-------------------------------------------------
+
+::
+
+   <f:join value="{0: '1', 1: '2', 2: '3'}" separator=", " separatorLast=" and " />
+
+.. code-block:: text
+
+   1, 2 and 3
+
+:Implementation: TYPO3Fluid\\Fluid\\ViewHelpers\\JoinViewHelper
+
+
+
+
+Arguments
+*********
+
+* ``value`` (array, *optional*): An array
+
+* ``separator`` (string, *optional*): The separator
+
+* ``separatorLast`` (string, *optional*): The separator for the last pair.
+
+
+
+
+.. _`TYPO3 Fluid ViewHelper Reference: f:last`:
+
+f:last
+------
+
+The LastViewHelper returns the last item of an array.
+
+Example
+========
+
+::
+
+   <f:last value="{0: 'first', 1: 'second'}" />
+
+.. code-block:: text
+
+   second
+
+:Implementation: TYPO3Fluid\\Fluid\\ViewHelpers\\LastViewHelper
+
+
+
+
+Arguments
+*********
+
+* ``value`` (array, *optional*)
 
 
 
@@ -1692,11 +1919,74 @@ Arguments
 
 * ``arguments`` (array, *optional*): Array of variables to be transferred. Use {_all} for all variables
 
-* ``optional`` (boolean, *optional*): If TRUE, considers the *section* optional. Partial never is.
+* ``optional`` (boolean, *optional*): If true, considers the *section* optional. Partial never is.
 
 * ``default`` (mixed, *optional*): Value (usually string) to be displayed if the section or partial does not exist
 
 * ``contentAs`` (string, *optional*): If used, renders the child content and adds it as a template variable with this name for use in the partial/section
+
+
+
+
+.. _`TYPO3 Fluid ViewHelper Reference: f:replace`:
+
+f:replace
+---------
+
+The ReplaceViewHelper replaces one or multiple strings with other
+strings. This ViewHelper mimicks PHP's :php:`str_replace()` function.
+However, it's also possible to provide replace pairs as associative array
+via the "replace" argument.
+
+
+Examples
+========
+
+Replace a single string
+-----------------------
+::
+
+   <f:replace value="Hello World" search="World" replace="Fluid" />
+
+.. code-block:: text
+
+   Hello Fluid
+
+
+Replace multiple strings
+------------------------
+::
+
+   <f:replace value="Hello World" search="{0: 'World', 1: 'Hello'}" replace="{0: 'Fluid', 1: 'Hi'}" />
+
+.. code-block:: text
+
+   Hi Fluid
+
+
+Replace multiple strings using associative array
+------------------------------------------------
+::
+
+   <f:replace value="Hello World" replace="{'World': 'Fluid', 'Hello': 'Hi'}" />
+
+.. code-block:: text
+
+   Hi Fluid
+
+:Implementation: TYPO3Fluid\\Fluid\\ViewHelpers\\ReplaceViewHelper
+
+
+
+
+Arguments
+*********
+
+* ``value`` (string, *optional*)
+
+* ``search`` (mixed, *optional*)
+
+* ``replace`` (mixed)
 
 
 
@@ -1803,6 +2093,73 @@ Output::
 
 :Implementation: TYPO3Fluid\\Fluid\\ViewHelpers\\SpacelessViewHelper
 
+
+
+
+
+.. _`TYPO3 Fluid ViewHelper Reference: f:split`:
+
+f:split
+-------
+
+The SplitViewHelper splits a string by the specified separator, which
+results in an array. The number of values in the resulting array can
+be limited with the limit parameter, which results in an array where
+the last item contains the remaining unsplit string.
+
+This ViewHelper mimicks PHP's :php:`explode()` function.
+
+
+Examples
+========
+
+Split with a separator
+-----------------------
+::
+
+   <f:split value="1,5,8" separator="," />
+
+.. code-block:: text
+
+   {0: '1', 1: '5', 2: '8'}
+
+
+Split using tag content as value
+--------------------------------
+
+::
+
+   <f:split separator="-">1-5-8</f:split>
+
+.. code-block:: text
+
+   {0: '1', 1: '5', 2: '8'}
+
+
+Split with a limit
+-------------------
+
+::
+
+   <f:split value="1,5,8" separator="," limit="2" />
+
+.. code-block:: text
+
+   {0: '1', 1: '5,8'}
+
+:Implementation: TYPO3Fluid\\Fluid\\ViewHelpers\\SplitViewHelper
+
+
+
+
+Arguments
+*********
+
+* ``value`` (string, *optional*): The string to explode
+
+* ``separator`` (string): Separator string to explode with
+
+* ``limit`` (int, *optional*): If limit is positive, a maximum of $limit items will be returned. If limit is negative, all items except for the last $limit items will be returned. 0 will be treated as 1.
 
 
 

@@ -3,7 +3,7 @@
 Flow Annotation Reference
 =========================
 
-This reference was automatically generated from code on 2024-03-14
+This reference was automatically generated from code on 2026-12-03
 
 
 .. _`Flow Annotation Reference: After`:
@@ -300,7 +300,7 @@ Arguments
 InjectConfiguration
 -------------------
 
-Used to enable property injection for configuration including settings.
+Used to enable property and constructor argument injection for configuration including settings.
 
 Flow will build Dependency Injection code for the property and try
 to inject the configured configuration.
@@ -313,21 +313,21 @@ to inject the configured configuration.
 Arguments
 *********
 
-* ``path`` (string|null): Path of a configuration which should be injected into the property.
+* ``path`` (?string): Path of a configuration which should be injected into the property.
   Can be specified as anonymous argument: InjectConfiguration("some.path")
   
   For type "Settings" this refers to the relative path (excluding the package key)
   
   Example: session.name
 
-* ``package`` (string|null): Defines the package key to be used for retrieving settings. If no package key is specified, we'll assume the
+* ``package`` (?string): Defines the package key to be used for retrieving settings. If no package key is specified, we'll assume the
   package to be the same which contains the class where the InjectConfiguration annotation is used.
   
   Note: This property is only supported for type "Settings"
   
   Example: Neos.Flow
 
-* ``type`` (string one of the ConfigurationManager::CONFIGURATION_TYPE_* constants): Type of Configuration (defaults to "Settings").
+* ``type`` (?string): Type of Configuration (defaults to "Settings").
 
 
 
@@ -452,6 +452,36 @@ Arguments
 *********
 
 * ``enabled`` (boolean): Whether proxy building for the target is disabled. (Can be given as anonymous argument.)
+
+
+
+
+.. _`Flow Annotation Reference: Route`:
+
+Route
+-----
+
+Adds a route configuration to a method
+
+This is a convenient way to add routes in project code
+but should not be used in libraries/packages that shall be
+configured for different use cases.
+
+:Applicable to: Method
+
+
+
+
+Arguments
+*********
+
+* ``uriPattern`` (string)
+
+* ``name`` (string)
+
+* ``httpMethods`` (array)
+
+* ``defaults`` (array)
 
 
 
