@@ -3,7 +3,7 @@
 Flow Annotation Reference
 =========================
 
-This reference was automatically generated from code on 2024-03-14
+This reference was automatically generated from code on 2026-12-03
 
 
 .. _`Flow Annotation Reference: After`:
@@ -300,7 +300,7 @@ Arguments
 InjectConfiguration
 -------------------
 
-Used to enable property injection for configuration including settings.
+Used to enable property and constructor argument injection for configuration including settings.
 
 Flow will build Dependency Injection code for the property and try
 to inject the configured configuration.
@@ -313,21 +313,21 @@ to inject the configured configuration.
 Arguments
 *********
 
-* ``path`` (string|null): Path of a configuration which should be injected into the property.
+* ``path`` (?string): Path of a configuration which should be injected into the property.
   Can be specified as anonymous argument: InjectConfiguration("some.path")
   
   For type "Settings" this refers to the relative path (excluding the package key)
   
   Example: session.name
 
-* ``package`` (string|null): Defines the package key to be used for retrieving settings. If no package key is specified, we'll assume the
+* ``package`` (?string): Defines the package key to be used for retrieving settings. If no package key is specified, we'll assume the
   package to be the same which contains the class where the InjectConfiguration annotation is used.
   
   Note: This property is only supported for type "Settings"
   
   Example: Neos.Flow
 
-* ``type`` (string one of the ConfigurationManager::CONFIGURATION_TYPE_* constants): Type of Configuration (defaults to "Settings").
+* ``type`` (?string): Type of Configuration (defaults to "Settings").
 
 
 
@@ -366,9 +366,9 @@ Arguments
 
 * ``pointcutExpression`` (string): The pointcut expression. (Can be given as anonymous argument.)
 
-* ``interfaceName`` (string|null): The interface name to introduce.
+* ``interfaceName`` (interface-string|null): The interface name to introduce.
 
-* ``traitName`` (string|null): The trait name to introduce
+* ``traitName`` (trait-string|null): The trait name to introduce
 
 
 
@@ -438,10 +438,17 @@ Arguments
 Proxy
 -----
 
-Used to disable proxy building for an object.
+Controls proxy class generation behavior for a class.
 
-If disabled, neither Dependency Injection nor AOP can be used
-on the object.
+This annotation allows you to:
+- Disable proxy building entirely (enabled=false) - useful for value objects, DTOs,
+  or classes that should not use Dependency Injection or AOP
+- Force generation of serialization code (forceSerializationCode=true) - rarely needed
+  escape hatch for edge cases where automatic detection of entity relationships fails
+
+When proxy building is disabled (enabled=false), neither Dependency Injection nor AOP
+can be used on the object. The class will be instantiated directly without any
+framework enhancements.
 
 :Applicable to: Class
 
@@ -451,7 +458,79 @@ on the object.
 Arguments
 *********
 
-* ``enabled`` (boolean): Whether proxy building for the target is disabled. (Can be given as anonymous argument.)
+* ``enabled`` (bool): Whether proxy building is enabled for this class.
+  
+  When set to false, Flow will not generate a proxy class, meaning:
+  - No Dependency Injection (no Flow\Inject annotations)
+  - No Aspect-Oriented Programming (no AOP advices)
+  - No automatic serialization handling
+  - The class is instantiated directly without any framework enhancements
+  
+  This is useful for simple value objects, DTOs, or utility classes that don't need
+  framework features and where you want to avoid the minimal overhead of proxy classes.
+  
+  (Can be given as anonymous argument.)
+
+* ``forceSerializationCode`` (bool): Force the generation of serialization code (__sleep/__wakeup methods) in the proxy class.
+  
+  Flow automatically detects when serialization code is needed (e.g., when a class has entity
+  properties, injected dependencies, or transient properties) and generates the appropriate
+  __sleep() and __wakeup() methods. These methods handle:
+  - Converting entity references to metadata (class name + persistence identifier)
+  - Removing injected and framework-internal properties before serialization
+  - Restoring entity references and re-injecting dependencies after deserialization
+  
+  This flag serves as an **escape hatch for rare edge cases** where automatic detection fails,
+  such as:
+  - Complex generic/template types that aren't fully parsed (e.g., ComplexType<Entity>)
+  - Deeply nested entity structures where type hints don't reveal the entity relationship
+  - Union or intersection types with entities that the reflection system cannot fully analyze
+  - Properties with dynamic types where documentation hints are non-standard
+  
+  IMPORTANT: You should rarely need this flag. Flow's automatic detection handles:
+  - Properties typed with Flow\Entity classes
+  - Properties with Flow\Inject annotations
+  - Properties with Flow\Transient annotations
+  - Classes with AOP advices
+  - Session-scoped objects
+  
+  If you find yourself needing this flag for standard entity properties, injected dependencies,
+  or other common cases, this indicates a bug in Flow's detection logic that should be reported
+  at https://github.com/neos/flow-development-collection/issues
+  
+  Note: Disabling serialization code (not possible via this flag) would break classes with
+  AOP, injections, or entity relationships. To completely opt out of proxy features, use
+  enabled=false instead.
+
+
+
+
+.. _`Flow Annotation Reference: Route`:
+
+Route
+-----
+
+Adds a route configuration to a method
+
+This is a convenient way to add routes in project code
+but should not be used in libraries/packages that shall be
+configured for different use cases.
+
+:Applicable to: Method
+
+
+
+
+Arguments
+*********
+
+* ``uriPattern`` (string)
+
+* ``name`` (string)
+
+* ``httpMethods`` (array)
+
+* ``defaults`` (array)
 
 
 
@@ -564,11 +643,11 @@ Arguments
 
 * ``type`` (string|null): The validator type, either a FQCN or a Flow validator class name.
 
-* ``options`` (array): Options for the validator, validator-specific.
+* ``options`` (array&lt;mixed&gt;): Options for the validator, validator-specific.
 
 * ``argumentName`` (string): The name of the argument this annotation is attached to, if used on a method. (Can be given as anonymous argument.)
 
-* ``validationGroups`` (array): The validation groups for which this validator should be executed.
+* ``validationGroups`` (array&lt;int,string&gt;): The validation groups for which this validator should be executed.
 
 
 
@@ -585,7 +664,7 @@ ValidationGroups
 Arguments
 *********
 
-* ``validationGroups`` (array): The validation groups for which validation on this method should be executed. (Can be given as anonymous argument.)
+* ``validationGroups`` (array&lt;int,string&gt;): The validation groups for which validation on this method should be executed. (Can be given as anonymous argument.)
 
 
 
