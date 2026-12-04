@@ -18,6 +18,7 @@ use Neos\Flow\ObjectManagement\ObjectManagerInterface;
 use Neos\Flow\ObjectManagement\Proxy\RelatedEntitiesContainer;
 use Neos\Flow\Persistence\PersistenceManagerInterface;
 use Neos\Flow\Tests\Unit\ObjectManagement\Fixture\ClassUsingObjectSerializationTrait;
+use Neos\Flow\Tests\Unit\ObjectManagement\Fixture\ProxyLikeClassUsingObjectSerializationTrait;
 use Neos\Flow\Tests\Unit\ObjectManagement\Fixture\SomeEntity;
 use Neos\Flow\Tests\Unit\ObjectManagement\Fixture\SomeEntityDoctrineProxy;
 use Neos\Flow\Tests\Unit\ObjectManagement\Fixture\SomeImplementation;
@@ -325,6 +326,50 @@ class ObjectSerializationTraitTest extends UnitTestCase
         $this->expectExceptionCode(1756936954);
 
         $this->subject->serializeRelatedEntities();
+    }
+
+    /**
+     * Entities hydrated by Doctrine are instantiated without calling their constructor, so the
+     * container the proxy constructor creates is missing.
+     *
+     * @see https://github.com/neos/flow-development-collection/issues/3640
+     */
+    #[Test]
+    public function theRelatedEntitiesContainerIsCreatedIfTheConstructorWasNotCalled(): void
+    {
+        $entity = new SomeEntity();
+        $subject = (new \ReflectionClass(ProxyLikeClassUsingObjectSerializationTrait::class))->newInstanceWithoutConstructor();
+        $subject->entityProperty = $entity;
+        $this->letPersistenceManagerKnowEntity($entity, 'the-identifier');
+
+        $propertiesToSerialize = $subject->serializeRelatedEntities();
+
+        self::assertContains('Flow_Persistence_RelatedEntitiesContainer', $propertiesToSerialize);
+        self::assertNotContains('entityProperty', $propertiesToSerialize);
+        self::assertSame('the-identifier', iterator_to_array($subject->getRelatedEntitiesContainer())[0]['i']);
+    }
+
+    #[Test]
+    public function uninitializedPropertiesAreNotSerialized(): void
+    {
+        $subject = (new \ReflectionClass(ProxyLikeClassUsingObjectSerializationTrait::class))->newInstanceWithoutConstructor();
+
+        self::assertNotContains('uninitializedProperty', $subject->serializeRelatedEntities());
+    }
+
+    #[Test]
+    public function objectsInstantiatedWithoutConstructorCanBeSerializedAndRestored(): void
+    {
+        $entity = new SomeEntity();
+        $restoredEntity = new SomeEntity('restored');
+        $subject = (new \ReflectionClass(ProxyLikeClassUsingObjectSerializationTrait::class))->newInstanceWithoutConstructor();
+        $subject->entityProperty = $entity;
+        $this->letPersistenceManagerKnowEntity($entity, 'the-identifier');
+        $this->mockPersistenceManager->method('getObjectByIdentifier')->with('the-identifier', SomeEntity::class, true)->willReturn($restoredEntity);
+
+        $unserializedSubject = unserialize(serialize($subject));
+
+        self::assertSame($restoredEntity, $unserializedSubject->entityProperty);
     }
 
     #[Test]

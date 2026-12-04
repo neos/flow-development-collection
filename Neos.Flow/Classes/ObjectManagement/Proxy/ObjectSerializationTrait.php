@@ -36,6 +36,13 @@ trait ObjectSerializationTrait
     {
         $propertiesToSerialize = [];
         $reflectedClass = new \ReflectionClass(__CLASS__);
+        // The proxy constructor creates the related entities container, but objects can be instantiated
+        // without calling their constructor, e.g. entities hydrated by Doctrine. Create it now, so related
+        // entities can still be stored as references.
+        if ($reflectedClass->hasProperty('Flow_Persistence_RelatedEntitiesContainer')
+            && !$reflectedClass->getProperty('Flow_Persistence_RelatedEntitiesContainer')->isInitialized($this)) {
+            $this->Flow_Persistence_RelatedEntitiesContainer = new RelatedEntitiesContainer();
+        }
         $allReflectedProperties = $reflectedClass->getProperties();
         foreach ($allReflectedProperties as $reflectionProperty) {
             $propertyName = $reflectionProperty->name;
@@ -51,6 +58,11 @@ trait ObjectSerializationTrait
                 continue;
             }
             if ($reflectionProperty->isStatic() || in_array($propertyName, $transientProperties, true)) {
+                continue;
+            }
+            // Typed properties without a default value stay uninitialized if the constructor was not
+            // called. They must not be accessed, and serialize() would skip them anyway.
+            if (!$reflectionProperty->isInitialized($this)) {
                 continue;
             }
             if (is_array($this->$propertyName) || ($this->$propertyName instanceof \ArrayObject || $this->$propertyName instanceof \SplObjectStorage || $this->$propertyName instanceof Collection)) {
