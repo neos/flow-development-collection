@@ -157,6 +157,9 @@ class FileBackend extends SimpleFileBackend implements PhpCapableBackendInterfac
         if ($entryIdentifier === '') {
             throw new \InvalidArgumentException('The specified entry identifier must not be empty.', 1298114280);
         }
+        if ($entryIdentifier === 'FrozenCache.data') {
+            throw new \InvalidArgumentException('The entry identifier "FrozenCache.data" is not allowed.', 1795091249);
+        }
         if ($this->frozen === true) {
             throw new \RuntimeException(sprintf('Cannot add or modify cache entry because the backend of cache "%s" is frozen.', $this->cacheIdentifier), 1323344192);
         }

@@ -23,6 +23,7 @@ use Neos\Flow\Http\Cookie;
 use Neos\Flow\Http\RequestHandler;
 use Neos\Flow\ObjectManagement\ObjectManagerInterface;
 use Neos\Flow\Security\Context;
+use Neos\Flow\Session\Aspect\LazyLoadingAspect;
 use Neos\Flow\Session\Data\SessionIdentifier;
 use Neos\Flow\Session\Data\SessionKeyValueStore;
 use Neos\Flow\Session\Data\SessionMetaData;
@@ -109,7 +110,11 @@ final class SessionTest extends UnitTestCase
         $this->mockSecurityContext = $this->createMock(Context::class);
 
         $this->mockObjectManager = $this->createMock(ObjectManagerInterface::class);
-        $this->mockObjectManager->method('get')->with(Context::class)->willReturn($this->mockSecurityContext);
+        $this->mockObjectManager->expects(self::any())->method('get')->willReturnMap([
+            [Context::class, $this->mockSecurityContext],
+            [LazyLoadingAspect::class, $this->createMock(LazyLoadingAspect::class)],
+        ]);
+        $this->mockObjectManager->expects(self::any())->method('getSessionInstances')->willReturn([]);
     }
 
     #[Test]
@@ -794,6 +799,8 @@ final class SessionTest extends UnitTestCase
 
         $this->inject($session1, 'settings', $this->settings);
         $this->inject($session2, 'settings', $this->settings);
+        $this->inject($session1, 'objectManager', $this->mockObjectManager);
+        $this->inject($session2, 'objectManager', $this->mockObjectManager);
 
         $sessionMetaDataStore = $this->createSessionMetaDataStore();
         $sessionKeyValueStore = $this->createSessionKeyValueStore();
@@ -857,6 +864,49 @@ final class SessionTest extends UnitTestCase
 
         self::assertFalse($sessionKeyValueStore->has($sessionMetaData->storageIdentifier, 'session 1 key 1'));
         self::assertFalse($sessionKeyValueStore->has($sessionMetaData->storageIdentifier, 'session 1 key 2'));
+    }
+
+    #[Test]
+    public function destroyForgetsSessionScopedInstancesOfTheCurrentSession()
+    {
+        $sessionInstance = new \stdClass();
+
+        $mockLazyLoadingAspect = $this->createMock(LazyLoadingAspect::class);
+        $mockLazyLoadingAspect->expects(self::once())->method('resetSessionInstances');
+
+        $mockObjectManager = $this->createMock(ObjectManagerInterface::class);
+        $mockObjectManager->method('get')->willReturnMap([
+            [Context::class, $this->mockSecurityContext],
+            [LazyLoadingAspect::class, $mockLazyLoadingAspect],
+        ]);
+        $mockObjectManager->method('getSessionInstances')->willReturn([$sessionInstance]);
+        $mockObjectManager->method('getObjectNameByClassName')->with(\stdClass::class)->willReturn('Some.Session:Object');
+        $mockObjectManager->expects(self::once())->method('forgetInstance')->with('Some.Session:Object');
+
+        $session = Session::create();
+        $this->inject($session, 'objectManager', $mockObjectManager);
+        $this->inject($session, 'settings', $this->settings);
+        $this->inject($session, 'sessionMetaDataStore', $this->createSessionMetaDataStore());
+        $this->inject($session, 'sessionKeyValueStore', $this->createSessionKeyValueStore());
+
+        $session->start();
+        $session->destroy(__METHOD__);
+    }
+
+    #[Test]
+    public function destroyDoesNotForgetSessionScopedInstancesWhenDestroyingARemoteSession()
+    {
+        $mockObjectManager = $this->createMock(ObjectManagerInterface::class);
+        $mockObjectManager->expects(self::never())->method('getSessionInstances');
+        $mockObjectManager->expects(self::never())->method('forgetInstance');
+
+        $session = Session::createRemote('ZPjPj3A0Opd7JeDoe7rzUQYCoDMcxscb', '6e988eaa-7010-4ee8-bfb8-96ea4b40ec16', 1354293259, []);
+        $this->inject($session, 'objectManager', $mockObjectManager);
+        $this->inject($session, 'settings', $this->settings);
+        $this->inject($session, 'sessionMetaDataStore', $this->createSessionMetaDataStore());
+        $this->inject($session, 'sessionKeyValueStore', $this->createSessionKeyValueStore());
+
+        $session->destroy(__METHOD__);
     }
 
     /**

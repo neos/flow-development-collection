@@ -13,6 +13,7 @@ namespace Neos\Flow\Tests\Functional\Property;
  * information, please view the LICENSE file which was distributed with this
  * source code.
  */
+
 use Neos\Flow\Property\Exception;
 use Neos\Flow\Property\PropertyMapper;
 use Neos\Flow\Property\PropertyMappingConfiguration;
@@ -289,6 +290,53 @@ final class PropertyMapperTest extends FunctionalTestCase
 
         $mappingResult = $this->propertyMapper->convert($source, TestClass::class, $configuration);
         self::assertInstanceOf(TestClass::class, $mappingResult);
+    }
+
+    public static function excludedSourcePropertyNames(): array
+    {
+        return [
+            ['name'],
+            ['NAME'],
+            ['Name'],
+            ['nAME'],
+        ];
+    }
+
+    #[Test]
+    #[DataProvider('excludedSourcePropertyNames')]
+    public function propertiesExcludedViaAllowAllPropertiesExceptAreNotMapped(string $sourcePropertyName): void
+    {
+        $configuration = $this->propertyMapper->buildPropertyMappingConfiguration();
+        $configuration->allowAllPropertiesExcept('name');
+
+        $this->assertPropertyIsNotMapped($sourcePropertyName, $configuration);
+    }
+
+    #[Test]
+    #[DataProvider('excludedSourcePropertyNames')]
+    public function propertiesExcludedViaSkipPropertiesAreNotMapped(string $sourcePropertyName): void
+    {
+        $configuration = $this->propertyMapper->buildPropertyMappingConfiguration();
+        $configuration->allowAllProperties()->skipProperties('name');
+
+        $this->assertPropertyIsNotMapped($sourcePropertyName, $configuration);
+    }
+
+    private function assertPropertyIsNotMapped(string $sourcePropertyName, PropertyMappingConfigurationInterface $configuration): void
+    {
+        $source = [
+            $sourcePropertyName => 'Smilla',
+            'size' => '42',
+        ];
+        try {
+            $result = $this->propertyMapper->convert($source, Fixtures\TestClass::class, $configuration);
+        } catch (Exception $exception) {
+            // refusing to map the source is a valid outcome, too
+            self::assertTrue(true);
+            return;
+        }
+        self::assertInstanceOf(Fixtures\TestClass::class, $result);
+        self::assertNull($result->getName());
     }
 
     /**
