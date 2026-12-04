@@ -61,7 +61,7 @@ class SimpleCache implements CacheInterface
      *
      * @param string $key An identifier used for this cache entry
      * @param mixed $value The variable to cache
-     * @param null|int|\DateInterval $ttl Lifetime of this cache entry in seconds. If NULL is specified, the default lifetime is used. "0" means unlimited lifetime.
+     * @param null|int|\DateInterval $ttl Lifetime of this cache entry in seconds. If NULL is specified, the default lifetime is used. "0" or negative integers are treted as delete
      * @return bool
      *
      * @throws Exception
@@ -77,7 +77,11 @@ class SimpleCache implements CacheInterface
             } else {
                 $lifetime = $ttl;
             }
-            $this->backend->set($key, serialize($value), [], $lifetime);
+            if ($lifetime === null || $lifetime > 0) {
+                $this->backend->set($key, serialize($value), [], $lifetime);
+            } else {
+                $this->backend->remove($key);
+            }
         } catch (\Throwable $throwable) {
             throw new Exception('An exception was thrown in retrieving the key from the cache backend.', 1515193492062, $throwable);
         }
@@ -224,12 +228,7 @@ class SimpleCache implements CacheInterface
      */
     protected function calculateLifetimeFromDateInterval(\DateInterval $ttl): int
     {
-        $lifetime = (int)(
-            ((int)$ttl->format('a')) * 86400
-            + $ttl->h * 3600
-            + $ttl->m * 60
-            + $ttl->s
-        );
-        return $lifetime;
+        $now = new \DateTimeImmutable();
+        return $now->add($ttl)->getTimestamp() - $now->getTimestamp();
     }
 }
