@@ -48,9 +48,8 @@ final readonly class InjectConfiguration
          */
         public ?string $package = null,
         /**
-         * Type of Configuration (defaults to "Settings").
-         *
-         * @param $type ?string one of the ConfigurationManager::CONFIGURATION_TYPE_* constants
+         * Type of Configuration (defaults to "Settings"), one of the
+         * ConfigurationManager::CONFIGURATION_TYPE_* constants.
          */
         public ?string $type = ConfigurationManager::CONFIGURATION_TYPE_SETTINGS
     ) {
