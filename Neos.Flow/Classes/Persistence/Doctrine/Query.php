@@ -562,6 +562,7 @@ class Query implements QueryInterface
      */
     public function in(string $propertyName, $operand)
     {
+        /** @phpstan-ignore function.alreadyNarrowedType (Annotations can be wrong) */
         if (!is_iterable($operand)) {
             throw new InvalidQueryException(sprintf('The "in" operator needs an array or Traversable as operand, %s given.', get_debug_type($operand)), 1795709659);
         }
