@@ -136,7 +136,7 @@ class ProxyClassBuilder
             // Forced serialization code also covers entities the type based detection cannot see,
             // e.g. inside an untyped array, so those classes need the related entities container, too.
             $couldHaveEntityRelations = $this->couldHaveEntityRelations($objectConfiguration)
-                || ($this->reflectionService->getClassAnnotation($className, Flow\Proxy::class)?->forceSerializationCode ?? false);
+                || ($this->reflectionService->getClassAnnotation($className, Flow\Proxy::class)->forceSerializationCode ?? false);
             $isProxyWithAop = in_array('\\' . AopProxyInterface::class, $proxyClass->getInterfaces());
             $serializeRelatedEntitiesCode = $this->buildSerializeRelatedEntitiesCode($objectConfiguration, $isProxyWithAop || $injectionCodeWasIntroduced);
             if ($serializeRelatedEntitiesCode !== '') {
@@ -187,7 +187,7 @@ class ProxyClassBuilder
         if ($className == '') {
             return '';
         }
-        $forceSerializationCode = $forceSerializationCode === false ? ($this->reflectionService->getClassAnnotation($className, Flow\Proxy::class)?->forceSerializationCode ?? false) : true;
+        $forceSerializationCode = $forceSerializationCode === false ? ($this->reflectionService->getClassAnnotation($className, Flow\Proxy::class)->forceSerializationCode ?? false) : true;
         $scopeAnnotation = $this->reflectionService->getClassAnnotation($className, Flow\Scope::class);
         $transientProperties = $this->reflectionService->getPropertyNamesByAnnotation($className, Flow\Transient::class);
         $injectedProperties = $this->reflectionService->getPropertyNamesByAnnotation($className, Flow\Inject::class);
@@ -239,7 +239,6 @@ class ProxyClassBuilder
         $commands = [];
         $injectedProperties = [];
         foreach ($objectConfiguration->getProperties() as $propertyName => $propertyConfiguration) {
-            assert($propertyConfiguration instanceof ConfigurationProperty);
             if ($propertyConfiguration->getAutowiring() === Configuration::AUTOWIRING_MODE_OFF) {
                 continue;
             }
