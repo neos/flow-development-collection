@@ -337,4 +337,35 @@ final class FlowAnnotationDriverTest extends FunctionalTestCase
             }
         }
     }
+
+    /**
+     * Makes sure that properties with id annotations are handled correctly
+     *
+     * @throws MappingException
+     */
+    #[Test]
+    public function propertiesWithAnnotatedIdEntityAreHandledCorrectly(): void
+    {
+        $classMetadata = new ClassMetadata(Fixtures\AnnotatedIdEntityAsProperty::class);
+        $driver = $this->objectManager->get(FlowAnnotationDriver::class);
+        $driver->loadMetadataForClass(Fixtures\AnnotatedIdEntityAsProperty::class, $classMetadata);
+
+        $expectedAnnotatedIdMapping = [
+            'fieldName' => 'annotatedId',
+            'columnName' => 'annotatedid',
+            'joinColumns' => [
+                0 => [
+                    'name' => 'annotatedid',
+                    'referencedColumnName' => 'id',
+                    'unique' => true
+                ]
+            ],
+            'mappedBy' => null,
+            'inversedBy' => null,
+        ];
+        $annotatedIdMapping = $classMetadata->getAssociationMapping('annotatedId');
+        foreach ($expectedAnnotatedIdMapping as $key => $value) {
+            self::assertEquals($value, $annotatedIdMapping[$key], sprintf('mapping for "annotatedId.%s" not as expected', $key));
+        }
+    }
 }
