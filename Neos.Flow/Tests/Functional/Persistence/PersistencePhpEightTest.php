@@ -41,7 +41,7 @@ use Neos\Utility\ObjectAccess;
  * Testcase for persistence
  *
  */
-final class PersistenceTestPHP8 extends FunctionalTestCase
+final class PersistencePhpEightTest extends FunctionalTestCase
 {
     /**
      * @var boolean
