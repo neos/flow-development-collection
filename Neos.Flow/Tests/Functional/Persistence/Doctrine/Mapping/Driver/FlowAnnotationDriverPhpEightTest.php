@@ -216,11 +216,11 @@ final class FlowAnnotationDriverPhpEightTest extends FunctionalTestCase
             'fieldName' => 'related',
             'columnName' => 'related',
             'joinTable' => [
-                'name' => 'neos_flow_tests_functional_persistence_fixtu_3a05f_related_join',
+                'name' => 'neos_flow_tests_functional_persistence_fixtu_bc0a3_related_join',
                 'schema' => null,
                 'joinColumns' => [
                     0 => [
-                        'name' => 'flow_fixtures_post',
+                        'name' => 'flow_fixturesphp8_post',
                         'referencedColumnName' => 'persistence_object_identifier',
                     ],
                 ],
@@ -236,10 +236,10 @@ final class FlowAnnotationDriverPhpEightTest extends FunctionalTestCase
                 ],
             ],
             'relationToSourceKeyColumns' => [
-                'flow_fixtures_post' => 'persistence_object_identifier',
+                'flow_fixturesphp8_post' => 'persistence_object_identifier',
             ],
             'joinTableColumns' => [
-                0 => 'flow_fixtures_post',
+                0 => 'flow_fixturesphp8_post',
                 1 => 'related_post_id',
             ],
             'relationToTargetKeyColumns' => [
@@ -331,7 +331,7 @@ final class FlowAnnotationDriverPhpEightTest extends FunctionalTestCase
         $entityManager = $this->objectManager->get(EntityManagerInterface::class);
         $schemaTool = new SchemaTool($entityManager);
         $schema = $schemaTool->getSchemaFromMetadata([$entityManager->getClassMetadata(OneToOneEntity2::class)]);
-        foreach ($schema->getTable('persistence_onetooneentity2')->getForeignKeys() as $foreignKey) {
+        foreach ($schema->getTable('persistence_php8_onetooneentity2')->getForeignKeys() as $foreignKey) {
             if ($foreignKey->getForeignTableName() === 'persistence_onetooneentity') {
                 self::fail();
             }
