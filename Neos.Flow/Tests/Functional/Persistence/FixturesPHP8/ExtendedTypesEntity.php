@@ -29,34 +29,34 @@ use Doctrine\ORM\Mapping as ORM;
 class ExtendedTypesEntity
 {
     #[ORM\Column(type: 'object', nullable: true)]
-    protected ?CommonObject $commonObject;
+    protected ?CommonObject $commonObject = null;
 
     #[ORM\Column(type: 'simple_array', nullable: true)]
-    protected ?array $simpleArray;
+    protected ?array $simpleArray = null;
 
     #[ORM\Column(type: 'flow_json_array', nullable: true)]
-    protected ?array $jsonArray;
+    protected ?array $jsonArray = null;
 
     #[ORM\Column(type: 'datetime', nullable: true)]
-    protected ?\DateTime $dateTime;
+    protected ?\DateTime $dateTime = null;
 
     #[ORM\Column(type: 'datetimetz', nullable: true)]
-    protected ?\DateTime $dateTimeTz;
+    protected ?\DateTime $dateTimeTz = null;
 
     #[ORM\Column(type: 'date', nullable: true)]
-    protected ?\DateTime $date;
+    protected ?\DateTime $date = null;
 
     #[ORM\Column(type: 'time', nullable: true)]
-    protected ?\DateTime $time;
+    protected ?\DateTime $time = null;
 
     #[ORM\Column(nullable: true)]
-    protected ?\DateTimeImmutable $dateTimeImmutable;
+    protected ?\DateTimeImmutable $dateTimeImmutable = null;
 
     /**
      * This is possible for b/c - see #1673
      */
     #[ORM\Column(nullable: true)]
-    protected \DateTimeInterface $dateTimeInterface;
+    protected ?\DateTimeInterface $dateTimeInterface = null;
 
     public function setTime(?\DateTime $time): self
     {

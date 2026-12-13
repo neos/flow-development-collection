@@ -74,10 +74,15 @@ Neos:
         eventSubscribers:
           'Neos\Flow\Tests\Functional\Persistence\Fixtures\EventSubscriber':
             'Neos\Flow\Tests\Functional\Persistence\Fixtures\EventSubscriber'
+          'Neos\Flow\Tests\Functional\Persistence\FixturesPHP8\EventSubscriber':
+            'Neos\Flow\Tests\Functional\Persistence\FixturesPHP8\EventSubscriber'
         eventListeners:
           'Neos\Flow\Tests\Functional\Persistence\Fixtures\EventListener':
             events: ['onFlush', 'preFlush', 'postFlush']
             listener: 'Neos\Flow\Tests\Functional\Persistence\Fixtures\EventListener'
+          'Neos\Flow\Tests\Functional\Persistence\FixturesPHP8\EventListener':
+            events: ['onFlush', 'preFlush', 'postFlush']
+            listener: 'Neos\Flow\Tests\Functional\Persistence\FixturesPHP8\EventListener'
 
     resource:
 
