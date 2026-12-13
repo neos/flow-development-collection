@@ -19,7 +19,7 @@ commands that may be available, use::
 
   ./flow help
 
-The following reference was automatically generated from code on 2026-12-01
+The following reference was automatically generated from code on 2026-12-13
 
 
 .. _`Flow Command Reference: NEOS.FLOW`:
@@ -939,7 +939,7 @@ Related commands
 ``neos.flow:package:freeze``
 ****************************
 
-**Freeze a package &lt;b&gt;(DEPRECATED)&lt;/b&gt;**
+**Freeze a package <b>(DEPRECATED)</b>**
 
 This function marks a package as **frozen** in order to improve performance
 in a development context. While a package is frozen, any modification of files
@@ -1001,7 +1001,7 @@ Options
 ``neos.flow:package:refreeze``
 ******************************
 
-**Refreeze a package &lt;b&gt;(DEPRECATED)&lt;/b&gt;**
+**Refreeze a package <b>(DEPRECATED)</b>**
 
 Refreezes a currently frozen package: all precompiled information is removed
 and file monitoring will consider the package exactly once, on the next
@@ -1051,7 +1051,7 @@ Related commands
 ``neos.flow:package:unfreeze``
 ******************************
 
-**Unfreeze a package &lt;b&gt;(DEPRECATED)&lt;/b&gt;**
+**Unfreeze a package <b>(DEPRECATED)</b>**
 
 Unfreezes a previously frozen package. On the next request, this package will
 be considered again by the file monitoring and related services – if they are
