@@ -37,6 +37,8 @@ use Neos\Flow\Tests\FunctionalTestCase;
 
 /**
  * Testcase for ORM annotation driver
+ *
+ * @deprecated this will be removed with Flow 10 once the doctrine annotation support is dropped
  */
 final class FlowAnnotationDriverTest extends FunctionalTestCase
 {
