@@ -41,7 +41,7 @@ use Neos\Utility\ObjectAccess;
  * Testcase for persistence
  *
  */
-final class PersistenceTestPHP8 extends FunctionalTestCase
+final class PersistencePhpEightTest extends FunctionalTestCase
 {
     /**
      * @var boolean
@@ -444,10 +444,10 @@ final class PersistenceTestPHP8 extends FunctionalTestCase
         self::assertNull($persistedExtendedTypesEntity->getDateTimeTz(), 'DateTimeTz');
         self::assertNull($persistedExtendedTypesEntity->getDate(), 'Date');
         self::assertNull($persistedExtendedTypesEntity->getTime(), 'Time');
+        self::assertNull($persistedExtendedTypesEntity->getJsonArray(), 'Json Array');
 
         // These types always returns an array, never NULL, even if the property is nullable
         self::assertEquals([], $persistedExtendedTypesEntity->getSimpleArray(), 'Simple Array');
-        self::assertEquals([], $persistedExtendedTypesEntity->getJsonArray(), 'Json Array');
     }
 
     #[Test]

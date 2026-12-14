@@ -32,7 +32,7 @@ class TestEntity
     protected string $name = '';
 
     #[ORM\ManyToOne]
-    protected TestEntity $relatedEntity;
+    protected ?TestEntity $relatedEntity = null;
 
     /**
      * @var Collection<ImportedSubEntity>
@@ -41,7 +41,7 @@ class TestEntity
     protected Collection $subEntities;
 
     #[ORM\ManyToOne]
-    protected TestValueObject $relatedValueObject;
+    protected ?TestValueObject $relatedValueObject = null;
 
     #[Flow\Validate(type: "NotEmpty", validationGroups: ["SomeOther"])]
     protected string $description = 'This is some text';
@@ -106,7 +106,7 @@ class TestEntity
         $this->relatedEntity = $relatedEntity;
     }
 
-    public function getRelatedEntity(): TestEntity
+    public function getRelatedEntity(): ?TestEntity
     {
         return $this->relatedEntity;
     }
@@ -142,7 +142,7 @@ class TestEntity
         $this->relatedValueObject = $relatedValueObject;
     }
 
-    public function getRelatedValueObject(): TestValueObject
+    public function getRelatedValueObject(): ?TestValueObject
     {
         return $this->relatedValueObject;
     }
