@@ -55,7 +55,7 @@ class AutocompleteController extends AbstractWidgetController
         $searchProperty = $this->widgetConfiguration['searchProperty'];
         $queryResult = $this->widgetConfiguration['objects'];
         if (!$queryResult instanceof QueryResultInterface) {
-            return json_encode([], JSON_THROW_ON_ERROR);
+            throw new \RuntimeException(sprintf('"objects" must be of type %s, %s given', QueryResultInterface::class, get_debug_type($queryResult)));
         }
         $query = clone $queryResult->getQuery();
         $constraint = $query->getConstraint();
