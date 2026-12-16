@@ -118,7 +118,7 @@ class IfHasRoleViewHelper extends AbstractConditionViewHelper
         /** @var Context $securityContext */
         $securityContext = $objectManager->get(Context::class);
 
-        if ($securityContext != null && !$securityContext->canBeInitialized()) {
+        if ($securityContext->canBeInitialized() === false) {
             return false;
         }
 
