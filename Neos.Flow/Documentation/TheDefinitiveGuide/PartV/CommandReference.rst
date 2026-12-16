@@ -19,7 +19,7 @@ commands that may be available, use::
 
   ./flow help
 
-The following reference was automatically generated from code on 2026-11-13
+The following reference was automatically generated from code on 2026-12-16
 
 
 .. _`Flow Command Reference: NEOS.FLOW`:
@@ -215,7 +215,7 @@ Related commands
 ``neos.flow:cache:show``
 ************************
 
-**&lt;no description available&gt;**
+**<no description available>**
 
 
 
@@ -294,7 +294,7 @@ Options
 ``neos.flow:configuration:listtypes``
 *************************************
 
-**&lt;no description available&gt;**
+**<no description available>**
 
 
 
@@ -898,7 +898,7 @@ Options
 ``neos.flow:middleware:list``
 *****************************
 
-**&lt;no description available&gt;**
+**<no description available>**
 
 
 
@@ -969,7 +969,7 @@ Options
 ``neos.flow:package:rescan``
 ****************************
 
-**&lt;no description available&gt;**
+**<no description available>**
 
 
 
@@ -1177,7 +1177,7 @@ Arguments
 ``neos.flow:schema:validate``
 *****************************
 
-**&lt;no description available&gt;**
+**<no description available>**
 
 
 
@@ -1202,7 +1202,7 @@ Options
 ``neos.flow:security:describerole``
 ***********************************
 
-**&lt;no description available&gt;**
+**<no description available>**
 
 
 
@@ -1223,7 +1223,7 @@ Arguments
 ``neos.flow:security:generatekeypair``
 **************************************
 
-**&lt;no description available&gt;**
+**<no description available>**
 
 
 
@@ -1317,7 +1317,7 @@ Related commands
 ``neos.flow:security:listroles``
 ********************************
 
-**&lt;no description available&gt;**
+**<no description available>**
 
 
 
@@ -1338,7 +1338,7 @@ Options
 ``neos.flow:security:showeffectivepolicy``
 ******************************************
 
-**&lt;no description available&gt;**
+**<no description available>**
 
 
 
@@ -1388,7 +1388,7 @@ Arguments
 ``neos.flow:security:showunprotectedactions``
 *********************************************
 
-**&lt;no description available&gt;**
+**<no description available>**
 
 
 
@@ -1470,7 +1470,7 @@ This is functionally equivalent to
 ``neos.flow:signal:listconnected``
 **********************************
 
-**&lt;no description available&gt;**
+**<no description available>**
 
 
 
