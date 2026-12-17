@@ -12,6 +12,7 @@ namespace Neos\Flow\Mvc;
  */
 
 use Neos\Flow\Annotations as Flow;
+use Neos\Flow\Mvc\Controller\Exception\InvalidControllerException;
 use Neos\Http\Factories\FlowUploadedFile;
 use Psr\Http\Message\ServerRequestInterface as HttpRequestInterface;
 use Neos\Flow\ObjectManagement\Exception\UnknownObjectException;
@@ -262,10 +263,15 @@ class ActionRequest
      * controller name
      *
      * @return string The controller's Object Name
+     * @throws InvalidControllerException
      * @api
      */
     public function getControllerObjectName(): string
     {
+        if ($this->controllerPackageKey === '') {
+            throw new InvalidControllerException('Controller object without a package cannot exist, this is an invalid route or request.', 1797516766221, null, $this);
+        }
+
         $possibleObjectName = '@package\@subpackage\Controller\@controllerController';
 
         $possibleObjectName = str_replace([
@@ -280,6 +286,7 @@ class ActionRequest
             '\\'
         ], $possibleObjectName);
 
+        $possibleObjectName = ltrim($possibleObjectName, '\\');
         $controllerObjectName = $this->objectManager->getCaseSensitiveObjectName($possibleObjectName);
         return $controllerObjectName ?: '';
     }
@@ -365,6 +372,7 @@ class ActionRequest
      * If there is no subpackage key set, the method returns NULL.
      *
      * @return string|null The subpackage key
+     * @throws InvalidControllerException
      * @api
      */
     public function getControllerSubpackageKey(): ?string
@@ -400,6 +408,7 @@ class ActionRequest
      * was set already (if not, the name of the default controller is returned)
      *
      * @return string Name of the controller
+     * @throws InvalidControllerException
      * @api
      */
     public function getControllerName(): string
@@ -437,6 +446,7 @@ class ActionRequest
      * Returns the name of the action the controller is supposed to execute.
      *
      * @return string Action name
+     * @throws InvalidControllerException
      * @api
      */
     public function getControllerActionName(): string

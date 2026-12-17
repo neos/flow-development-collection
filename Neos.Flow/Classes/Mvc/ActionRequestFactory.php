@@ -2,6 +2,7 @@
 namespace Neos\Flow\Mvc;
 
 use Neos\Flow\Http\Helper\UploadedFilesHelper;
+use Neos\Flow\Mvc\Controller\Exception\InvalidControllerException;
 use Neos\Utility\Arrays;
 use Psr\Http\Message\ServerRequestInterface;
 
@@ -82,12 +83,17 @@ class ActionRequestFactory
      */
     protected function setDefaultControllerAndActionNameIfNoneSpecified(ActionRequest $actionRequest): ActionRequest
     {
-        if ($actionRequest->getControllerName() === '') {
-            $actionRequest->setControllerName('Standard');
+        try {
+            if ($actionRequest->getControllerName() === '') {
+                $actionRequest->setControllerName('Standard');
+            }
+            if ($actionRequest->getControllerActionName() === '') {
+                $actionRequest->setControllerActionName('index');
+            }
+        } catch (InvalidControllerException $e) {
+            // This action request is invalid either way, we will do nothing here, but not throw at this point.
         }
-        if ($actionRequest->getControllerActionName() === '') {
-            $actionRequest->setControllerActionName('index');
-        }
+
 
         return $actionRequest;
     }
