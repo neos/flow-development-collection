@@ -12,6 +12,7 @@ namespace Neos\Flow\Security\RequestPattern;
  */
 
 use Neos\Flow\Mvc\ActionRequest;
+use Neos\Flow\Mvc\Controller\Exception\InvalidControllerException;
 use Neos\Flow\Security\Exception\InvalidRequestPatternException;
 use Neos\Flow\Security\RequestPatternInterface;
 
@@ -47,6 +48,11 @@ class ControllerObjectName implements RequestPatternInterface
         if (!isset($this->options['controllerObjectNamePattern'])) {
             throw new InvalidRequestPatternException('Missing option "controllerObjectNamePattern" in the ControllerObjectName request pattern configuration', 1446224501);
         }
-        return (boolean)preg_match('/^' . str_replace('\\', '\\\\', $this->options['controllerObjectNamePattern']) . '$/', $request->getControllerObjectName());
+        try {
+            $controllerObjectName = $request->getControllerObjectName();
+        } catch (InvalidControllerException $e) {
+            return false;
+        }
+        return (boolean)preg_match('/^' . str_replace('\\', '\\\\', $this->options['controllerObjectNamePattern']) . '$/', $controllerObjectName);
     }
 }
