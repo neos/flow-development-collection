@@ -53,6 +53,6 @@ class ControllerObjectName implements RequestPatternInterface
         } catch (InvalidControllerException $e) {
             return false;
         }
-        return (boolean)preg_match('/^' . str_replace('\\', '\\\\', $this->options['controllerObjectNamePattern']) . '$/', $request->getControllerObjectName());
+        return (boolean)preg_match('/^' . str_replace('\\', '\\\\', $this->options['controllerObjectNamePattern']) . '$/', $controllerObjectName);
     }
 }
