@@ -8,6 +8,7 @@ use Neos\Flow\Core\ApplicationContext;
 use Neos\Flow\ObjectManagement\Configuration\Configuration as ObjectConfiguration;
 use Neos\Flow\ObjectManagement\Configuration\ConfigurationArgument;
 use Neos\Flow\ObjectManagement\ObjectManager;
+use Neos\Flow\ObjectManagement\ObjectManagerInterface;
 use Neos\Flow\Tests\Unit\ObjectManagement\Fixture\BasicClass;
 use Neos\Flow\Tests\UnitTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -157,5 +158,41 @@ final class ObjectManagerTest extends UnitTestCase
 
         $objectManager->forgetInstance($fullyQualifiedName);
         self::assertFalse($objectManager->hasInstance(BasicClass::class));
+    }
+
+    #[Test]
+    public function registeringAnInstanceKeepsTheConfigurationOfProvidedInterfaces(): void
+    {
+        $objectManager = new ObjectManager($this->createStub(ApplicationContext::class), $this->createStub(LoggerInterface::class));
+        $objectManager->setObjects([
+            BasicClass::class => ['s' => ObjectConfiguration::SCOPE_SINGLETON, 'p' => 'Neos.Flow'],
+            // any existing interface works here, BasicClass does not have to implement it
+            \Countable::class => ['c' => BasicClass::class, 's' => ObjectConfiguration::SCOPE_SINGLETON, 'p' => 'Neos.Flow'],
+        ]);
+        $instance = new BasicClass();
+        $objectManager->setInstance(BasicClass::class, $instance);
+
+        self::assertSame($instance, $objectManager->getInstance(\Countable::class));
+        self::assertSame(BasicClass::class, $objectManager->getClassNameByObjectName(\Countable::class));
+        self::assertSame('Neos.Flow', $objectManager->getPackageKeyByObjectName(\Countable::class));
+
+        $objectManager->forgetInstance(\Countable::class);
+        self::assertSame($instance, $objectManager->get(\Countable::class));
+    }
+
+    #[Test]
+    public function setObjectsKeepsTheConfigurationOfTheObjectManagerItself(): void
+    {
+        $objectManager = new ObjectManager($this->createStub(ApplicationContext::class), $this->createStub(LoggerInterface::class));
+        $objectManager->setObjects([
+            ObjectManager::class => ['s' => ObjectConfiguration::SCOPE_SINGLETON, 'p' => 'Neos.Flow'],
+            ObjectManagerInterface::class => ['c' => ObjectManager::class, 's' => ObjectConfiguration::SCOPE_SINGLETON, 'p' => 'Neos.Flow'],
+        ]);
+
+        self::assertSame($objectManager, $objectManager->get(ObjectManagerInterface::class));
+        self::assertSame($objectManager, $objectManager->get(ObjectManager::class));
+        self::assertSame(ObjectManager::class, $objectManager->getClassNameByObjectName(ObjectManagerInterface::class));
+        self::assertSame('Neos.Flow', $objectManager->getPackageKeyByObjectName(ObjectManagerInterface::class));
+        self::assertSame('Neos.Flow', $objectManager->getPackageKeyByObjectName(ObjectManager::class));
     }
 }
