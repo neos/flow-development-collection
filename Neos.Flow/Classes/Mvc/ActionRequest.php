@@ -278,6 +278,7 @@ class ActionRequest
             '\\'
         ], $possibleObjectName);
 
+        $possibleObjectName = ltrim($possibleObjectName, '\\');
         $controllerObjectName = $this->objectManager->getCaseSensitiveObjectName($possibleObjectName);
         return $controllerObjectName ?: '';
     }
