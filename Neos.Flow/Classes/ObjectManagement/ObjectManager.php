@@ -124,8 +124,8 @@ class ObjectManager implements ObjectManagerInterface
 
         $this->objects = $objects;
         foreach ([ObjectManagerInterface::class, get_class($this)] as $objectName) {
-            $this->objects[$objectName][self::KEY_INSTANCE] = $this;
             $this->objects[$objectName][self::KEY_SCOPE] ??= ObjectConfiguration::SCOPE_SINGLETON;
+            $this->objects[$objectName][self::KEY_INSTANCE] = $this;
         }
     }
 
@@ -294,8 +294,8 @@ class ObjectManager implements ObjectManagerInterface
         }
         $this->objects[$className][self::KEY_INSTANCE] = $instance;
         foreach ($this->objects[$className][self::KEY_OBJECTNAMES_PROVIDED] ?? [] as $providedObjectName) {
-            $this->objects[$providedObjectName][self::KEY_INSTANCE] = $instance;
             $this->objects[$providedObjectName][self::KEY_SCOPE] ??= ObjectConfiguration::SCOPE_SINGLETON;
+            $this->objects[$providedObjectName][self::KEY_INSTANCE] = $instance;
         }
     }
 
