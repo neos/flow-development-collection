@@ -48,6 +48,14 @@ class PersistenceMagicAspect
     protected $reflectionService;
 
     /**
+     * The UUID version used for new Persistence_Object_Identifier values ("v4" or "v7")
+     *
+     * @Flow\InjectConfiguration("persistence.uuidVersion")
+     * @var string
+     */
+    protected $uuidVersion = 'v4';
+
+    /**
      * @Flow\Pointcut("classAnnotatedWith(Neos\Flow\Annotations\Entity) || classAnnotatedWith(Doctrine\ORM\Mapping\Entity)")
      */
     public function isEntity(): void
@@ -97,7 +105,11 @@ class PersistenceMagicAspect
     {
         /** @var PersistenceMagicInterface $proxy */
         $proxy = $joinPoint->getProxy();
-        ObjectAccess::setProperty($proxy, 'Persistence_Object_Identifier', Algorithms::generateUUID(), true);
+        $uuid = match ($this->uuidVersion) {
+            'v7' => Algorithms::generateUUIDv7(),
+            default => Algorithms::generateUUID(),
+        };
+        ObjectAccess::setProperty($proxy, 'Persistence_Object_Identifier', $uuid, true);
         $this->persistenceManager->registerNewObject($proxy);
     }
 

@@ -44,6 +44,18 @@ final class AlgorithmsTest extends UnitTestCase
     }
 
     #[Test]
+    public function generateUUIDv7GeneratesUuidVersion7String()
+    {
+        self::assertMatchesRegularExpression('/^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/', Algorithms::generateUUIDv7());
+    }
+
+    #[Test]
+    public function generateUUIDv7GeneratesNotTheSameUuidOnSubsequentCalls()
+    {
+        self::assertNotSame(Algorithms::generateUUIDv7(), Algorithms::generateUUIDv7());
+    }
+
+    #[Test]
     public function generateRandomBytesGeneratesRandomBytes()
     {
         self::assertSame(20, strlen(Algorithms::generateRandomBytes(20)));

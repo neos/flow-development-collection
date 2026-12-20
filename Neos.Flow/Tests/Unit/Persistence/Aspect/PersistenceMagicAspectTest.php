@@ -17,6 +17,7 @@ use Neos\Flow\Aop\JoinPointInterface;
 use Neos\Flow\Persistence\Aspect\PersistenceMagicAspect;
 use Neos\Flow\Persistence\PersistenceManagerInterface;
 use Neos\Flow\Tests\UnitTestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 
 /**
@@ -67,5 +68,29 @@ final class PersistenceMagicAspectTest extends UnitTestCase
         $this->persistenceMagicAspect->generateUuid($this->mockJoinPoint);
 
         self::assertSame(36, strlen($object->Persistence_Object_Identifier));
+    }
+
+    public static function uuidVersionDataProvider(): array
+    {
+        return [
+            'v4' => ['v4', '4'],
+            'v7' => ['v7', '7'],
+            'unknown version falls back to v4' => ['v1', '4'],
+        ];
+    }
+
+    #[Test]
+    #[DataProvider('uuidVersionDataProvider')]
+    public function generateUuidUsesConfiguredUuidVersion(string $configuredVersion, string $expectedVersionDigit)
+    {
+        $className = 'Class' . md5(uniqid((string)mt_rand(), true));
+        eval('class ' . $className . ' implements \Neos\Flow\Persistence\Aspect\PersistenceMagicInterface { public $Persistence_Object_Identifier = NULL; }');
+        $object = new $className();
+
+        $this->mockJoinPoint->method('getProxy')->willReturn($object);
+        $this->persistenceMagicAspect->_set('uuidVersion', $configuredVersion);
+        $this->persistenceMagicAspect->generateUuid($this->mockJoinPoint);
+
+        self::assertMatchesRegularExpression('/^[0-9a-f]{8}-[0-9a-f]{4}-' . $expectedVersionDigit . '[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/', $object->Persistence_Object_Identifier);
     }
 }

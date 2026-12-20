@@ -45,6 +45,21 @@ class Algorithms
     }
 
     /**
+     * Generates a time-ordered universally unique identifier (UUID) version 7 according to RFC 9562.
+     *
+     * @return string The universally unique id
+     * @throws Exception if the installed ramsey/uuid version does not support UUID version 7
+     */
+    public static function generateUUIDv7(): string
+    {
+        if (!method_exists(Uuid::class, 'uuid7')) {
+            throw new Exception('Generating UUID version 7 requires ramsey/uuid 4.4 or higher.', 1797741639);
+        }
+
+        return Uuid::uuid7()->toString();
+    }
+
+    /**
      * Returns a string of random bytes.
      *
      * @param int $count Number of bytes to generate
