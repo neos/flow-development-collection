@@ -1,0 +1,35 @@
+`8.4.10 (2026-12-21) <https://github.com/neos/flow-development-collection/releases/tag/8.4.10>`_
+================================================================================================
+
+Overview of merged pull requests
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+`BUGFIX: Persistence tests for PHP8 Fixtures are not executed <https://github.com/neos/flow-development-collection/pull/3684>`_
+-------------------------------------------------------------------------------------------------------------------------------
+
+The class ``Neos\\Flow\\Tests\\Functional\\Persistence\\PersistenceTestPHP8`` was intended to be a 1:1 copy of ``Neos\\Flow\\Tests\\Functional\\Persistence\\PersistenceTest`` but instead operate on the fixture folder ``Neos.Flow/Tests/Functional/Persistence/FixturesPHP8`` to verify that attributes are handled identical to annotations.
+
+see: `#3683 <https://github.com/neos/flow-development-collection/issues/3683>`_
+
+**Upgrade instructions**
+
+* Packages: ``Flow``
+
+`TASK: Raise allowed version of symfony/* packages <https://github.com/neos/flow-development-collection/pull/3659>`_
+--------------------------------------------------------------------------------------------------------------------
+
+* Resolves: `#3658 <https://github.com/neos/flow-development-collection/issues/3658>`_
+
+* Packages: ``Flow``
+
+`TASK: Update add-pr-label workflow permissions <https://github.com/neos/flow-development-collection/pull/3678>`_
+-----------------------------------------------------------------------------------------------------------------
+
+Added permissions for reading contents and writing pull requests, dropped the checkout.
+
+See https://blog.github.com/changelog/2026-11-02-pull_request_target-blocked-by-default-december-2/
+
+* Packages: ``Flow`` ``.github``
+
+`Detailed log <https://github.com/neos/flow-development-collection/compare/8.4.9...8.4.10>`_
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
