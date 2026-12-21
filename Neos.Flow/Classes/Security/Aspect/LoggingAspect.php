@@ -69,7 +69,7 @@ class LoggingAspect
             $logMessage = sprintf('Successfully re-authenticated tokens for account "%s"', $authenticationManager->getSecurityContext()->getAccount()->getAccountIdentifier());
         }
 
-        $this->securityLogger->info($logMessage, $this->getLogEnvironmentFromJoinPoint($joinPoint));
+        $this->securityLogger->debug($logMessage, $this->getLogEnvironmentFromJoinPoint($joinPoint));
     }
 
     /**
