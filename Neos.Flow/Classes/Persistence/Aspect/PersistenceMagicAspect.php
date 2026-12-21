@@ -13,6 +13,7 @@ namespace Neos\Flow\Persistence\Aspect;
  */
 
 use Neos\Flow\Annotations as Flow;
+use Neos\Flow\Annotations\UuidVersion;
 use Neos\Flow\Aop\JoinPointInterface;
 use Neos\Flow\Persistence\PersistenceManagerInterface;
 use Neos\Flow\Reflection\ReflectionService;
@@ -105,7 +106,12 @@ class PersistenceMagicAspect
     {
         /** @var PersistenceMagicInterface $proxy */
         $proxy = $joinPoint->getProxy();
-        $uuid = match ($this->uuidVersion) {
+        $uuidVersion = $this->uuidVersion;
+        $uuidVersionAnnotation = $this->reflectionService->getClassAnnotation(get_class($proxy), UuidVersion::class);
+        if ($uuidVersionAnnotation?->version !== null) {
+            $uuidVersion = $uuidVersionAnnotation->version;
+        }
+        $uuid = match ($uuidVersion) {
             'v7' => Algorithms::generateUUIDv7(),
             default => Algorithms::generateUUID(),
         };
