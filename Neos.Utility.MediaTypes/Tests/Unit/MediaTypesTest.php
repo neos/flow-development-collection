@@ -37,6 +37,7 @@ final class MediaTypesTest extends TestCase
         yield ['image.jpg', 'image/jpeg'];
         yield ['image.JPG', 'image/jpeg'];
         yield ['image.JPEG', 'image/jpeg'];
+        yield ['image.avif', 'image/avif'];
     }
 
     #[DataProvider('filenamesAndMediaTypes')]
@@ -74,6 +75,7 @@ final class MediaTypesTest extends TestCase
         yield ['application/octet-stream', ['bin', 'dms', 'lrf', 'mar', 'so', 'dist', 'distz', 'pkg', 'bpk', 'dump', 'elc', 'deploy']];
         yield ['text/html', ['html', 'htm']];
         yield ['text/csv', ['csv']];
+        yield ['image/avif', ['avif']];
     }
 
     #[DataProvider('mediaTypesAndFilenames')]
