@@ -13,9 +13,10 @@ namespace Neos\Flow\Tests\Unit\Persistence\Aspect;
  * information, please view the LICENSE file which was distributed with this
  * source code.
  */
-use Neos\Flow\Annotations\UuidVersion;
+use Neos\Flow\Annotations\Entity;
 use Neos\Flow\Aop\JoinPointInterface;
 use Neos\Flow\Persistence\Aspect\PersistenceMagicAspect;
+use Neos\Flow\Persistence\IdentifierType;
 use Neos\Flow\Persistence\PersistenceManagerInterface;
 use Neos\Flow\Reflection\ReflectionService;
 use Neos\Flow\Tests\UnitTestCase;
@@ -80,27 +81,26 @@ final class PersistenceMagicAspectTest extends UnitTestCase
         self::assertSame(36, strlen($object->Persistence_Object_Identifier));
     }
 
-    public static function uuidVersionDataProvider(): array
+    public static function identifierTypeDataProvider(): array
     {
         return [
-            'setting v4, no annotation' => ['v4', null, '4'],
-            'setting v7, no annotation' => ['v7', null, '7'],
-            'setting v4, UuidVersion("v7")' => ['v4', 'v7', '7'],
-            'setting v7, UuidVersion("v4")' => ['v7', 'v4', '4'],
+            'no Flow Entity annotation' => [null, '4'],
+            'Entity without identifierType' => [new Entity(), '4'],
+            'Entity(identifierType: UuidV4)' => [new Entity(identifierType: IdentifierType::UuidV4), '4'],
+            'Entity(identifierType: UuidV7)' => [new Entity(identifierType: IdentifierType::UuidV7), '7'],
         ];
     }
 
     #[Test]
-    #[DataProvider('uuidVersionDataProvider')]
-    public function generateUuidUsesConfiguredUuidVersionUnlessOverriddenByAnnotation(string $configuredVersion, ?string $annotatedVersion, string $expectedVersionDigit): void
+    #[DataProvider('identifierTypeDataProvider')]
+    public function generateUuidUsesIdentifierTypeOfEntityAnnotation(?Entity $entityAnnotation, string $expectedVersionDigit): void
     {
         $className = 'Class' . md5(uniqid((string)mt_rand(), true));
         eval('class ' . $className . ' implements \Neos\Flow\Persistence\Aspect\PersistenceMagicInterface { public $Persistence_Object_Identifier = NULL; }');
         $object = new $className();
 
         $this->mockJoinPoint->method('getProxy')->willReturn($object);
-        $this->persistenceMagicAspect->_set('uuidVersion', $configuredVersion);
-        $this->mockReflectionService->method('getClassAnnotation')->with($className, UuidVersion::class)->willReturn($annotatedVersion !== null ? new UuidVersion($annotatedVersion) : null);
+        $this->mockReflectionService->method('getClassAnnotation')->with($className, Entity::class)->willReturn($entityAnnotation);
         $this->persistenceMagicAspect->generateUuid($this->mockJoinPoint);
 
         self::assertMatchesRegularExpression('/^[0-9a-f]{8}-[0-9a-f]{4}-' . $expectedVersionDigit . '[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/', $object->Persistence_Object_Identifier);

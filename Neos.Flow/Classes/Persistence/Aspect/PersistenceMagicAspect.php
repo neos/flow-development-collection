@@ -13,8 +13,8 @@ namespace Neos\Flow\Persistence\Aspect;
  */
 
 use Neos\Flow\Annotations as Flow;
-use Neos\Flow\Annotations\UuidVersion;
 use Neos\Flow\Aop\JoinPointInterface;
+use Neos\Flow\Persistence\IdentifierType;
 use Neos\Flow\Persistence\PersistenceManagerInterface;
 use Neos\Flow\Reflection\ReflectionService;
 use Neos\Flow\Utility\Algorithms;
@@ -47,14 +47,6 @@ class PersistenceMagicAspect
      * @var ReflectionService
      */
     protected $reflectionService;
-
-    /**
-     * The UUID version used for new Persistence_Object_Identifier values ("v4" or "v7")
-     *
-     * @Flow\InjectConfiguration("persistence.uuidVersion")
-     * @var string
-     */
-    protected $uuidVersion = 'v4';
 
     /**
      * @Flow\Pointcut("classAnnotatedWith(Neos\Flow\Annotations\Entity) || classAnnotatedWith(Doctrine\ORM\Mapping\Entity)")
@@ -106,13 +98,9 @@ class PersistenceMagicAspect
     {
         /** @var PersistenceMagicInterface $proxy */
         $proxy = $joinPoint->getProxy();
-        $uuidVersion = $this->uuidVersion;
-        $uuidVersionAnnotation = $this->reflectionService->getClassAnnotation(get_class($proxy), UuidVersion::class);
-        if ($uuidVersionAnnotation?->version !== null) {
-            $uuidVersion = $uuidVersionAnnotation->version;
-        }
-        $uuid = match ($uuidVersion) {
-            'v7' => Algorithms::generateUUIDv7(),
+        $entityAnnotation = $this->reflectionService->getClassAnnotation(get_class($proxy), Flow\Entity::class);
+        $uuid = match ($entityAnnotation?->identifierType) {
+            IdentifierType::UuidV7 => Algorithms::generateUUIDv7(),
             default => Algorithms::generateUUID(),
         };
         ObjectAccess::setProperty($proxy, 'Persistence_Object_Identifier', $uuid, true);

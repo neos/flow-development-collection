@@ -142,7 +142,3 @@ properties:
   'cacheAllQueryResults':
     type: boolean
     required: true
-
-  'uuidVersion':
-    type: string
-    enum: [ 'v4', 'v7' ]
