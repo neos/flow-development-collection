@@ -170,15 +170,15 @@ class Result
      *
      * @template T of Error
      * @param class-string<T>|null $messageTypeFilter if specified only errors implementing the given class are considered
-     * @return ($messageTypeFilter is null ? ?Error : ?T)
+     * @return ($messageTypeFilter is null ? Error|false : T|false)
      * @api
      */
     public function getFirstError(?string $messageTypeFilter = null)
     {
+        /** @var array<Error> $matchingErrors */
         $matchingErrors = $this->filterMessages($this->errors, $messageTypeFilter);
-        $result = reset($matchingErrors);
-
-        return $result instanceof Error ? $result : null;
+        reset($matchingErrors);
+        return current($matchingErrors);
     }
 
     /**
@@ -186,14 +186,15 @@ class Result
      *
      * @template T of Warning
      * @param ?class-string<T> $messageTypeFilter if specified only warnings implementing the given class are considered
-     * @return ($messageTypeFilter is null ? ?Warning : ?T)
+     * @return ($messageTypeFilter is null ? Warning|false : T|false)
      * @api
      */
     public function getFirstWarning(?string $messageTypeFilter = null)
     {
-        $matchingWarnings = $this->filterMessages($this->warnings, $messageTypeFilter ?: Warning::class);
+        /** @var array<Warning> $matchingWarnings */
+        $matchingWarnings = $this->filterMessages($this->warnings, $messageTypeFilter);
         reset($matchingWarnings);
-        return current($matchingWarnings) ?: null;
+        return current($matchingWarnings);
     }
 
     /**
@@ -201,14 +202,15 @@ class Result
      *
      * @template T of Notice
      * @param ?class-string<T> $messageTypeFilter if specified only notices implementing the given class are considered
-     * @return ($messageTypeFilter is null ? ?Notice : ?T)
+     * @return ($messageTypeFilter is null ? Notice|false : T|false)
      * @api
      */
     public function getFirstNotice(?string $messageTypeFilter = null)
     {
-        $matchingNotices = $this->filterMessages($this->notices, $messageTypeFilter ?: Notice::class);
+        /** @var array<Notice> $matchingNotices */
+        $matchingNotices = $this->filterMessages($this->notices, $messageTypeFilter);
         reset($matchingNotices);
-        return current($matchingNotices) ?: null;
+        return current($matchingNotices);
     }
 
     /**
