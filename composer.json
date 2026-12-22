@@ -153,7 +153,7 @@
     "require-dev": {
         "mikey179/vfsstream": "^1.6.12",
         "phpunit/phpunit": "~11.5",
-        "rector/rector": "^2.8.4",
+        "rector/rector": "~2.9.0",
         "neos/rector": "dev-main"
     },
     "provide": {
