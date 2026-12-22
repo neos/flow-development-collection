@@ -143,8 +143,9 @@ class FlowQuery implements ProtectedContextAwareInterface, \IteratorAggregate, \
      * to successfully run unit tests (hacky!)
      *
      * @param OperationResolverInterface $operationResolver
+     * @return void
      */
-    public function setOperationResolver(OperationResolverInterface $operationResolver): void
+    public function setOperationResolver(OperationResolverInterface $operationResolver)
     {
         $this->operationResolver = $operationResolver;
     }
@@ -248,8 +249,9 @@ class FlowQuery implements ProtectedContextAwareInterface, \IteratorAggregate, \
      *
      * @param string $operationName
      * @param array<mixed> $arguments
+     * @return void
      */
-    public function pushOperation($operationName, array $arguments): void
+    public function pushOperation($operationName, array $arguments)
     {
         array_unshift($this->operations, [
             'name' => $operationName,
@@ -291,8 +293,9 @@ class FlowQuery implements ProtectedContextAwareInterface, \IteratorAggregate, \
      * Should only be called inside an operation.
      *
      * @param array<mixed>|\Traversable<mixed> $context
+     * @return void
      */
-    public function setContext($context): void
+    public function setContext($context)
     {
         $this->context = $context;
     }
