@@ -46,8 +46,8 @@ class CountOperation extends AbstractOperation
     {
         if (count($arguments) == 0) {
             $context = $flowQuery->getContext();
-            $context = $context instanceof \Traversable ? iterator_to_array($context) : $context;
-            return count($context);
+            $context = $flowQuery->getContext();
+            return is_countable($context) ? count($context) : iterator_count($context);
         } else {
             $flowQuery->pushOperation('count', []);
             $flowQuery->pushOperation('filter', $arguments);

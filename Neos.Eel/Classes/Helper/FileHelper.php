@@ -28,7 +28,8 @@ class FileHelper implements ProtectedContextAwareInterface
      */
     public function readFile(string $filepath): string
     {
-        return file_get_contents($filepath) ?: '';
+        $content = file_get_contents($filepath);
+        return $content === false ? '' : $content;
     }
 
     /**

@@ -44,8 +44,7 @@ class ChildrenOperation extends AbstractOperation
     public function evaluate(FlowQuery $flowQuery, array $arguments)
     {
         $context = $flowQuery->getContext();
-        $context = $context instanceof \Traversable ? iterator_to_array($context) : $context;
-        if (count($context) === 0) {
+        if (is_countable($context) && count($context) === 0) {
             return;
         }
 

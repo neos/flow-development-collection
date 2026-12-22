@@ -68,7 +68,11 @@ class VariableFrontend extends AbstractFrontend
             }
         }
         if ($this->useIgBinary === true) {
-            $this->backend->set($entryIdentifier, igbinary_serialize($data) ?: '', $tags, $lifetime);
+            $serialized = igbinary_serialize($data);
+            if (!is_string($serialized)) {
+                throw new \RuntimeException('Failed to serialize cache entry', 1797504720);
+            }
+            $this->backend->set($entryIdentifier, $serialized, $tags, $lifetime);
         } else {
             $this->backend->set($entryIdentifier, serialize($data), $tags, $lifetime);
         }
