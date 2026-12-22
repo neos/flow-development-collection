@@ -13,6 +13,7 @@ namespace Neos\Flow\Annotations;
  */
 
 use Doctrine\Common\Annotations\Annotation\NamedArgumentConstructor;
+use Neos\Flow\Persistence\IdentifierType;
 
 /**
  * Marks an object as an entity.
@@ -39,9 +40,16 @@ final class Entity
      */
     public $readOnly = false;
 
-    public function __construct(?string $repositoryClass = null, bool $readOnly = false)
+    /**
+     * The type of the technical identifier (Persistence_Object_Identifier) generated for the entity.
+     * @var IdentifierType
+     */
+    public $identifierType = IdentifierType::UuidV4;
+
+    public function __construct(?string $repositoryClass = null, bool $readOnly = false, IdentifierType $identifierType = IdentifierType::UuidV4)
     {
         $this->repositoryClass = $repositoryClass;
         $this->readOnly = $readOnly;
+        $this->identifierType = $identifierType;
     }
 }
