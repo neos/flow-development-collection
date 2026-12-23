@@ -312,7 +312,7 @@ class TemplatePaths extends \TYPO3Fluid\Fluid\View\TemplatePaths
         ]);
 
         if (strpos($partialName, ':') !== false) {
-            list($packageKey, $actualPartialName) = explode(':', $partialName);
+            [$packageKey, $actualPartialName] = explode(':', $partialName);
             /** @var FlowPackageInterface $package */
             $package = $this->packageManager->getPackage($packageKey);
             $patternReplacementVariables['package'] = $packageKey;

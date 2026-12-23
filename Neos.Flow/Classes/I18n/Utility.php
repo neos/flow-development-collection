@@ -58,7 +58,7 @@ class Utility
                 }
 
                 if (strpos($localeIdentifier, '-') !== false) {
-                    list($language, $region) = explode('-', $localeIdentifier);
+                    [$language, $region] = explode('-', $localeIdentifier);
                 } else {
                     $language = $localeIdentifier;
                     $region = null;

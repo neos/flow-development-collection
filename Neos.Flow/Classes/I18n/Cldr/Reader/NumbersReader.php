@@ -399,7 +399,7 @@ class NumbersReader
         ];
 
         if (strpos($format, ';') !== false) {
-            list($positiveFormat, $negativeFormat) = explode(';', $format);
+            [$positiveFormat, $negativeFormat] = explode(';', $format);
             $format = $positiveFormat;
         } else {
             $positiveFormat = $format;

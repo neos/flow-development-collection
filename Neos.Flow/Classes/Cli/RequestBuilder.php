@@ -123,7 +123,7 @@ class RequestBuilder
         $request->setControllerObjectName($command->getControllerClassName());
         $request->setControllerCommandName($controllerCommandName);
 
-        list($commandLineArguments, $exceedingCommandLineArguments) = $this->parseRawCommandLineArguments($rawCommandLineArguments, $command->getControllerClassName(), $controllerCommandName);
+        [$commandLineArguments, $exceedingCommandLineArguments] = $this->parseRawCommandLineArguments($rawCommandLineArguments, $command->getControllerClassName(), $controllerCommandName);
         $request->setArguments($commandLineArguments);
         $request->setExceedingArguments($exceedingCommandLineArguments);
 

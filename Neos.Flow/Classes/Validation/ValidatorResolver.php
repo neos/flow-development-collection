@@ -469,7 +469,7 @@ class ValidatorResolver
         }
 
         if (strpos($validatorType, ':') !== false) {
-            list($packageName, $packageValidatorType) = explode(':', $validatorType);
+            [$packageName, $packageValidatorType] = explode(':', $validatorType);
             $possibleClassName = sprintf('%s\Validation\Validator\%sValidator', str_replace('.', '\\', $packageName), $this->getValidatorType($packageValidatorType));
         } else {
             $possibleClassName = sprintf('Neos\Flow\Validation\Validator\%sValidator', $this->getValidatorType($validatorType));

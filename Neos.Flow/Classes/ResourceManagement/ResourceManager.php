@@ -452,7 +452,7 @@ class ResourceManager
     public function getPublicPackageResourceUriByPath($path)
     {
         $this->initialize();
-        list($packageKey, $relativePathAndFilename) = $this->getPackageAndPathByPublicPath($path);
+        [$packageKey, $relativePathAndFilename] = $this->getPackageAndPathByPublicPath($path);
         return $this->getPublicPackageResourceUri($packageKey, $relativePathAndFilename);
     }
 

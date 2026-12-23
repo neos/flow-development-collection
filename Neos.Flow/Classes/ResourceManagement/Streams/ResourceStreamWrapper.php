@@ -519,7 +519,7 @@ class ResourceStreamWrapper implements StreamWrapperInterface
             return $resource ? $this->resourceManager->getStreamByResource($resource) : false;
         }
 
-        list($packageName, $path) = explode('/', $resourceUriWithoutScheme, 2);
+        [$packageName, $path] = explode('/', $resourceUriWithoutScheme, 2);
 
         try {
             $package = $this->packageManager->getPackage($packageName);
