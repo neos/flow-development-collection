@@ -93,7 +93,7 @@ final class AttributeRoutesProvider implements RoutesProviderInterface
         }
 
         $routes = array_map(
-            static fn (array $routeConfiguration): Route => Route::fromConfiguration($routeConfiguration),
+            Route::fromConfiguration(...),
             $routes
         );
         return Routes::create(...$routes);

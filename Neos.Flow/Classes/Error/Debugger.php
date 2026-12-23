@@ -292,7 +292,6 @@ class Debugger
                     }
                     $dump .= chr(10);
                     $dump .= str_repeat(' ', $level) . ($plaintext ? '' : '<span class="debug-property">') . self::ansiEscapeWrap($property->getName(), '36', $ansiColors) . ($plaintext ? '' : '</span>') . ' => ';
-                    $property->setAccessible(true);
                     if ($property->isInitialized($object) === false) {
                         $value = null;
                     } else {

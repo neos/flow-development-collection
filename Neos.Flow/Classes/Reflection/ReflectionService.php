@@ -2138,7 +2138,7 @@ class ReflectionService
                 $parameterType->getTypes()
             )),
             $parameterType instanceof \ReflectionIntersectionType => implode('&', array_map(
-                fn (\ReflectionType $type) => $this->renderParameterType($type),
+                $this->renderParameterType(...),
                 $parameterType->getTypes()
             )),
             $parameterType instanceof \ReflectionNamedType => $parameterType->getName(),

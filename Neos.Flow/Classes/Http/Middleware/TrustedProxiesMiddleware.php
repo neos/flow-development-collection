@@ -65,7 +65,7 @@ class TrustedProxiesMiddleware implements MiddlewareInterface
         }
 
         if (is_string($this->settings['proxies']) && $this->settings['proxies'] !== '*') {
-            $this->settings['proxies'] = array_map('trim', explode(',', $this->settings['proxies']));
+            $this->settings['proxies'] = array_map(trim(...), explode(',', $this->settings['proxies']));
         }
 
         if (!is_array($this->settings['proxies']) && $this->settings['proxies'] !== '*') {
@@ -181,7 +181,7 @@ class TrustedProxiesMiddleware implements MiddlewareInterface
         if (strtolower($trustedHeader) === 'forwarded') {
             return $this->getForwardedHeader($type, $request->getHeader($trustedHeader));
         }
-        return array_map('trim', explode(',', implode(',', $request->getHeader($trustedHeader))));
+        return array_map(trim(...), explode(',', implode(',', $request->getHeader($trustedHeader))));
     }
 
     /**

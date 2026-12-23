@@ -311,7 +311,7 @@ class FileSystemTarget implements TargetInterface
      */
     protected function encodeRelativePathAndFilenameForUri($relativePathAndFilename)
     {
-        return implode('/', array_map('rawurlencode', explode('/', $relativePathAndFilename)));
+        return implode('/', array_map(rawurlencode(...), explode('/', $relativePathAndFilename)));
     }
 
     /**

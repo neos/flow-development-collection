@@ -125,14 +125,12 @@ abstract class ObjectAccess
             // try actual class property first
             if (property_exists($className, $propertyName)) {
                 $propertyReflection = new \ReflectionProperty($className, $propertyName);
-                $propertyReflection->setAccessible(true);
                 return $propertyReflection->getValue($subject);
             }
             // then see if it's a Flow proxy and try to get the parent class property
             $className = get_parent_class($className);
             if ($subject instanceof ProxyInterface && $className !== false && property_exists($className, $propertyName)) {
                 $propertyReflection = new \ReflectionProperty($className, $propertyName);
-                $propertyReflection->setAccessible(true);
                 return $propertyReflection->getValue($subject);
             }
             // then try to get the property directly
@@ -270,11 +268,9 @@ abstract class ObjectAccess
             $className = TypeHandling::getTypeForValue($subject);
             if (property_exists($className, $propertyName)) {
                 $propertyReflection = new \ReflectionProperty($className, $propertyName);
-                $propertyReflection->setAccessible(true);
                 $propertyReflection->setValue($subject, $propertyValue);
             } elseif ($subject instanceof ProxyInterface && property_exists(get_parent_class($className) ?: $className, $propertyName)) {
                 $propertyReflection = new \ReflectionProperty(get_parent_class($className) ?: $className, $propertyName);
-                $propertyReflection->setAccessible(true);
                 $propertyReflection->setValue($subject, $propertyValue);
             } else {
                 $subject->$propertyName = $propertyValue;

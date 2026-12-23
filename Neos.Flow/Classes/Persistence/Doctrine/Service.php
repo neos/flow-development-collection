@@ -290,7 +290,7 @@ class Service
 
         $versions = array_unique(array_merge($availableVersions, $executedVersions));
 
-        uasort($versions, static fn (Version $a, Version $b): int => $comparator->compare($a, $b));
+        uasort($versions, $comparator->compare(...));
 
         return $versions;
     }
