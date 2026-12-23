@@ -632,7 +632,7 @@ class ObjectManager implements ObjectManagerInterface
      */
     protected function buildLazyProxy(string $className, \Closure $builder): object
     {
-        return (new \ReflectionClass($className))->newLazyProxy($builder);
+        return new \ReflectionClass($className)->newLazyProxy($builder);
     }
 
     /**

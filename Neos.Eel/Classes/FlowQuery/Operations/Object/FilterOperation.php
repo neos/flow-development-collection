@@ -290,24 +290,14 @@ class FilterOperation extends AbstractOperation
                 // no break
             case '*=':
                 if (is_array($value)) {
-                    foreach ($value as $item) {
-                        if ($this->evaluateOperator($item, '=', $operand)) {
-                            return true;
-                        }
-                    }
-                    return false;
+                    return array_any($value, fn ($item) => $this->evaluateOperator($item, '=', $operand));
                 } else {
                     return str_contains((string)$value, (string)$operand);
                 }
                 // no break
             case '*=~':
                 if (is_array($value)) {
-                    foreach ($value as $item) {
-                        if ($this->evaluateOperator($item, '=~', $operand)) {
-                            return true;
-                        }
-                    }
-                    return false;
+                    return array_any($value, fn ($item) => $this->evaluateOperator($item, '=~', $operand));
                 } else {
                     return stripos((string)$value, (string)$operand) !== false;
                 }

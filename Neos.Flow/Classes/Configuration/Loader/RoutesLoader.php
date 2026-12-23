@@ -102,7 +102,7 @@ class RoutesLoader implements LoaderInterface
      */
     protected function includeSubRoutesFromSettings(array $routeDefinitions, array $routeSettings): array
     {
-        $sortedRouteSettings = (new PositionalArraySorter($routeSettings))->toArray();
+        $sortedRouteSettings = new PositionalArraySorter($routeSettings)->toArray();
         foreach ($sortedRouteSettings as $configurationKey => $routeFromSettings) {
             if ($routeFromSettings === false) {
                 continue;

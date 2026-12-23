@@ -683,12 +683,7 @@ class SchemaValidator
      */
     protected function isNumericallyIndexedArray(array $phpArray): bool
     {
-        foreach (array_keys($phpArray) as $key) {
-            if (is_numeric($key) === false) {
-                return false;
-            }
-        }
-        return true;
+        return array_all(array_keys($phpArray), fn ($key) => !(is_numeric($key) === false));
     }
 
     /**

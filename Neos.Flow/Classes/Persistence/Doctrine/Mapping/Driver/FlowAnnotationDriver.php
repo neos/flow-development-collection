@@ -1247,13 +1247,7 @@ class FlowAnnotationDriver implements DoctrineMappingDriverInterface, PointcutFi
     public function matches($className, $methodName, $methodDeclaringClassName, $pointcutQueryIdentifier): bool
     {
         $class = new \ReflectionClass($className);
-        foreach ($class->getProperties() as $property) {
-            if ($this->reader->getPropertyAnnotation($property, ORM\Id::class) !== null) {
-                return false;
-            }
-        }
-
-        return true;
+        return array_all($class->getProperties(), fn ($property) => !($this->reader->getPropertyAnnotation($property, ORM\Id::class) !== null));
     }
 
     /**

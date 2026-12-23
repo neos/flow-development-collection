@@ -79,7 +79,7 @@ trait AdvicesTrait
 
         $cacheKey = $this::class . '::' . $methodName;
         if (!array_key_exists($cacheKey, $variadicParameterNames)) {
-            $parameters = (new \ReflectionMethod($this, $methodName))->getParameters();
+            $parameters = new \ReflectionMethod($this, $methodName)->getParameters();
             $lastParameter = end($parameters);
             $variadicParameterNames[$cacheKey] = ($lastParameter !== false && $lastParameter->isVariadic()) ? $lastParameter->getName() : null;
         }

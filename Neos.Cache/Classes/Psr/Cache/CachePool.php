@@ -176,7 +176,7 @@ class CachePool implements CacheItemPoolInterface
         }
 
         if ($expiresAt instanceof \DateTimeInterface) {
-            $lifetime = $expiresAt->getTimestamp() - (new \DateTime())->getTimestamp();
+            $lifetime = $expiresAt->getTimestamp() - new \DateTime()->getTimestamp();
         }
 
         if ($lifetime === null || $lifetime > 0) {

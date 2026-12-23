@@ -90,7 +90,7 @@ class ConsoleBackend extends AbstractBackend
         $severityLabel = $this->severityLabels[$severity] ?? 'UNKNOWN  ';
         $output = $severityLabel . ' ' . $message;
         if (!empty($additionalData)) {
-            $output .= PHP_EOL . (new PlainTextFormatter($additionalData))->format();
+            $output .= PHP_EOL . new PlainTextFormatter($additionalData)->format();
         }
         if (is_resource($this->streamHandle)) {
             fputs($this->streamHandle, $output . PHP_EOL);

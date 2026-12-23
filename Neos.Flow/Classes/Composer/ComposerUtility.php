@@ -115,13 +115,7 @@ class ComposerUtility
      */
     public static function isFlowPackageType(string $packageType): bool
     {
-        foreach (['typo3-flow-', 'neos-'] as $allowedPackageTypePrefix) {
-            if (str_starts_with($packageType, $allowedPackageTypePrefix)) {
-                return true;
-            }
-        }
-
-        return false;
+        return array_any(['typo3-flow-', 'neos-'], fn ($allowedPackageTypePrefix) => str_starts_with($packageType, $allowedPackageTypePrefix));
     }
 
     /**

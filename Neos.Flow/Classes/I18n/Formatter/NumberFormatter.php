@@ -207,7 +207,7 @@ class NumberFormatter implements FormatterInterface
         $number = abs($number * $parsedFormat['multiplier']);
 
         if ($parsedFormat['rounding'] > 0) {
-            $number = round($number / $parsedFormat['rounding'], 0, \PHP_ROUND_HALF_EVEN) * $parsedFormat['rounding'];
+            $number = round($number / $parsedFormat['rounding'], 0, \RoundingMode::HalfEven) * $parsedFormat['rounding'];
         }
 
         if ($parsedFormat['maxDecimalDigits'] >= 0) {
