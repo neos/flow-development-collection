@@ -151,8 +151,6 @@ class ResourceViewHelper extends AbstractViewHelper
                 $path = $matches[2];
             }
         }
-
-        $uri = $resourceManager->getPublicPackageResourceUri($package, $path);
-        return $uri;
+        return $resourceManager->getPublicPackageResourceUri($package, $path);
     }
 }

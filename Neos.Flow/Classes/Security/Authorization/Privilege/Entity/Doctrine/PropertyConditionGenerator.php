@@ -556,9 +556,8 @@ class PropertyConditionGenerator implements SqlGeneratorInterface
             $objectAccess = explode('.', $expression, 3);
             $globalObjectsRegisteredClassName = $this->globalObjects[$objectAccess[1]];
             $globalObject = $this->objectManager->get($globalObjectsRegisteredClassName);
-            $globalObjectValue = $this->securityContext->withoutAuthorizationChecks(fn () => $this->getObjectValueByPath($globalObject, $objectAccess[2]));
 
-            return $globalObjectValue;
+            return $this->securityContext->withoutAuthorizationChecks(fn () => $this->getObjectValueByPath($globalObject, $objectAccess[2]));
         } else {
             return trim($expression, '"\'');
         }

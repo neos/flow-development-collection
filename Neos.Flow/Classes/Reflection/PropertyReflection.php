@@ -42,8 +42,7 @@ class PropertyReflection extends \ReflectionProperty
      */
     public function isTaggedWith($tag)
     {
-        $result = $this->getDocCommentParser()->isTaggedWith($tag);
-        return $result;
+        return $this->getDocCommentParser()->isTaggedWith($tag);
     }
 
     /**

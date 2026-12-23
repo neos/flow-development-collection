@@ -84,9 +84,8 @@ abstract class RequestInformationHelper
         $baseUri = clone $request->getUri();
         $baseUri = $baseUri->withQuery('');
         $baseUri = $baseUri->withFragment('');
-        $baseUri = $baseUri->withPath(self::getScriptRequestPath($request));
 
-        return $baseUri;
+        return $baseUri->withPath(self::getScriptRequestPath($request));
     }
 
     /**

@@ -122,9 +122,8 @@ class FlashMessagesViewHelper extends AbstractTagBasedViewHelper
             $tagContent .= sprintf('<li class="%s">%s</li>', htmlspecialchars($severityClass), $messageContent);
         }
         $this->tag->setContent($tagContent);
-        $content = $this->tag->render();
 
-        return $content;
+        return $this->tag->render();
     }
 
     /**

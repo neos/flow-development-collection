@@ -339,8 +339,7 @@ class IdentityRoutePart extends DynamicRoutePart
         $value = preg_replace('/[^-a-z0-9.\\' . $spaceCharacter . ']/i', '', $value) ?: '';
 
         $value = preg_replace('/\\' . $spaceCharacter . '{2,}/', $spaceCharacter, $value) ?: '';
-        $value = trim($value, $spaceCharacter) ?: '';
 
-        return $value;
+        return trim($value, $spaceCharacter) ?: '';
     }
 }

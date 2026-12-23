@@ -78,13 +78,12 @@ abstract class TypeHandling
      */
     public static function normalizeType(string $type): string
     {
-        $type = match ($type) {
+        return match ($type) {
             'int' => 'integer',
             'bool' => 'boolean',
             'double' => 'float',
             default => $type,
         };
-        return $type;
     }
 
     /**

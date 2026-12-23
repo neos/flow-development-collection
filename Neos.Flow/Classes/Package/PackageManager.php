@@ -384,8 +384,7 @@ class PackageManager
     public function rescanPackages(): array
     {
         $loadedPackageStates = $this->scanAvailablePackages();
-        $loadedPackageStates = $this->sortAndSavePackageStates($loadedPackageStates);
-        return $loadedPackageStates;
+        return $this->sortAndSavePackageStates($loadedPackageStates);
     }
 
     /**

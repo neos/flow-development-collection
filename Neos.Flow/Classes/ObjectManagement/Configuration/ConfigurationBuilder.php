@@ -188,9 +188,8 @@ readonly class ConfigurationBuilder
 
         $objectConfigurations = $this->autowireArguments($objectConfigurations);
         $objectConfigurations = $this->autowireProperties($objectConfigurations);
-        $objectConfigurations = $this->wireFactoryArguments($objectConfigurations);
 
-        return $objectConfigurations;
+        return $this->wireFactoryArguments($objectConfigurations);
     }
 
     /**

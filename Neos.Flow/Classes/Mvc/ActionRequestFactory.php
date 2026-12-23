@@ -27,9 +27,8 @@ class ActionRequestFactory
         $actionRequest = $this->prepareActionRequest($httpRequest);
 
         $actionRequest->setArguments($arguments);
-        $actionRequest = $this->setDefaultControllerAndActionNameIfNoneSpecified($actionRequest);
 
-        return $actionRequest;
+        return $this->setDefaultControllerAndActionNameIfNoneSpecified($actionRequest);
     }
 
     /**
@@ -45,9 +44,8 @@ class ActionRequestFactory
         }
 
         $uploadedFiles = UploadedFilesHelper::upcastUploadedFiles($httpRequest->getUploadedFiles(), $arguments);
-        $arguments = Arrays::arrayMergeRecursiveOverrule($arguments, $uploadedFiles);
 
-        return $arguments;
+        return Arrays::arrayMergeRecursiveOverrule($arguments, $uploadedFiles);
     }
 
     /**

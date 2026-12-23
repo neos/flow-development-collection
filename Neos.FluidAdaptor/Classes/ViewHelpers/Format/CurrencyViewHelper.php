@@ -149,9 +149,7 @@ class CurrencyViewHelper extends AbstractLocaleAwareViewHelper
             return $output;
         }
         if ($this->arguments['prependCurrency'] === true) {
-            $output = $currencySign . ($separateCurrency === true ? ' ' : '') . $output;
-
-            return $output;
+            return $currencySign . ($separateCurrency === true ? ' ' : '') . $output;
         }
         $output .= ($separateCurrency === true ? ' ' : '') . $currencySign;
 

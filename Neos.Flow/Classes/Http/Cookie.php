@@ -250,7 +250,7 @@ class Cookie implements \Stringable
             }
         }
 
-        $cookie = new static(
+        return new static(
             $cookieName,
             $cookieValue,
             $expiresAttribute,
@@ -261,8 +261,6 @@ class Cookie implements \Stringable
             $httpOnlyAttribute,
             $sameSite
         );
-
-        return $cookie;
     }
 
     /**

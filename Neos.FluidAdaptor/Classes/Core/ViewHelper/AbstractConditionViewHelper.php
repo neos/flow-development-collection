@@ -145,9 +145,7 @@ abstract class AbstractConditionViewHelper extends AbstractViewHelper
             if ($childNode instanceof ViewHelperNode
                 && str_ends_with($childNode->getViewHelperClassName(), 'ThenViewHelper')
             ) {
-                $data = $childNode->evaluate($this->renderingContext);
-
-                return $data;
+                return $childNode->evaluate($this->renderingContext);
             }
             if ($childNode instanceof ViewHelperNode
                 && str_ends_with($childNode->getViewHelperClassName(), 'ElseViewHelper')

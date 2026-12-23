@@ -465,8 +465,7 @@ class TemplatePaths extends \TYPO3Fluid\Fluid\View\TemplatePaths
     {
         if ($bubbleControllerAndSubpackage === false) {
             $paths = $this->expandPatterns($paths, '@subpackage', [$subPackageKey]);
-            $paths = $this->expandPatterns($paths, '@controller', [$controllerName]);
-            return $paths;
+            return $this->expandPatterns($paths, '@controller', [$controllerName]);
         }
 
         $numberOfPathsBeforeSubpackageExpansion = count($paths);
@@ -481,9 +480,8 @@ class TemplatePaths extends \TYPO3Fluid\Fluid\View\TemplatePaths
         for ($i = ($numberOfPathsBeforeSubpackageExpansion - 1) * ($numberOfSubpackageParts + 1); $i >= 0; $i -= ($numberOfSubpackageParts + 1)) {
             array_splice($paths, $i, 0, str_replace('@controller', $controllerName, $paths[$i]));
         }
-        $paths = $this->expandPatterns($paths, '@controller', ['']);
 
-        return $paths;
+        return $this->expandPatterns($paths, '@controller', ['']);
     }
 
     /**

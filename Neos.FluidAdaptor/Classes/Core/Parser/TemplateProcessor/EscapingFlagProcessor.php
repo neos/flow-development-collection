@@ -58,8 +58,7 @@ class EscapingFlagProcessor implements TemplateProcessorInterface
         if (strtolower($matches[0]['enabled']) === 'false') {
             $this->renderingContext->getTemplateParser()->setEscapingEnabled(false);
         }
-        $templateSource = preg_replace(self::$SCAN_PATTERN_ESCAPINGMODIFIER, '', $templateSource) ?: '';
 
-        return $templateSource;
+        return preg_replace(self::$SCAN_PATTERN_ESCAPINGMODIFIER, '', $templateSource) ?: '';
     }
 }

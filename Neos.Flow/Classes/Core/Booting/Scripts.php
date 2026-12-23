@@ -655,15 +655,14 @@ class Scripts
         $objectManager = $bootstrap->getObjectManager();
         /** @phpstan-ignore method.notFound (not part of the interface) */
         $allObjectConfigurations = $objectManager->getAllObjectConfigurations();
-        $packagesWithConfiguredObjects = array_reduce($allObjectConfigurations, function ($foundPackages, $item) {
+
+        return array_reduce($allObjectConfigurations, function ($foundPackages, $item) {
             if (isset($item['p']) && !in_array($item['p'], $foundPackages)) {
                 $foundPackages[] = $item['p'];
             }
 
             return $foundPackages;
         }, []);
-
-        return $packagesWithConfiguredObjects;
     }
 
     /**

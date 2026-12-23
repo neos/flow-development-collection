@@ -442,8 +442,7 @@ class ValidatorResolver
     public static function getPolyTypeObjectValidatorImplementationClassNames($objectManager)
     {
         $reflectionService = $objectManager->get(ReflectionService::class);
-        $result = $reflectionService->getAllImplementationClassNamesForInterface(Validator\PolyTypeObjectValidatorInterface::class);
-        return $result;
+        return $reflectionService->getAllImplementationClassNamesForInterface(Validator\PolyTypeObjectValidatorInterface::class);
     }
 
     /**
@@ -500,7 +499,7 @@ class ValidatorResolver
      */
     protected function getValidatorType($type)
     {
-        $type = match ($type) {
+        return match ($type) {
             'int' => 'Integer',
             'bool' => 'Boolean',
             'double' => 'Float',
@@ -508,6 +507,5 @@ class ValidatorResolver
             'mixed' => 'Raw',
             default => ucfirst($type),
         };
-        return $type;
     }
 }

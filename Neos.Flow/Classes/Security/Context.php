@@ -612,9 +612,8 @@ class Context
     {
         $reducer = function (array $roles, $currentRole) {
             $roles[$currentRole->getIdentifier()] = $currentRole;
-            $roles = array_merge($roles, $this->collectParentRoles($currentRole));
 
-            return $roles;
+            return array_merge($roles, $this->collectParentRoles($currentRole));
         };
 
         return array_reduce($account->getRoles(), $reducer, []);
