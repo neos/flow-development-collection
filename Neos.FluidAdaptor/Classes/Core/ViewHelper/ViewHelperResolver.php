@@ -159,9 +159,7 @@ class ViewHelperResolver extends \TYPO3Fluid\Fluid\Core\ViewHelper\ViewHelperRes
      */
     protected function addNamespaceInternal($identifier, $phpNamespace)
     {
-        if (!isset($this->namespaces[$identifier])) {
-            $this->namespaces[$identifier] = [];
-        }
+        $this->namespaces[$identifier] ??= [];
 
         $this->namespaces[$identifier] = array_unique(array_merge($this->namespaces[$identifier], [$phpNamespace]));
     }

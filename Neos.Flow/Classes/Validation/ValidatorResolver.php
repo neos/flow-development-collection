@@ -164,9 +164,7 @@ class ValidatorResolver
     {
         $validatorConjunctions = [];
 
-        if ($methodParameters === null) {
-            $methodParameters = $this->reflectionService->getMethodParameters($className, $methodName);
-        }
+        $methodParameters ??= $this->reflectionService->getMethodParameters($className, $methodName);
         if (count($methodParameters) === 0) {
             return $validatorConjunctions;
         }
@@ -193,13 +191,11 @@ class ValidatorResolver
         if ($methodValidateAnnotations === null) {
             /** @var Flow\Validate[] $validateAnnotations */
             $validateAnnotations = $this->reflectionService->getMethodAnnotations($className, $methodName, Flow\Validate::class);
-            $methodValidateAnnotations = array_map(function ($validateAnnotation) {
-                return [
-                    'type' => $validateAnnotation->type,
-                    'options' => $validateAnnotation->options,
-                    'argumentName' => $validateAnnotation->argumentName,
-                ];
-            }, $validateAnnotations);
+            $methodValidateAnnotations = array_map(fn ($validateAnnotation) => [
+                'type' => $validateAnnotation->type,
+                'options' => $validateAnnotation->options,
+                'argumentName' => $validateAnnotation->argumentName,
+            ], $validateAnnotations);
         }
 
         foreach ($methodValidateAnnotations as $annotationParameters) {

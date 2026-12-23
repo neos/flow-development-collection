@@ -168,7 +168,7 @@ class FileBackend extends SimpleFileBackend implements PhpCapableBackendInterfac
         }
 
         $cacheEntryPathAndFilename = $this->cacheDirectory . $entryIdentifier . $this->cacheEntryFileExtension;
-        $lifetime = $lifetime ?? $this->defaultLifetime;
+        $lifetime ??= $this->defaultLifetime;
         $expiryTime = ($lifetime === 0) ? 0 : (time() + $lifetime);
         $entry = new FileBackendEntryDto($data, $tags, $expiryTime);
         $result = $this->writeCacheFile($cacheEntryPathAndFilename, (string)$entry);

@@ -386,9 +386,7 @@ class DatetimeParser
                         }
                         // no break
                     case 'h':
-                        if (!isset($hour)) {
-                            $hour = $this->extractNumberAndGetPosition($datetimeToParse, $position);
-                        }
+                        $hour ??= $this->extractNumberAndGetPosition($datetimeToParse, $position);
                         if ($hour >= 1 && $hour <= 12) {
                             $numberOfCharactersToRemove = $position + strlen($hour);
                             if ((int)$hour === 12) {
@@ -400,9 +398,7 @@ class DatetimeParser
                         }
                         // no break
                     case 'H':
-                        if (!isset($hour)) {
-                            $hour = $this->extractNumberAndGetPosition($datetimeToParse, $position);
-                        }
+                        $hour ??= $this->extractNumberAndGetPosition($datetimeToParse, $position);
                         if ($hour >= 0 && $hour <= 23) {
                             $numberOfCharactersToRemove = $position + strlen((string)$hour);
                             $datetimeElements['hour'] = (int)$hour;
@@ -410,9 +406,7 @@ class DatetimeParser
                         }
                         // no break
                     case 'k':
-                        if (!isset($hour)) {
-                            $hour = $this->extractNumberAndGetPosition($datetimeToParse, $position);
-                        }
+                        $hour ??= $this->extractNumberAndGetPosition($datetimeToParse, $position);
                         if ($hour >= 1 && $hour <= 24) {
                             $numberOfCharactersToRemove = $position + strlen($hour);
                             if ((int)$hour === 24) {

@@ -300,9 +300,7 @@ class PackageManager
         if ($this->isPackageAvailable($packageKey->value)) {
             throw new Exception\PackageKeyAlreadyExistsException('The package key "' . $packageKey->value . '" already exists', 1220722873);
         }
-        if (!isset($manifest['type'])) {
-            $manifest['type'] = PackageInterface::DEFAULT_COMPOSER_TYPE;
-        }
+        $manifest['type'] ??= PackageInterface::DEFAULT_COMPOSER_TYPE;
 
         $runComposerRequireForTheCreatedPackage = false;
         if ($packagesPath === null) {
@@ -657,9 +655,7 @@ class PackageManager
      */
     protected function collectPackageManifestData(array $packageStates): array
     {
-        return array_map(function ($packageState) {
-            return ComposerUtility::getComposerManifest(Files::getNormalizedPath(Files::concatenatePaths([$this->packagesBasePath, $packageState['packagePath']])));
-        }, $packageStates['packages']);
+        return array_map(fn ($packageState) => ComposerUtility::getComposerManifest(Files::getNormalizedPath(Files::concatenatePaths([$this->packagesBasePath, $packageState['packagePath']]))), $packageStates['packages']);
     }
 
     /**

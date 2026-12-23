@@ -111,9 +111,7 @@ class PropertyMapper
      */
     public function convert($source, string $targetType, ?PropertyMappingConfigurationInterface $configuration = null)
     {
-        if ($configuration === null) {
-            $configuration = $this->buildPropertyMappingConfiguration();
-        }
+        $configuration ??= $this->buildPropertyMappingConfiguration();
 
         $currentPropertyPath = [];
         $this->messages = new Result();
@@ -169,9 +167,7 @@ class PropertyMapper
             }
         }
 
-        if ($source === null) {
-            $source = '';
-        }
+        $source ??= '';
 
         $typeConverter = $this->findTypeConverter($source, $targetType, $configuration);
         $targetType = $typeConverter->getTargetTypeForSource($source, $targetType, $configuration);

@@ -496,7 +496,7 @@ class PropertyConditionGenerator implements SqlGeneratorInterface
      */
     protected function getConstraintStringForSimpleProperty(DoctrineSqlFilter $sqlFilter, $propertyPointer, $operandDefinition = null)
     {
-        $operandDefinition = ($operandDefinition ?? $this->operandDefinition);
+        $operandDefinition ??= $this->operandDefinition;
         $parameter = null;
         $addNullExpression = false;
         try {
@@ -573,9 +573,7 @@ class PropertyConditionGenerator implements SqlGeneratorInterface
             $objectAccess = explode('.', $expression, 3);
             $globalObjectsRegisteredClassName = $this->globalObjects[$objectAccess[1]];
             $globalObject = $this->objectManager->get($globalObjectsRegisteredClassName);
-            $globalObjectValue = $this->securityContext->withoutAuthorizationChecks(function () use ($globalObject, $objectAccess) {
-                return $this->getObjectValueByPath($globalObject, $objectAccess[2]);
-            });
+            $globalObjectValue = $this->securityContext->withoutAuthorizationChecks(fn () => $this->getObjectValueByPath($globalObject, $objectAccess[2]));
 
             return $globalObjectValue;
         } else {

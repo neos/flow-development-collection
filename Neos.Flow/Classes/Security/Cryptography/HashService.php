@@ -217,9 +217,7 @@ class HashService
      */
     protected function getEncryptionKey()
     {
-        if ($this->encryptionKey === null) {
-            $this->encryptionKey = $this->cache->get('encryptionKey');
-        }
+        $this->encryptionKey ??= $this->cache->get('encryptionKey');
         if ($this->encryptionKey === false && file_exists(FLOW_PATH_DATA . 'Persistent/EncryptionKey')) {
             $this->encryptionKey = file_get_contents(FLOW_PATH_DATA . 'Persistent/EncryptionKey');
         }

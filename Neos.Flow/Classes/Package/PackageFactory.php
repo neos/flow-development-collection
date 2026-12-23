@@ -37,9 +37,7 @@ class PackageFactory
     {
         $absolutePackagePath = Files::concatenatePaths([$packagesBasePath, $packagePath]) . '/';
 
-        if ($packageClassInformation === null) {
-            $packageClassInformation = $this->detectFlowPackageFilePath($packageKey, $absolutePackagePath);
-        }
+        $packageClassInformation ??= $this->detectFlowPackageFilePath($packageKey, $absolutePackagePath);
 
         $packageClassName = $packageClassInformation['className'];
 

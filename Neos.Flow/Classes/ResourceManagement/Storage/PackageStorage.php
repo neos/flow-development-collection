@@ -111,9 +111,7 @@ class PackageStorage extends FileSystemStorage
             $object->setFileSize($fileSize);
         }
         $object->setRelativePublicationPath($this->prepareRelativePublicationPath($pathInfo['dirname'] ?? '', $resourcePackage->getPackageKey(), $resourcePackage->getResourcesPath()));
-        $object->setStream(function () use ($resourcePathAndFilename) {
-            return fopen($resourcePathAndFilename, 'r');
-        });
+        $object->setStream(fn () => fopen($resourcePathAndFilename, 'r'));
 
         return $object;
     }

@@ -78,9 +78,7 @@ class TemplateVariableContainer extends StandardVariableProvider
         }
         // end copy of parent method
 
-        if ($subject === null) {
-            $subject = $this->getBooleanValue($path);
-        }
+        $subject ??= $this->getBooleanValue($path);
 
         // we might still have a TemplateObjectAccessInterface instance
         if ($subject instanceof TemplateObjectAccessInterface) {

@@ -255,9 +255,7 @@ class ActionController extends AbstractController
                 $this->initializeActionMethodValidators($this->arguments);
             }
 
-            if ($this->view === null) {
-                $this->view = $this->resolveView($request);
-            }
+            $this->view ??= $this->resolveView($request);
             if ($this->view !== null) {
                 $this->view->assign('settings', $this->settings);
                 $this->view->assign('request', $this->request);
@@ -523,13 +521,11 @@ class ActionController extends AbstractController
         foreach ($methodNames as $methodName) {
             if (strlen($methodName) > 6 && strpos($methodName, 'Action', strlen($methodName) - 6) !== false) {
                 $validateAnnotations = $reflectionService->getMethodAnnotations($className, $methodName, Flow\Validate::class);
-                $result[$methodName] = array_map(function ($validateAnnotation) {
-                    return [
-                        'type' => $validateAnnotation->type,
-                        'options' => $validateAnnotation->options,
-                        'argumentName' => $validateAnnotation->argumentName,
-                    ];
-                }, $validateAnnotations);
+                $result[$methodName] = array_map(fn ($validateAnnotation) => [
+                    'type' => $validateAnnotation->type,
+                    'options' => $validateAnnotation->options,
+                    'argumentName' => $validateAnnotation->argumentName,
+                ], $validateAnnotations);
             }
         }
 
@@ -778,9 +774,7 @@ class ActionController extends AbstractController
         $possibleViewObjectName = str_replace('@action', $request->getControllerActionName(), $possibleViewObjectName);
 
         $viewObjectName = $this->objectManager->getCaseSensitiveObjectName(strtolower(str_replace('@format', $format, $possibleViewObjectName)));
-        if ($viewObjectName === null) {
-            $viewObjectName = $this->objectManager->getCaseSensitiveObjectName(strtolower(str_replace('@format', '', $possibleViewObjectName)));
-        }
+        $viewObjectName ??= $this->objectManager->getCaseSensitiveObjectName(strtolower(str_replace('@format', '', $possibleViewObjectName)));
         if ($viewObjectName === null && isset($this->viewFormatToObjectNameMap[$format])) {
             $viewObjectName = $this->viewFormatToObjectNameMap[$format];
         }

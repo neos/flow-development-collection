@@ -263,9 +263,7 @@ class ObjectManager implements ObjectManagerInterface
      */
     protected function createLazyInstance(string $objectName, string $className): object
     {
-        $builder = function () use ($objectName, $className): object {
-            return $this->instantiateClass($className, $this->autowireConstructorArguments($objectName, $className, []));
-        };
+        $builder = (fn (): object => $this->instantiateClass($className, $this->autowireConstructorArguments($objectName, $className, [])));
         if ($this->hasInternalClassInAncestry($className)) {
             return $builder();
         }
@@ -590,17 +588,13 @@ class ObjectManager implements ObjectManagerInterface
         }
 
         if ($factory !== null) {
-            $builder = static function () use ($factory, $factoryMethodName, $factoryMethodArguments): object {
-                return $factory->$factoryMethodName(...$factoryMethodArguments);
-            };
+            $builder = (static fn (): object => $factory->$factoryMethodName(...$factoryMethodArguments));
         } else {
             if (!is_callable($factoryMethodName)) {
                 throw new \Exception($factoryMethodName . ' is not callable', 1744233428);
             }
 
-            $builder = static function () use ($factoryMethodName, $factoryMethodArguments): object {
-                return $factoryMethodName(...$factoryMethodArguments);
-            };
+            $builder = (static fn (): object => $factoryMethodName(...$factoryMethodArguments));
         }
 
         $className = $this->getClassNameByObjectName($objectName);

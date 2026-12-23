@@ -472,9 +472,7 @@ class FlowAnnotationDriver implements DoctrineMappingDriverInterface, PointcutFi
      */
     protected function truncateIdentifier(string $identifier, ?int $lengthLimit = null, ?string $hashSource = null): string
     {
-        if ($lengthLimit === null) {
-            $lengthLimit = $this->getMaxIdentifierLength();
-        }
+        $lengthLimit ??= $this->getMaxIdentifierLength();
         if (strlen($identifier) > $lengthLimit) {
             $identifier = substr($identifier, 0, $lengthLimit - 6) . '_' . substr(sha1($hashSource ?? $identifier), 0, 5);
         }
@@ -547,10 +545,10 @@ class FlowAnnotationDriver implements DoctrineMappingDriverInterface, PointcutFi
                     $joinColumnName = $this->buildJoinTableColumnName($className);
                 }
                 if (count($idProperties) === 0) {
-                    $joinColumn['name'] = $joinColumn['name'] ?? $joinColumnName;
+                    $joinColumn['name'] ??= $joinColumnName;
                     $joinColumn['referencedColumnName'] = strtolower('Persistence_Object_Identifier');
                 } elseif (count($idProperties) === 1) {
-                    $joinColumn['name'] = $joinColumn['name'] ?? $joinColumnName;
+                    $joinColumn['name'] ??= $joinColumnName;
                     $joinColumn['referencedColumnName'] = strtolower(current($idProperties));
                 }
             }
@@ -681,17 +679,11 @@ class FlowAnnotationDriver implements DoctrineMappingDriverInterface, PointcutFi
                         ];
                     }
                     foreach ($joinTable['inverseJoinColumns'] as &$inverseJoinColumn) {
-                        if (!isset($inverseJoinColumn['unique'])) {
-                            $inverseJoinColumn['unique'] = true;
-                        }
-                        if (!isset($inverseJoinColumn['onDelete'])) {
-                            $inverseJoinColumn['onDelete'] = 'cascade';
-                        }
+                        $inverseJoinColumn['unique'] ??= true;
+                        $inverseJoinColumn['onDelete'] ??= 'cascade';
                     }
                     foreach ($joinTable['joinColumns'] as &$joinColumn) {
-                        if (!isset($joinColumn['onDelete'])) {
-                            $joinColumn['onDelete'] = 'cascade';
-                        }
+                        $joinColumn['onDelete'] ??= 'cascade';
                     }
 
                     $mapping['joinTable'] = $joinTable;
@@ -870,9 +862,7 @@ class FlowAnnotationDriver implements DoctrineMappingDriverInterface, PointcutFi
             'name' => $joinTableAnnotation->name,
             'schema' => $joinTableAnnotation->schema
         ];
-        if ($joinTable['name'] === null) {
-            $joinTable['name'] = $this->inferJoinTableNameFromClassAndPropertyName($className, $property->getName());
-        }
+        $joinTable['name'] ??= $this->inferJoinTableNameFromClassAndPropertyName($className, $property->getName());
 
         foreach ($joinTableAnnotation->joinColumns as $joinColumn) {
             $joinTable['joinColumns'][] = $this->joinColumnToArray($joinColumn);
@@ -1150,10 +1140,8 @@ class FlowAnnotationDriver implements DoctrineMappingDriverInterface, PointcutFi
         );
         $this->classNames = array_filter(
             $this->classNames,
-            function ($className) {
-                return !interface_exists($className, false)
-                        && strpos($className, Compiler::ORIGINAL_CLASSNAME_SUFFIX) === false;
-            }
+            fn ($className) => !interface_exists($className, false)
+                    && strpos($className, Compiler::ORIGINAL_CLASSNAME_SUFFIX) === false
         );
 
         return $this->classNames;

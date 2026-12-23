@@ -146,12 +146,8 @@ class CommandManager
             $commandsByCommandName = [];
             foreach ($this->getAvailableCommands() as $availableCommand) {
                 [$packageKey, $controllerName, $commandName] = explode(':', $availableCommand->getCommandIdentifier());
-                if (!isset($commandsByCommandName[$commandName])) {
-                    $commandsByCommandName[$commandName] = [];
-                }
-                if (!isset($commandsByCommandName[$commandName][$controllerName])) {
-                    $commandsByCommandName[$commandName][$controllerName] = [];
-                }
+                $commandsByCommandName[$commandName] ??= [];
+                $commandsByCommandName[$commandName][$controllerName] ??= [];
                 $commandsByCommandName[$commandName][$controllerName][] = $packageKey;
             }
             foreach ($this->getAvailableCommands() as $availableCommand) {

@@ -148,9 +148,7 @@ abstract class AbstractBackend implements BackendInterface
             return new \DateTime(self::DATETIME_EXPIRYTIME_UNLIMITED, new \DateTimeZone('UTC'));
         }
 
-        if ($lifetime === null) {
-            $lifetime = $this->defaultLifetime;
-        }
+        $lifetime ??= $this->defaultLifetime;
         return new \DateTime('now +' . $lifetime . ' seconds', new \DateTimeZone('UTC'));
     }
 

@@ -466,15 +466,9 @@ abstract class Files
         }
 
         // FIXME: The defaults should again be in the function declaration and nulls not allowed. This is a breaking change though.
-        if ($decimals === null) {
-            $decimals = 0;
-        }
-        if ($decimalSeparator === null) {
-            $decimalSeparator = '.';
-        }
-        if ($thousandsSeparator === null) {
-            $thousandsSeparator = ',';
-        }
+        $decimals ??= 0;
+        $decimalSeparator ??= '.';
+        $thousandsSeparator ??= ',';
 
         $bytes = max($bytes, 0);
         $pow = floor(($bytes ? log($bytes) : 0) / log(1024));

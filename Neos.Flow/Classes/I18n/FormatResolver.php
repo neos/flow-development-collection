@@ -101,9 +101,7 @@ class FormatResolver
      */
     public function resolvePlaceholders($textWithPlaceholders, array $arguments, ?Locale $locale = null)
     {
-        if ($locale === null) {
-            $locale = $this->localizationService->getConfiguration()->getDefaultLocale();
-        }
+        $locale ??= $this->localizationService->getConfiguration()->getDefaultLocale();
 
         $lastPlaceHolderAt = 0;
         while ($lastPlaceHolderAt < strlen($textWithPlaceholders) && ($startOfPlaceholder = strpos($textWithPlaceholders, '{', $lastPlaceHolderAt)) !== false) {

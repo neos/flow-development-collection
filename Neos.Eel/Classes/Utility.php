@@ -47,9 +47,7 @@ class Utility
             $leafName = array_pop($variablePathNames);
             $currentPathBase = & $defaultContextVariables;
             foreach ($variablePathNames as $pathName) {
-                if (!isset($currentPathBase[$pathName])) {
-                    $currentPathBase[$pathName] = [];
-                }
+                $currentPathBase[$pathName] ??= [];
                 $currentPathBase = & $currentPathBase[$pathName];
             }
 

@@ -30,9 +30,7 @@ class EntityPrivilegeExpressionParser extends CompilingEelParser
      */
     public function NotExpression_exp(&$result, $sub)
     {
-        if (!isset($result['code'])) {
-            $result['code'] = '$context';
-        }
+        $result['code'] ??= '$context';
         $result['code'] .= '->callAndWrap(\'notExpression\', array(' . $this->unwrapExpression($sub['code']) . '))';
     }
 

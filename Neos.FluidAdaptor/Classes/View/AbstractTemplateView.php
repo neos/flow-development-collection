@@ -152,9 +152,7 @@ abstract class AbstractTemplateView extends \TYPO3Fluid\Fluid\View\AbstractTempl
      */
     public function __construct(?array $options = null)
     {
-        if ($options === null) {
-            $options = [];
-        }
+        $options ??= [];
 
         $this->validateOptions($options);
         $this->setOptions($options);
@@ -256,9 +254,7 @@ abstract class AbstractTemplateView extends \TYPO3Fluid\Fluid\View\AbstractTempl
     {
         $this->options = array_merge(
             array_map(
-                function ($value) {
-                    return $value[0];
-                },
+                fn ($value) => $value[0],
                 $this->supportedOptions
             ),
             $options

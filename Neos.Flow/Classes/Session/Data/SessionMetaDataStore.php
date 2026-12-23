@@ -168,9 +168,7 @@ class SessionMetaDataStore
      */
     public function store(SessionMetaData $sessionMetaData): void
     {
-        $tagsForCacheEntry = array_map(function ($tag) {
-            return self::TAG_PREFIX . $tag;
-        }, $sessionMetaData->tags);
+        $tagsForCacheEntry = array_map(fn ($tag) => self::TAG_PREFIX . $tag, $sessionMetaData->tags);
         $tagsForCacheEntry[] = $sessionMetaData->sessionIdentifier->value;
 
         // check whether the same data with an age < updateMetadataThreshold was just read to avoid pointless write operations

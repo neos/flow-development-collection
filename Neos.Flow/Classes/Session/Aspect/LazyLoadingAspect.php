@@ -98,9 +98,7 @@ class LazyLoadingAspect
         $methodName = $joinPoint->getMethodName();
         $proxy = $joinPoint->getProxy();
 
-        if (!isset($this->sessionOriginalInstances[$objectName])) {
-            $this->sessionOriginalInstances[$objectName] = $this->objectManager->get($objectName);
-        }
+        $this->sessionOriginalInstances[$objectName] ??= $this->objectManager->get($objectName);
 
         if ($this->sessionOriginalInstances[$objectName] === $proxy) {
             return $joinPoint->getAdviceChain()->proceed($joinPoint);

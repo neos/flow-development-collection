@@ -686,9 +686,7 @@ function var_dump($variable, ?string $title = null, bool $return = false, ?bool 
         $ansiColors = false;
     }
 
-    if ($title === null) {
-        $title = 'Flow Variable Dump';
-    }
+    $title ??= 'Flow Variable Dump';
     if ($ansiColors) {
         $title = "\x1B[1m" . $title . "\x1B[0m";
     }

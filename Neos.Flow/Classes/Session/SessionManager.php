@@ -55,9 +55,7 @@ class SessionManager implements SessionManagerInterface
      */
     public function getCurrentSession(): SessionInterface
     {
-        if ($this->currentSession === null) {
-            $this->currentSession = Session::create();
-        }
+        $this->currentSession ??= Session::create();
         return $this->currentSession;
     }
 
