@@ -507,7 +507,6 @@ class SimpleFileBackend extends IndependentAbstractBackend implements PhpCapable
                     continue;
                 }
                 if (flock($file, LOCK_SH)) {
-                    $data = '';
                     $data = $maxlen > 0
                         ? file_get_contents($cacheEntryPathAndFilename, false, null, $offset, $maxlen)
                         : file_get_contents($cacheEntryPathAndFilename, false, null, $offset);
