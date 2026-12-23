@@ -506,8 +506,7 @@ class Context
         $sessionDataContainer = $this->objectManager->get(SessionDataContainer::class);
         $csrfProtectionTokens = $sessionDataContainer->getCsrfProtectionTokens();
         if ($this->csrfProtectionStrategy === self::CSRF_ONE_PER_SESSION && count($csrfProtectionTokens) === 1) {
-            reset($csrfProtectionTokens);
-            return key($csrfProtectionTokens);
+            return array_key_first($csrfProtectionTokens);
         }
 
         if ($this->csrfProtectionStrategy === self::CSRF_ONE_PER_REQUEST) {
