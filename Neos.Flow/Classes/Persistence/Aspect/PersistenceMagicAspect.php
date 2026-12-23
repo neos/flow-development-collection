@@ -26,7 +26,7 @@ use Neos\Utility\ObjectAccess;
  * @Flow\Scope("singleton")
  * @Flow\Aspect
  */
-#[Flow\Introduce("Neos\Flow\Persistence\Aspect\PersistenceMagicAspect->isEntityOrValueObject", "Neos\Flow\Persistence\Aspect\PersistenceMagicInterface")]
+#[Flow\Introduce("Neos\Flow\Persistence\Aspect\PersistenceMagicAspect->isEntityOrValueObject", \Neos\Flow\Persistence\Aspect\PersistenceMagicInterface::class)]
 class PersistenceMagicAspect
 {
     /**
