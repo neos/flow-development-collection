@@ -60,7 +60,7 @@ class JsonViewHelper extends AbstractViewHelper
      */
     public function initializeArguments()
     {
-        $this->registerArgument('value', 'mixed', 'The incoming data to convert, or NULL if VH children should be used', false, null);
+        $this->registerArgument('value', 'mixed', 'The incoming data to convert, or NULL if VH children should be used', false);
         $this->registerArgument('forceObject', 'boolean', 'Outputs an JSON object rather than an array', false, false);
     }
 

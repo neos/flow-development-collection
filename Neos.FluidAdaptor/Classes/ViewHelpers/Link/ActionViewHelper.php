@@ -60,9 +60,9 @@ class ActionViewHelper extends AbstractTagBasedViewHelper
         $this->registerTagAttribute('target', 'string', 'Specifies where to open the linked document');
         $this->registerArgument('action', 'string', 'Target action', true);
         $this->registerArgument('arguments', 'array', 'Arguments', false, []);
-        $this->registerArgument('controller', 'string', 'Target controller. If NULL current controllerName is used', false, null);
-        $this->registerArgument('package', 'string', 'Target package. if NULL current package is used', false, null);
-        $this->registerArgument('subpackage', 'string', 'Target subpackage. if NULL current subpackage is used', false, null);
+        $this->registerArgument('controller', 'string', 'Target controller. If NULL current controllerName is used', false);
+        $this->registerArgument('package', 'string', 'Target package. if NULL current package is used', false);
+        $this->registerArgument('subpackage', 'string', 'Target subpackage. if NULL current subpackage is used', false);
         $this->registerArgument('section', 'string', 'The anchor to be added to the URI', false, '');
         $this->registerArgument('format', 'string', 'The requested format, e.g. ".html"', false, '');
         $this->registerArgument('additionalParams', 'array', 'additional query parameters that won\'t be prefixed like $arguments (overrule $arguments)', false, []);

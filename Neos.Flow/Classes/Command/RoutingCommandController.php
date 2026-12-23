@@ -131,7 +131,7 @@ class RoutingCommandController extends CommandController
         $package = $packageParts[0];
         $subpackage = $packageParts[1] ?? null;
 
-        $this->resolveCommand($package, $controller, $action, $format, $subpackage, null);
+        $this->resolveCommand($package, $controller, $action, $format, $subpackage);
     }
 
     /**
@@ -234,7 +234,7 @@ class RoutingCommandController extends CommandController
      */
     public function routePathCommand(string $path, string $method = 'GET'): void
     {
-        $this->matchCommand('/' . ltrim($path, '/'), $method, null);
+        $this->matchCommand('/' . ltrim($path, '/'), $method);
     }
 
     /**

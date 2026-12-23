@@ -69,7 +69,7 @@ class IdentifierViewHelper extends AbstractViewHelper
      */
     public function initializeArguments()
     {
-        $this->registerArgument('value', 'object', 'the object to render the identifier for, or NULL if VH children should be used', false, null);
+        $this->registerArgument('value', 'object', 'the object to render the identifier for, or NULL if VH children should be used', false);
     }
 
     /**
