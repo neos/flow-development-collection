@@ -1879,7 +1879,7 @@ abstract class MediaTypes
 
         if (isset($matches['parameters'])) {
             foreach (Arrays::trimExplode(';', $matches['parameters']) as $parameter) {
-                $pieces = explode('=', $parameter);
+                $pieces = explode('=', $parameter, 2);
                 if (count($pieces) === 2) {
                     $name = trim($pieces[0]);
                     $result['parameters'][$name] = trim($pieces[1]);

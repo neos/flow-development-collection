@@ -99,6 +99,7 @@ final class MediaTypesTest extends TestCase
         yield ['text/html', ['type' => 'text', 'subtype' => 'html', 'parameters' => []]];
         yield ['application/json; charset=UTF-8', ['type' => 'application', 'subtype' => 'json', 'parameters' => ['charset' => 'UTF-8']]];
         yield ['application/vnd.org.flow.coffee+json; kind =Arabica;weight= 15g;  sugar =none', ['type' => 'application', 'subtype' => 'vnd.org.flow.coffee+json', 'parameters' => ['kind' => 'Arabica', 'weight' => '15g', 'sugar' => 'none']]];
+        yield ['multipart/related; boundary="----=_Part_0"; start=root', ['type' => 'multipart', 'subtype' => 'related', 'parameters' => ['boundary' => '"----=_Part_0"', 'start' => 'root']]];
     }
 
     #[DataProvider('mediaTypesAndParsedPieces')]
