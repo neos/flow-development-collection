@@ -360,7 +360,7 @@ class StringHelper implements ProtectedContextAwareInterface
             return [$string];
         }
         if ($separator === '') {
-            $result = str_split($string);
+            $result = mb_str_split($string, 1, 'UTF-8');
             if ($limit !== null) {
                 $result = array_slice($result, 0, $limit);
             }
