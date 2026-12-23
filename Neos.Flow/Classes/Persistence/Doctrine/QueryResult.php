@@ -212,6 +212,6 @@ class QueryResult implements QueryResultInterface
     public function valid(): bool
     {
         $this->initialize();
-        return current($this->rows ?: []) !== false;
+        return current($this->rows) !== false;
     }
 }

@@ -422,7 +422,7 @@ class DoctrineCommandController extends CommandController
 
         $this->maybeOutputMigrationFolderWarning($migrationFolder);
         try {
-            $this->doctrineService->markAsMigrated($this->normalizeVersion($version), $add ?: false, $migrationFolder);
+            $this->doctrineService->markAsMigrated($this->normalizeVersion($version), $add, $migrationFolder);
         } catch (MigrationException $exception) {
             $this->outputLine($exception->getMessage());
             $this->quit(1);
