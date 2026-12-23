@@ -169,13 +169,11 @@ class Dispatcher
         $controllerObjectName = $request->getControllerObjectName();
         if ($controllerObjectName === '') {
             $exceptionMessage = 'No controller could be resolved which would match your request';
-            if ($request instanceof ActionRequest) {
-                $exceptionMessage .= sprintf('. Package key: "%s", controller name: "%s"', $request->getControllerPackageKey(), $request->getControllerName());
-                if ($request->getControllerSubpackageKey() !== null) {
-                    $exceptionMessage .= sprintf(', SubPackage key: "%s"', $request->getControllerSubpackageKey());
-                }
-                $exceptionMessage .= sprintf('. (%s %s)', $request->getHttpRequest()->getMethod(), $request->getHttpRequest()->getUri());
+            $exceptionMessage .= sprintf('. Package key: "%s", controller name: "%s"', $request->getControllerPackageKey(), $request->getControllerName());
+            if ($request->getControllerSubpackageKey() !== null) {
+                $exceptionMessage .= sprintf(', SubPackage key: "%s"', $request->getControllerSubpackageKey());
             }
+            $exceptionMessage .= sprintf('. (%s %s)', $request->getHttpRequest()->getMethod(), $request->getHttpRequest()->getUri());
             throw new Controller\Exception\InvalidControllerException($exceptionMessage, 1303209195, null, $request);
         }
 
