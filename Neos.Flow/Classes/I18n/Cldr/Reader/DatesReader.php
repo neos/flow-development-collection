@@ -345,7 +345,6 @@ class DatesReader
      * Validates provided format type and throws exception if value is not
      * allowed.
      *
-     * @return void
      * @throws Exception\InvalidFormatTypeException When value is unallowed
      */
     public static function validateFormatType(string $formatType): void
@@ -359,7 +358,6 @@ class DatesReader
      * Validates provided format length and throws exception if value is not
      * allowed.
      *
-     * @return void
      * @throws Exception\InvalidFormatLengthException When value is not allowed
      */
     public static function validateFormatLength(string $formatLength): void

@@ -36,8 +36,6 @@ class RuntimeSequenceHttpRequestHandler extends RuntimeSequenceInvokingRequestHa
 
     /**
      * Returns the currently processed HTTP request
-     *
-     * @return ServerRequestInterface
      */
     public function getHttpRequest(): ServerRequestInterface
     {

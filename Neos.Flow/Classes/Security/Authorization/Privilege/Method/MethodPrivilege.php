@@ -79,7 +79,6 @@ class MethodPrivilege extends AbstractPrivilege implements MethodPrivilegeInterf
     /**
      * Returns true, if this privilege covers the given subject (join point)
      *
-     * @return boolean
      * @throws InvalidPrivilegeTypeException
      * @throws \Neos\Flow\Exception
      * @throws \Neos\Cache\Exception\NoSuchCacheException
@@ -114,7 +113,6 @@ class MethodPrivilege extends AbstractPrivilege implements MethodPrivilegeInterf
      *
      * @param string $className
      * @param string $methodName
-     * @return boolean
      * @throws \Neos\Cache\Exception\NoSuchCacheException
      */
     public function matchesMethod($className, $methodName): bool
@@ -132,7 +130,6 @@ class MethodPrivilege extends AbstractPrivilege implements MethodPrivilegeInterf
     /**
      * Returns the pointcut filter composite, matching all methods covered by this privilege
      *
-     * @return PointcutFilterComposite
      * @throws \Neos\Flow\Aop\Exception
      * @throws \Neos\Flow\Aop\Exception\InvalidPointcutExpressionException
      */

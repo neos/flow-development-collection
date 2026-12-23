@@ -60,8 +60,6 @@ class RoutingCommandController extends CommandController
      * List the known routes
      *
      * This command displays a list of all currently registered routes.
-     *
-     * @return void
      */
     public function listCommand(): void
     {
@@ -87,7 +85,6 @@ class RoutingCommandController extends CommandController
      * This command displays the configuration of a route specified by index number.
      *
      * @param integer $index The index of the route as given by routing:list
-     * @return void
      * @throws StopCommandException
      */
     public function showCommand(int $index): void
@@ -124,7 +121,6 @@ class RoutingCommandController extends CommandController
      * @param string $controller Controller name, default is 'Standard'
      * @param string $action Action name, default is 'index'
      * @param string $format Requested Format name default is 'html'
-     * @return void
      * @throws StopCommandException | InvalidRoutePartValueException
      * @deprecated since 7.0 @see resolveCommand(). Will probably be removed with 8.0
      * @internal
@@ -155,7 +151,6 @@ class RoutingCommandController extends CommandController
      * @param string|null $parameters Route parameters as JSON string. Make sure to specify this option as described in the description in order to prevent parsing issues
      * @param string|null $baseUri Base URI of the simulated request, default ist 'http://localhost'
      * @param bool|null $forceAbsoluteUri Whether or not to force the creation of an absolute URI
-     * @return void
      * @throws StopCommandException | InvalidRoutePartValueException
      */
     public function resolveCommand(string $package, ?string $controller = null, ?string $action = null, ?string $format = null, ?string $subpackage = null, ?string $additionalArguments = null, ?string $parameters = null, ?string $baseUri = null, ?bool $forceAbsoluteUri = null): void
@@ -314,7 +309,6 @@ class RoutingCommandController extends CommandController
     }
 
     /**
-     * @return RouteParameters
      * @throws StopCommandException
      */
     private function createRouteParametersFromJson(?string $json): RouteParameters

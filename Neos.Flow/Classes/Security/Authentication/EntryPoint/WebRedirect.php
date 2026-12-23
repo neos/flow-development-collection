@@ -45,7 +45,6 @@ class WebRedirect extends AbstractEntryPoint
      *
      * @param ServerRequestInterface $request The current request
      * @param ResponseInterface $response The current response
-     * @return ResponseInterface
      * @throws MissingConfigurationException
      */
     public function startAuthentication(ServerRequestInterface $request, ResponseInterface $response): ResponseInterface
@@ -77,7 +76,6 @@ class WebRedirect extends AbstractEntryPoint
 
     /**
      * @param array<string,mixed> $routeValues
-     * @return string
      * @throws \Neos\Flow\Mvc\Routing\Exception\MissingActionNameException
      */
     protected function generateUriFromRouteValues(array $routeValues, ServerRequestInterface $request): string

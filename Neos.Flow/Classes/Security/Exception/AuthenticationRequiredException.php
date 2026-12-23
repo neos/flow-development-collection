@@ -33,8 +33,6 @@ class AuthenticationRequiredException extends \Neos\Flow\Security\Exception
 
     /**
      * Attach the given action request as intercepted request and return self.
-     *
-     * @return AuthenticationRequiredException
      */
     public function attachInterceptedRequest(ActionRequest $actionRequest): self
     {

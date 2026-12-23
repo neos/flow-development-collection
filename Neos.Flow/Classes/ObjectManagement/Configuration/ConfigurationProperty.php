@@ -97,8 +97,6 @@ final readonly class ConfigurationProperty
 
     /**
      * If this property can be lazy loaded if the dependency injection mechanism offers that.
-     *
-     * @return boolean
      */
     public function isLazyLoading(): bool
     {

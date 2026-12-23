@@ -184,7 +184,6 @@ class Route
      *     cache?: array{lifetime?: int, tags?: array<mixed>},
      *     httpMethods?: list<string>
      * } $configuration
-     * @return static
      */
     public static function fromConfiguration(array $configuration): static
     {
@@ -430,8 +429,6 @@ class Route
 
     /**
      * Returns the lifetime been associated with this route during request matching, or NULL
-     *
-     * @return RouteLifetime|null
      */
     public function getMatchedLifetime(): ?RouteLifetime
     {
@@ -460,8 +457,6 @@ class Route
 
     /**
      * Returns the tags that have been associated with this route during resolving, or NULL if no tags were set
-     *
-     * @return RouteLifetime|null
      */
     public function getResolvedLifetime(): ?RouteLifetime
     {

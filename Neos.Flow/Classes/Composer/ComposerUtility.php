@@ -107,8 +107,6 @@ class ComposerUtility
 
     /**
      * Checks if the given (composer) package type is a type native to the neos project.
-     *
-     * @return boolean
      */
     public static function isFlowPackageType(string $packageType): bool
     {

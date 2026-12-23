@@ -117,7 +117,6 @@ class AllowedObjectsListener
      * Checks if the given object is allowed and if not, throws an exception
      *
      * @param object $object
-     * @return void
      * @throws \Neos\Flow\Persistence\Exception
      */
     protected function throwExceptionIfObjectIsNotAllowed($object): void

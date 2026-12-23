@@ -66,9 +66,6 @@ class SessionMiddleware implements MiddlewareInterface
         return $this->handleSetCookie($handler->handle($request));
     }
 
-    /**
-     * @return ResponseInterface
-     */
     protected function handleSetCookie(ResponseInterface $response): ResponseInterface
     {
         $currentSession = $this->sessionManager->getCurrentSession();

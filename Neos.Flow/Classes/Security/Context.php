@@ -702,7 +702,6 @@ class Context
      * Tries to find a token matchting the given manager token in the session tokens, will return that or the manager token.
      *
      * @param TokenInterface[] $sessionTokens
-     * @return TokenInterface
      * @throws \Neos\Flow\Session\Exception\SessionNotStartedException
      */
     protected function findBestMatchingToken(TokenInterface $managerToken, array $sessionTokens): TokenInterface
@@ -838,8 +837,6 @@ class Context
 
     /**
      * returns the tag to use for sessions belonging to the given $account
-     *
-     * @return string
      */
     public function getSessionTagForAccount(Account $account): string
     {
@@ -848,8 +845,6 @@ class Context
 
     /**
      * destroys all sessions belonging to the given $account
-     *
-     * @return void
      */
     public function destroySessionsForAccount(Account $account, string $reason = ''): void
     {

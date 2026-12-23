@@ -140,8 +140,6 @@ class MethodPrivilegePointcutFilter implements PointcutFilterInterface
 
     /**
      * This method is used to optimize the matching process.
-     *
-     * @return ClassNameIndex
      */
     public function reduceTargetClassNames(ClassNameIndex $classNameIndex): ClassNameIndex
     {
@@ -161,7 +159,6 @@ class MethodPrivilegePointcutFilter implements PointcutFilterInterface
      * @param string $methodName
      * @param class-string $methodDeclaringClassName
      * @param mixed $pointcutQueryIdentifier
-     * @return \Closure
      */
     protected function getFilterEvaluator($className, $methodName, $methodDeclaringClassName, $pointcutQueryIdentifier): \Closure
     {

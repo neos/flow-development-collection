@@ -62,7 +62,6 @@ abstract class AbstractExceptionHandler implements ExceptionHandlerInterface
     protected $renderingOptions;
 
     /**
-     * @return void
      * @Flow\Autowiring(enabled=false)
      */
     public function injectLogger(LoggerInterface $logger): void
@@ -141,7 +140,6 @@ abstract class AbstractExceptionHandler implements ExceptionHandlerInterface
      * Prepares a view for rendering the custom error page.
      *
      * @param array<string,mixed> $renderingOptions Rendering options as defined in the settings
-     * @return ViewInterface
      */
     protected function buildView(\Throwable $exception, array $renderingOptions): ViewInterface
     {
@@ -270,9 +268,6 @@ abstract class AbstractExceptionHandler implements ExceptionHandlerInterface
         exit(1);
     }
 
-    /**
-     * @return string
-     */
     protected function renderNestedExceptonsCli(\Throwable $exception, string &$exceptionMessage): string
     {
         if (!$exception->getPrevious()) {
@@ -289,8 +284,6 @@ abstract class AbstractExceptionHandler implements ExceptionHandlerInterface
 
     /**
      * Renders a single exception including message, code and affected file
-     *
-     * @return string
      */
     protected function renderSingleExceptionCli(\Throwable $exception): string
     {
@@ -314,7 +307,6 @@ abstract class AbstractExceptionHandler implements ExceptionHandlerInterface
     /**
      * Renders the given $value word-wrapped and prefixed with $label
      *
-     * @return string
      *
      */
     protected function renderExceptionDetailCli(string $label, string $value): string

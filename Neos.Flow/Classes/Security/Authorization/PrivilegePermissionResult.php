@@ -42,7 +42,6 @@ class PrivilegePermissionResult
 
     /**
      * @param PrivilegeInterface $privilege
-     * @return PrivilegePermissionResult
      */
     public function withPrivilege(?PrivilegeInterface $privilege = null): PrivilegePermissionResult
     {
@@ -71,25 +70,16 @@ class PrivilegePermissionResult
         return $newResult;
     }
 
-    /**
-     * @return int
-     */
     public function getDenies(): int
     {
         return $this->denies;
     }
 
-    /**
-     * @return int
-     */
     public function getGrants(): int
     {
         return $this->grants;
     }
 
-    /**
-     * @return int
-     */
     public function getAbstains(): int
     {
         return $this->abstains;

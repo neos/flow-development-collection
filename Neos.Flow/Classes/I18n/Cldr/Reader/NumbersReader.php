@@ -210,7 +210,6 @@ class NumbersReader
     /**
      * Shutdowns the object, saving parsed format strings to the cache.
      *
-     * @return void
      * @throws \Neos\Cache\Exception
      */
     public function shutdownObject(): void
@@ -271,9 +270,6 @@ class NumbersReader
         return $this->parsedFormats[$format] = $parsedFormat;
     }
 
-    /**
-     * @return string
-     */
     public function getDefaultNumberingSystem(Locale $locale): string
     {
         $model = $this->cldrRepository->getModelForLocale($locale);
@@ -329,7 +325,6 @@ class NumbersReader
      * Validates provided format type and throws exception if value is not
      * allowed.
      *
-     * @return void
      * @throws Exception\InvalidFormatTypeException When value is unallowed
      */
     public static function validateFormatType(string $formatType): void
@@ -343,7 +338,6 @@ class NumbersReader
      * Validates provided format length and throws exception if value is not
      * allowed.
      *
-     * @return void
      * @throws Exception\InvalidFormatLengthException When value is unallowed
      */
     public static function validateFormatLength(string $formatLength): void

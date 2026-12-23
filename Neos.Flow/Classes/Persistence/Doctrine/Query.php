@@ -143,7 +143,6 @@ class Query implements QueryInterface
      * for further use.
      *
      * @param array<string,mixed> $settings
-     * @return void
      */
     public function injectSettings(array $settings): void
     {
@@ -352,7 +351,6 @@ class Query implements QueryInterface
     /**
      * Returns the DISTINCT flag for this query.
      *
-     * @return boolean
      * @api
      */
     public function isDistinct(): bool

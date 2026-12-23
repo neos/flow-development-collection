@@ -161,7 +161,6 @@ class Dispatcher
      * If no controller can be found, an instance of NotFoundControllerInterface is returned.
      *
      * @param ActionRequest $request The request to dispatch
-     * @return ControllerInterface
      * @throws InvalidControllerException
      */
     protected function resolveController(ActionRequest $request): ControllerInterface

@@ -22,8 +22,6 @@ class FileHelper implements ProtectedContextAwareInterface
 {
     /**
      * Read and return the files contents for further use.
-     *
-     * @return string
      */
     public function readFile(string $filepath): string
     {
@@ -31,9 +29,6 @@ class FileHelper implements ProtectedContextAwareInterface
         return $content === false ? '' : $content;
     }
 
-    /**
-     * @return string
-     */
     public function getSha1(string $filepath): string
     {
         return sha1_file($filepath) ?: '';
@@ -61,8 +56,6 @@ class FileHelper implements ProtectedContextAwareInterface
 
     /**
      * Check if the given file path exists
-     *
-     * @return bool
      */
     public function exists(string $filepath): bool
     {

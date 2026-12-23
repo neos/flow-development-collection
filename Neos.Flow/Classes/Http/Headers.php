@@ -427,7 +427,6 @@ class Headers implements \Iterator, \Stringable
     /**
      * Renders this headers object as string, with lines separated by "\r\n" as required by RFC 2616 sec 5.
      *
-     * @return string
      * @api
      */
     public function __toString(): string
@@ -449,9 +448,6 @@ class Headers implements \Iterator, \Stringable
         return $this->getRaw($this->key());
     }
 
-    /**
-     * @return void
-     */
     public function next(): void
     {
         next($this->fields);
@@ -465,17 +461,11 @@ class Headers implements \Iterator, \Stringable
         return key($this->fields);
     }
 
-    /**
-     * @return bool
-     */
     public function valid(): bool
     {
         return !(key($this->fields) === null && current($this->fields) === false);
     }
 
-    /**
-     * @return void
-     */
     public function rewind(): void
     {
         reset($this->fields);

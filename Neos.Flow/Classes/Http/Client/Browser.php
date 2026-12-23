@@ -201,7 +201,6 @@ class Browser implements ClientInterface
     /**
      * Sends a prepared request and returns the respective response.
      *
-     * @return ResponseInterface
      * @throws \Psr\Http\Client\ClientExceptionInterface
      * @api
      */

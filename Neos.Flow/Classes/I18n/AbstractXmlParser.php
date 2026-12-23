@@ -44,7 +44,6 @@ abstract class AbstractXmlParser
     }
 
     /**
-     * @return \SimpleXMLElement
      * @throws Exception\InvalidXmlFileException
      */
     protected function getRootNode(string $sourcePath): \SimpleXMLElement

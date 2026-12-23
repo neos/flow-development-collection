@@ -21,8 +21,6 @@ trait AdvicesTrait
 {
     /**
      * Used in AOP proxies to get the advice chain for a given method.
-     *
-     * @return array
      */
     private function Flow_Aop_Proxy_getAdviceChains(string $methodName): array
     {

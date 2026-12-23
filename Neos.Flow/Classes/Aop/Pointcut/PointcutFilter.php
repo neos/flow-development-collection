@@ -62,8 +62,6 @@ class PointcutFilter implements PointcutFilterInterface
 
     /**
      * Injects the AOP Proxy Class Builder
-     *
-     * @return void
      */
     public function injectProxyClassBuilder(ProxyClassBuilder $proxyClassBuilder): void
     {
@@ -116,8 +114,6 @@ class PointcutFilter implements PointcutFilterInterface
 
     /**
      * This method is used to optimize the matching process.
-     *
-     * @return ClassNameIndex
      */
     public function reduceTargetClassNames(ClassNameIndex $classNameIndex): ClassNameIndex
     {

@@ -30,9 +30,6 @@ class MethodPrivilegeSubject implements PrivilegeSubjectInterface
         $this->joinPoint = $joinPoint;
     }
 
-    /**
-     * @return JoinPointInterface
-     */
     public function getJoinPoint(): JoinPointInterface
     {
         return $this->joinPoint;

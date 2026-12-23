@@ -214,7 +214,6 @@ class PropertyConditionGenerator implements SqlGeneratorInterface
 
     /**
      * @param mixed $operandDefinition
-     * @return $this
      * @throws InvalidPolicyException
      */
     public function contains($operandDefinition): PropertyConditionGenerator
@@ -264,7 +263,6 @@ class PropertyConditionGenerator implements SqlGeneratorInterface
 
     /**
      * @param ORMClassMetadata<object> $targetEntity
-     * @return string
      * @throws InvalidQueryRewritingConstraintException
      * @throws \Exception
      */

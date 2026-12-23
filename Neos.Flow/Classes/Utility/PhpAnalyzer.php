@@ -105,8 +105,6 @@ class PhpAnalyzer
     /**
      * Extracts the className of the given PHP code
      * Note: This only returns the class name without namespace, @see extractFullyQualifiedClassName()
-     *
-     * @return string|null
      */
     public function extractClassName(): ?string
     {

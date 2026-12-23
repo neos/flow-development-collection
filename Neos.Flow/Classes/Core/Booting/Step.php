@@ -51,9 +51,6 @@ class Step
         call_user_func($this->callback, $bootstrap);
     }
 
-    /**
-     * @return string
-     */
     public function getIdentifier(): string
     {
         return $this->identifier;

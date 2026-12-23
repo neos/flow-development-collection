@@ -202,7 +202,6 @@ abstract class AbstractController implements ControllerInterface
      * @param string|null $controllerName Unqualified object name of the controller to forward to. If not specified, the current controller is used.
      * @param string|null $packageKey Key of the package containing the controller to forward to. May also contain the sub package, concatenated with backslash (Vendor.Foo\Bar\Baz). If not specified, the current package is assumed.
      * @param array<string, mixed> $arguments Arguments to pass to the target action
-     * @return never
      * @throws ForwardException
      * @throws InvalidActionNameException
      * @throws InvalidArgumentNameException
@@ -275,7 +274,6 @@ abstract class AbstractController implements ControllerInterface
      * @param integer $delay (optional) The delay in seconds. Default is no delay.
      * @param integer $statusCode (optional) The HTTP status code for the redirect. Default is "303 See Other"
      * @param string|null $format The format to use for the redirect URI
-     * @return never
      * @throws StopActionException
      * @throws \Neos\Flow\Http\Exception
      * @throws MissingActionNameException
@@ -308,7 +306,6 @@ abstract class AbstractController implements ControllerInterface
      * @param ActionRequest $request The request to redirect to
      * @param integer $delay (optional) The delay in seconds. Default is no delay.
      * @param integer $statusCode (optional) The HTTP status code for the redirect. Default is "303 See Other"
-     * @return never
      * @throws MissingActionNameException
      * @throws StopActionException
      * @throws \Neos\Flow\Http\Exception

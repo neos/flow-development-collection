@@ -120,8 +120,6 @@ class NamespaceDetectionTemplateProcessor extends FluidNamespaceDetectionTemplat
     /**
      * Throw an UnknownNamespaceException for any unknown and not ignored
      * namespace inside the template string.
-     *
-     * @return void
      */
     public function throwExceptionsForUnhandledNamespaces(string $templateSource): void
     {

@@ -30,7 +30,6 @@ abstract class ResponseInformationHelper
      * Creates a response from the given raw, that is plain text, HTTP response.
      *
      *
-     * @return ResponseInterface
      * @throws \InvalidArgumentException
      */
     public static function createFromRaw(string $rawResponse): ResponseInterface
@@ -42,7 +41,6 @@ abstract class ResponseInformationHelper
      * Returns the human-readable message for the given status code.
      *
      * @param integer $statusCode
-     * @return string
      */
     public static function getStatusMessageByCode($statusCode): string
     {
@@ -128,7 +126,6 @@ abstract class ResponseInformationHelper
      * Note that the URI part is, at the moment, only possible in the form "abs_path" since the
      * actual requestUri of the Request cannot be determined during the creation of the Request.
      *
-     * @return string
      * @see http://www.w3.org/Protocols/rfc2616/rfc2616-sec6.html#sec6.1
      */
     public static function generateStatusLine(ResponseInterface $response): string
@@ -169,7 +166,6 @@ abstract class ResponseInformationHelper
      * does so by default in its built-in HTTP request handler.
      *
      * @param RequestInterface $request The corresponding request
-     * @return ResponseInterface
      * @api
      */
     public static function makeStandardsCompliant(ResponseInterface $response, RequestInterface $request): ResponseInterface

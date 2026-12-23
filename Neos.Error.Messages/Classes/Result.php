@@ -216,7 +216,6 @@ class Result
      * for property "foo.bar"
      *
      * @param string $propertyPath
-     * @return Result
      * @api
      */
     public function forProperty(?string $propertyPath = null): Result
@@ -239,7 +238,6 @@ class Result
      * Internal use only!
      *
      * @param array<string> $pathSegments
-     * @return Result
      */
     public function recurseThroughResult(array $pathSegments): Result
     {
@@ -262,7 +260,6 @@ class Result
     /**
      * Does the current Result object have Errors? (Recursively)
      *
-     * @return boolean
      * @api
      */
     public function hasErrors(): bool
@@ -287,7 +284,6 @@ class Result
     /**
      * Does the current Result object have Warnings? (Recursively)
      *
-     * @return boolean
      * @api
      */
     public function hasWarnings(): bool
@@ -337,8 +333,6 @@ class Result
 
     /**
      * Does the current Result object have Notices, Errors or Warnings? (Recursively)
-     *
-     * @return bool
      */
     public function hasMessages(): bool
     {

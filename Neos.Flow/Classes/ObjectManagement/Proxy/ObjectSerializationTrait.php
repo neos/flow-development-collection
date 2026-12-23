@@ -29,8 +29,6 @@ trait ObjectSerializationTrait
 {
     /**
      * Code to find and serialize entities on sleep
-     *
-     * @return array
      */
     private function Flow_serializeRelatedEntities(array $transientProperties, array $propertyVarTags): array
     {
@@ -130,8 +128,6 @@ trait ObjectSerializationTrait
     /**
      * Reconstitutes related entities to a deserialized object in __wakeup.
      * Used in __wakeup methods of proxy classes.
-     *
-     * @return void
      */
     private function Flow_setRelatedEntities(): void
     {

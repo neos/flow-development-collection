@@ -68,7 +68,6 @@ class MessageCollector
      * @param string $message The message to log
      * @param string $severity An integer value, one of the Error::SEVERITY_* constants
      * @param integer|null $code A unique error code
-     * @return void
      * @throws Exception
      * @api
      */
@@ -94,7 +93,6 @@ class MessageCollector
     }
 
     /**
-     * @return boolean
      * @api
      */
     public function hasMessages(): bool
@@ -104,7 +102,6 @@ class MessageCollector
 
     /**
      * @param callable $callback a callback function to process every notification
-     * @return void
      * @api
      */
     public function flush(?callable $callback = null): void

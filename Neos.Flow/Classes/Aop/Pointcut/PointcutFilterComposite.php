@@ -113,7 +113,6 @@ class PointcutFilterComposite implements PointcutFilterInterface
      *
      * @param string $operator The operator for this filter
      * @param PointcutFilterInterface $filter A configured class filter
-     * @return void
      */
     public function addFilter($operator, PointcutFilterInterface $filter): void
     {
@@ -148,7 +147,6 @@ class PointcutFilterComposite implements PointcutFilterInterface
      * method this composite matches
      *
      * @param array<mixed> $runtimeEvaluations Runtime evaluations to be added
-     * @return void
      */
     public function setGlobalRuntimeEvaluationsDefinition(array $runtimeEvaluations): void
     {

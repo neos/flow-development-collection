@@ -81,7 +81,6 @@ class CacheFactory extends \Neos\Cache\CacheFactory
      * @param class-string<FrontendInterface> $cacheObjectName
      * @param class-string<BackendInterface> $backendObjectName
      * @param array<mixed> $backendOptions
-     * @return FrontendInterface
      */
     public function create(string $cacheIdentifier, string $cacheObjectName, string $backendObjectName, array $backendOptions = [], bool $persistent = false): FrontendInterface
     {

@@ -121,7 +121,6 @@ class Debugger
      * Renders a dump of the given variable
      *
      * @param mixed $variable
-     * @return string
      */
     public static function renderDump($variable, int $level, bool $plaintext = false, bool $ansiColors = false): string
     {
@@ -156,7 +155,6 @@ class Debugger
      * Renders a dump of the given array
      *
      * @param iterable<mixed> $array
-     * @return string
      */
     protected static function renderArrayDump(iterable $array, int $level, bool $plaintext = false, bool $ansiColors = false): string
     {
@@ -179,7 +177,6 @@ class Debugger
      * Renders a dump of the given object
      *
      * @param object $object
-     * @return string
      */
     protected static function renderObjectDump($object, int $level, bool $renderProperties = true, bool $plaintext = false, bool $ansiColors = false): string
     {
@@ -383,7 +380,6 @@ class Debugger
 
     /**
      * @param array<int,array<string,mixed>> $trace
-     * @return string
      */
     protected static function getBacktraceCodePlaintext(array $trace, bool $includeCode = true): string
     {
@@ -588,8 +584,6 @@ class Debugger
      * Tries to load the 'Neos.Flow.error.debugger.ignoredClasses' setting
      * to build a regular expression that can be used to filter ignored class names
      * If settings can't be loaded it uses self::$ignoredClassesFallback.
-     *
-     * @return string
      */
     public static function getIgnoredClassesRegex(): string
     {
@@ -623,8 +617,6 @@ class Debugger
      * Tries to load the 'Neos.Flow.error.debugger.recursionLimit' setting
      * to determine the maximal recursions-level fgor the debugger.
      * If settings can't be loaded it uses self::$ignoredClassesFallback.
-     *
-     * @return integer
      */
     public static function getRecursionLimit(): int
     {

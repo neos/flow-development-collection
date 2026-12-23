@@ -130,7 +130,6 @@ class FlowQuery implements ProtectedContextAwareInterface, \IteratorAggregate, \
     /**
      * The q function from eel
      * @param mixed $element
-     * @return FlowQuery
      * @throws Exception
      */
     public static function q($element): self
@@ -186,8 +185,6 @@ class FlowQuery implements ProtectedContextAwareInterface, \IteratorAggregate, \
 
     /**
      * Implementation of the countable() interface, which is mapped to the "count" operation.
-     *
-     * @return integer
      */
     public function count(): int
     {

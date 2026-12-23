@@ -61,8 +61,6 @@ class RuntimeSequenceInvokingRequestHandler implements RequestHandlerInterface
 
     /**
      * Handles a command line request
-     *
-     * @return void
      */
     public function handleRequest(): void
     {

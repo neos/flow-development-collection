@@ -79,7 +79,6 @@ class CacheFactory implements CacheFactoryInterface
     }
 
     /**
-     * @return FrontendInterface
      * @throws InvalidCacheException
      */
     protected function instantiateCache(string $cacheIdentifier, string $cacheObjectName, BackendInterface $backend): FrontendInterface

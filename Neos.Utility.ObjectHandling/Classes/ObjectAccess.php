@@ -373,7 +373,6 @@ abstract class ObjectAccess
      *
      * @param object $object Object containing the property
      * @param string $propertyName Name of the property to check
-     * @return boolean
      * @throws \InvalidArgumentException
      */
     public static function isPropertySettable($object, string $propertyName): bool
@@ -396,7 +395,6 @@ abstract class ObjectAccess
      *
      * @param object $object Object containing the property
      * @param string $propertyName Name of the property to check
-     * @return boolean
      * @throws \InvalidArgumentException
      */
     public static function isPropertyGettable($object, string $propertyName): bool

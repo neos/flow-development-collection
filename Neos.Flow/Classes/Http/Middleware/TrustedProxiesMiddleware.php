@@ -201,7 +201,6 @@ class TrustedProxiesMiddleware implements MiddlewareInterface
      * Check if the given IP address is from a trusted proxy.
      *
      * @param string $ipAddress
-     * @return bool
      */
     protected function ipIsTrustedProxy($ipAddress): bool
     {

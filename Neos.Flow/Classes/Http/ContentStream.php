@@ -53,8 +53,6 @@ class ContentStream implements StreamInterface
 
     /**
      * Creates an instance representing the given $contents string
-     *
-     * @return self
      */
     public static function fromContents(string $contents): self
     {
@@ -69,8 +67,6 @@ class ContentStream implements StreamInterface
 
     /**
      * Closes the stream and any underlying resources.
-     *
-     * @return void
      */
     public function close(): void
     {
@@ -157,8 +153,6 @@ class ContentStream implements StreamInterface
 
     /**
      * Returns true if the stream is at the end of the stream.
-     *
-     * @return bool
      */
     public function eof(): bool
     {
@@ -171,8 +165,6 @@ class ContentStream implements StreamInterface
 
     /**
      * Returns whether or not the stream is seekable.
-     *
-     * @return bool
      */
     public function isSeekable(): bool
     {
@@ -230,7 +222,6 @@ class ContentStream implements StreamInterface
     /**
      * Returns whether or not the stream is writable.
      *
-     * @return bool
      * @phpstan-assert-if-true resource $this->resource
      */
     public function isWritable(): bool
@@ -276,7 +267,6 @@ class ContentStream implements StreamInterface
     /**
      * Returns whether or not the stream is readable.
      *
-     * @return bool
      * @phpstan-assert-if-true resource $this->resource
      */
     public function isReadable(): bool
@@ -317,7 +307,6 @@ class ContentStream implements StreamInterface
     /**
      * Returns the remaining contents in a string
      *
-     * @return string
      * @throws \RuntimeException if unable to read or an error occurs while
      *     reading.
      */
@@ -408,7 +397,6 @@ class ContentStream implements StreamInterface
      * string casting operations.
      *
      * @see http://php.net/manual/en/language.oop5.magic.php#object.tostring
-     * @return string
      */
     public function __toString(): string
     {

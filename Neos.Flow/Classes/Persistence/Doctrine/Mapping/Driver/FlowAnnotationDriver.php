@@ -77,18 +77,12 @@ class FlowAnnotationDriver implements DoctrineMappingDriverInterface, PointcutFi
      */
     protected $tableNameLengthLimit;
 
-    /**
-     * @return void
-     */
     public function injectReflectionService(ReflectionService $reflectionService): void
     {
         $this->reflectionService = $reflectionService;
         $this->reader = new FlowAnotationReader($reflectionService);
     }
 
-    /**
-     * @return void
-     */
     public function setEntityManager(EntityManagerInterface $entityManager): void
     {
         $this->entityManager = $entityManager;
@@ -98,7 +92,6 @@ class FlowAnnotationDriver implements DoctrineMappingDriverInterface, PointcutFi
      * Fetch a class schema for the given class, if possible.
      *
      * @param string $className
-     * @return ClassSchema
      * @throws ClassSchemaNotFoundException
      */
     protected function getClassSchema($className): ClassSchema
@@ -116,7 +109,6 @@ class FlowAnnotationDriver implements DoctrineMappingDriverInterface, PointcutFi
      *
      * @param class-string $className
      * @param string $propertySourceHint
-     * @return boolean
      * @throws ClassSchemaNotFoundException
      */
     protected function isAggregateRoot($className, $propertySourceHint): bool
@@ -134,7 +126,6 @@ class FlowAnnotationDriver implements DoctrineMappingDriverInterface, PointcutFi
      *
      * @param class-string $className
      * @param string $propertySourceHint
-     * @return boolean
      * @throws ClassSchemaNotFoundException
      */
     protected function isValueObject($className, $propertySourceHint): bool
@@ -447,7 +438,6 @@ class FlowAnnotationDriver implements DoctrineMappingDriverInterface, PointcutFi
      *
      * @param string $className
      * @param integer $lengthLimit
-     * @return string
      */
     public function inferTableNameFromClassName($className, $lengthLimit = null): string
     {
@@ -458,7 +448,6 @@ class FlowAnnotationDriver implements DoctrineMappingDriverInterface, PointcutFi
      * Given a class name returns a value to be used as a discriminator type value.
      *
      * @param string $className
-     * @return string
      */
     public static function inferDiscriminatorTypeFromClassName($className): string
     {
@@ -558,7 +547,6 @@ class FlowAnnotationDriver implements DoctrineMappingDriverInterface, PointcutFi
      * Evaluate the property annotations and amend the metadata accordingly.
      *
      * @param ORM\ClassMetadataInfo<object> $metadata
-     * @return void
      * @throws ORM\MappingException
      */
     protected function evaluatePropertyAnnotations(ORM\ClassMetadataInfo $metadata): void
@@ -918,7 +906,6 @@ class FlowAnnotationDriver implements DoctrineMappingDriverInterface, PointcutFi
      *
      * @param array<mixed> $classAnnotations
      * @param ORM\ClassMetadataInfo<object> $metadata
-     * @return void
      */
     protected function evaluateOverridesAnnotations(array $classAnnotations, ORM\ClassMetadataInfo $metadata): void
     {
@@ -978,7 +965,6 @@ class FlowAnnotationDriver implements DoctrineMappingDriverInterface, PointcutFi
      * @param \ReflectionClass<object> $class
      * @param ORM\ClassMetadata<object> $metadata
      * @param array<mixed> $classAnnotations
-     * @return void
      * @throws ORM\MappingException
      */
     protected function evaluateEntityListenersAnnotation(\ReflectionClass $class, ORM\ClassMetadata $metadata, array $classAnnotations): void
@@ -1019,7 +1005,6 @@ class FlowAnnotationDriver implements DoctrineMappingDriverInterface, PointcutFi
      *
      * @param \ReflectionClass<object> $class
      * @param ORM\ClassMetadataInfo<object> $metadata
-     * @return void
      */
     protected function evaluateLifeCycleAnnotations(\ReflectionClass $class, ORM\ClassMetadataInfo $metadata): void
     {
@@ -1262,8 +1247,6 @@ class FlowAnnotationDriver implements DoctrineMappingDriverInterface, PointcutFi
 
     /**
      * This method is used to optimize the matching process.
-     *
-     * @return ClassNameIndex
      */
     public function reduceTargetClassNames(ClassNameIndex $classNameIndex): ClassNameIndex
     {

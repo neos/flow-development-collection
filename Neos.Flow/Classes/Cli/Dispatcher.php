@@ -24,7 +24,6 @@ class Dispatcher
     /**
      * Try processing the request until it is successfully marked "dispatched"
      *
-     * @return Response
      * @throws InfiniteLoopException
      * @throws InvalidCommandControllerException
      */
@@ -75,7 +74,6 @@ class Dispatcher
      * If no controller can be found, an instance of NotFoundControllerInterface is returned.
      *
      * @param Request $request The request to dispatch
-     * @return CommandControllerInterface
      * @throws InvalidCommandControllerException
      */
     protected function resolveController(Request $request): CommandControllerInterface

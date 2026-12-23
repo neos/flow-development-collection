@@ -179,7 +179,6 @@ class Session implements CookieEnabledInterface
     /**
      * Starts the session, if it has not been already started
      *
-     * @return void
      * @throws \Exception
      * @see CookieEnabledInterface
      * @api
@@ -208,7 +207,6 @@ class Session implements CookieEnabledInterface
      * session info data needs to be loaded, this method stores this data already,
      * so it doesn't have to be loaded again once the session is being used.
      *
-     * @return bool
      * @api
      */
     public function canBeResumed(): bool
@@ -341,7 +339,6 @@ class Session implements CookieEnabledInterface
      * Returns true if a session data entry $key is available.
      *
      * @param string $key Entry identifier of the session data
-     * @return bool
      * @throws Exception\SessionNotStartedException
      */
     public function hasKey(string $key): bool
@@ -357,7 +354,6 @@ class Session implements CookieEnabledInterface
      *
      * @param string $key The key under which the data should be stored
      * @param mixed $data The data to be stored
-     * @return void
      * @throws Exception\DataNotSerializableException
      * @throws Exception\SessionNotStartedException
      * @throws CacheException
@@ -401,7 +397,6 @@ class Session implements CookieEnabledInterface
      * recommended to use namespaced tags such as "Acme-Demo-MySpecialTag".
      *
      * @param string $tag The tag – must match be a valid cache frontend tag
-     * @return void
      * @throws Exception\SessionNotStartedException
      * @throws \InvalidArgumentException
      * @api
@@ -421,7 +416,6 @@ class Session implements CookieEnabledInterface
      * Removes the specified tag from this session.
      *
      * @param string $tag The tag – must match be a valid cache frontend tag
-     * @return void
      * @throws Exception\SessionNotStartedException
      * @api
      */
@@ -484,7 +478,6 @@ class Session implements CookieEnabledInterface
      * Explicitly destroys all session data
      *
      * @param string|null $reason A reason for destroying the session – used by the LoggingAspect
-     * @return void
      * @throws Exception\SessionNotStartedException
      * @api
      */

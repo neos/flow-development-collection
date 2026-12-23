@@ -391,7 +391,6 @@ class CacheCommandController extends CommandController
      * the backend.
      *
      * @param string $cacheIdentifier If set, this command only applies to the given cache
-     * @return void
      * @throws NoSuchCacheException
      */
     public function collectGarbageCommand(?string $cacheIdentifier = null): void

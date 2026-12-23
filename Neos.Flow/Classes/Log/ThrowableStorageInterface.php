@@ -15,7 +15,6 @@ interface ThrowableStorageInterface
      * Note that throwable storages must work without proxy so all dependencies need to be resolved manually or via options.
      *
      * @param array<mixed> $options
-     * @return ThrowableStorageInterface
      */
     public static function createWithOptions(array $options): ThrowableStorageInterface;
 

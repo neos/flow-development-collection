@@ -68,7 +68,6 @@ class ProductionExceptionHandler extends AbstractExceptionHandler
      * Returns the statically rendered exception message
      *
      * @param string $referenceCode
-     * @return string
      */
     protected function renderStatically(int $statusCode, ?string $referenceCode): string
     {

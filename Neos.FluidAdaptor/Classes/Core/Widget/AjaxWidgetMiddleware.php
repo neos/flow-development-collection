@@ -65,8 +65,6 @@ class AjaxWidgetMiddleware implements MiddlewareInterface
     /**
      * Check if the current request contains a widget context.
      * If so dispatch it directly, otherwise continue with the next HTTP component.
-     *
-     * @return ResponseInterface
      */
     public function process(ServerRequestInterface $httpRequest, RequestHandlerInterface $next): ResponseInterface
     {

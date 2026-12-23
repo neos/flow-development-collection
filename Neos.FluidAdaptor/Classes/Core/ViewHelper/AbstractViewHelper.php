@@ -73,17 +73,12 @@ abstract class AbstractViewHelper extends FluidAbstractViewHelper
 
     /**
      * Injects the (system) logger based on PSR-3.
-     *
-     * @return void
      */
     public function injectLogger(LoggerInterface $logger): void
     {
         $this->logger = $logger;
     }
 
-    /**
-     * @return boolean
-     */
     public function isEscapingInterceptorEnabled(): bool
     {
         return $this->isChildrenEscapingEnabled();

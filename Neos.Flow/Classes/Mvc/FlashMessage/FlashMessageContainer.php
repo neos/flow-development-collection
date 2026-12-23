@@ -41,7 +41,6 @@ class FlashMessageContainer
     /**
      * Whether there are any messages in the FlashMessageContainer
      *
-     * @return bool
      * @api
      */
     public function hasMessages(): bool

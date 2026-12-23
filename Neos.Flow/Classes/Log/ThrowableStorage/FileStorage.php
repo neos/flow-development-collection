@@ -54,7 +54,6 @@ class FileStorage implements ThrowableStorageInterface
      * Factory method to get an instance.
      *
      * @param array{storagePath?: string, maximumThrowableDumpAge?: int, maximumThrowableDumpCount: ?int} $options
-     * @return ThrowableStorageInterface
      */
     public static function createWithOptions(array $options): ThrowableStorageInterface
     {

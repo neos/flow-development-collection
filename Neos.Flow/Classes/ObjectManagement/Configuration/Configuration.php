@@ -127,8 +127,6 @@ class Configuration
 
     /**
      * Sets the object name
-     *
-     * @return void
      */
     public function setObjectName(string $objectName): void
     {
@@ -149,7 +147,6 @@ class Configuration
      * Setter function for property "className"
      *
      * @param class-string $className Name of the class which provides the functionality for this object
-     * @return void
      */
     public function setClassName(string $className): void
     {
@@ -170,7 +167,6 @@ class Configuration
      * Sets the package key
      *
      * @param string $packageKey Key of the package this object is part of
-     * @return void
      */
     public function setPackageKey(string $packageKey): void
     {
@@ -191,7 +187,6 @@ class Configuration
      * Sets the class name of a factory which is in charge of instantiating this object
      *
      * @param string $objectName Valid object name of a factory
-     * @return void
      */
     public function setFactoryObjectName(string $objectName): void
     {
@@ -217,7 +212,6 @@ class Configuration
      * Sets the name of the factory method
      *
      * @param string $methodName The factory method name
-     * @return void
      * @throws \InvalidArgumentException
      */
     public function setFactoryMethodName(string $methodName): void
@@ -250,7 +244,6 @@ class Configuration
      * Setter function for property "scope"
      *
      * @param integer $scope Name of the scope
-     * @return void
      */
     public function setScope(int $scope): void
     {
@@ -271,7 +264,6 @@ class Configuration
      * Setter function for property "autowiring"
      *
      * @param integer $autowiring One of the AUTOWIRING_MODE_* constants
-     * @return void
      */
     public function setAutowiring(int $autowiring): void
     {
@@ -292,7 +284,6 @@ class Configuration
      * Setter function for property "lifecycleInitializationMethodName"
      *
      * @param string $lifecycleInitializationMethodName Name of the method to call after setter injection
-     * @return void
      */
     public function setLifecycleInitializationMethodName(string $lifecycleInitializationMethodName): void
     {
@@ -313,7 +304,6 @@ class Configuration
      * Setter function for property "lifecycleShutdownMethodName"
      *
      * @param string $lifecycleShutdownMethodName Name of the method to call during shutdown of the framework
-     * @return void
      */
     public function setLifecycleShutdownMethodName(string $lifecycleShutdownMethodName): void
     {
@@ -335,7 +325,6 @@ class Configuration
      * method, all (possibly) defined properties are removed from the configuration.
      *
      * @param ConfigurationProperty[] $properties Array of ConfigurationProperty
-     * @return void
      */
     public function setProperties(array $properties): void
     {
@@ -357,8 +346,6 @@ class Configuration
 
     /**
      * Setter function for a single injection property
-     *
-     * @return void
      */
     public function setProperty(ConfigurationProperty $property): void
     {
@@ -371,7 +358,6 @@ class Configuration
      *
      * @param array<?ConfigurationArgument> $arguments
      * @throws InvalidConfigurationException
-     * @return void
      */
     public function setArguments(array $arguments): void
     {
@@ -387,7 +373,6 @@ class Configuration
      * Setter function for a single constructor argument
      *
      * @param ConfigurationArgument $argument The argument
-     * @return void
      */
     public function setArgument(ConfigurationArgument $argument): void
     {
@@ -419,7 +404,6 @@ class Configuration
      * Setter function for a single factory method argument
      *
      * @param ConfigurationArgument $argument The argument
-     * @return void
      */
     public function setFactoryArgument(ConfigurationArgument $argument): void
     {
@@ -451,7 +435,6 @@ class Configuration
      * Sets some information (hint) about where this configuration has been created.
      *
      * @param string $hint The hint - e.g. the filename of the configuration file
-     * @return void
      */
     public function setConfigurationSourceHint(string $hint): void
     {

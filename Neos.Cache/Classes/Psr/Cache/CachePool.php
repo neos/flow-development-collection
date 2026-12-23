@@ -68,7 +68,6 @@ class CachePool implements CacheItemPoolInterface
     /**
      * Returns a Cache Item representing the specified key.
      *
-     * @return CacheItemInterface
      * @throws InvalidArgumentException
      */
     public function getItem(string $key): CacheItemInterface
@@ -101,7 +100,6 @@ class CachePool implements CacheItemPoolInterface
     /**
      * Confirms if the cache contains specified cache item.
      *
-     * @return bool
      * @throws InvalidArgumentException
      */
     public function hasItem(string $key): bool
@@ -115,8 +113,6 @@ class CachePool implements CacheItemPoolInterface
 
     /**
      * Deletes all items in the pool.
-     *
-     * @return bool
      */
     public function clear(): bool
     {
@@ -127,7 +123,6 @@ class CachePool implements CacheItemPoolInterface
     /**
      * Removes the item from the pool.
      *
-     * @return bool
      * @throws InvalidArgumentException
      */
     public function deleteItem(string $key): bool
@@ -143,7 +138,6 @@ class CachePool implements CacheItemPoolInterface
      * Removes multiple items from the pool.
      *
      * @param string[] $keys
-     * @return bool
      * @throws InvalidArgumentException
      */
     public function deleteItems(array $keys): bool
@@ -160,7 +154,6 @@ class CachePool implements CacheItemPoolInterface
      * Persists a cache item immediately.
      * If the expirationDate of the saved item is in the past an instant removal is triggered.
      *
-     * @return bool
      * @throws \Neos\Cache\Exception
      */
     public function save(CacheItemInterface $item): bool
@@ -185,8 +178,6 @@ class CachePool implements CacheItemPoolInterface
 
     /**
      * Sets a cache item to be persisted later.
-     *
-     * @return bool
      */
     public function saveDeferred(CacheItemInterface $item): bool
     {
@@ -197,7 +188,6 @@ class CachePool implements CacheItemPoolInterface
     /**
      * Persists any deferred cache items.
      *
-     * @return bool
      * @throws \Neos\Cache\Exception
      */
     public function commit(): bool
@@ -215,7 +205,6 @@ class CachePool implements CacheItemPoolInterface
      * Checks the validity of an entry identifier. Returns true if it's valid.
      *
      * @param string $identifier An identifier to be checked for validity
-     * @return boolean
      * @api
      */
     public function isValidEntryIdentifier($identifier): bool

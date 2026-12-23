@@ -115,7 +115,6 @@ class Service
      * exist, this will throw an exception.
      *
      * @param string $outputPathAndFilename A file to write SQL to, instead of executing it
-     * @return void
      * @throws ToolsException
      */
     public function createSchema($outputPathAndFilename = null): void
@@ -136,7 +135,6 @@ class Service
      *
      * @param boolean $safeMode
      * @param string $outputPathAndFilename A file to write SQL to, instead of executing it
-     * @return void
      */
     public function updateSchema($safeMode = true, $outputPathAndFilename = null): void
     {
@@ -153,7 +151,6 @@ class Service
     /**
      * Compiles the Doctrine proxy class code using the Doctrine ProxyFactory.
      *
-     * @return void
      * @throws FilesException
      * @throws Exception
      */
@@ -213,7 +210,6 @@ class Service
     /**
      * Return the configuration needed for Migrations.
      *
-     * @return DependencyFactory
      * @throws DBALException
      * @throws FilesException
      */
@@ -247,7 +243,6 @@ class Service
      * Returns a formatted string of current database migration status.
      *
      * @param boolean $showMigrations
-     * @return string
      * @throws DBALException
      */
     public function getFormattedMigrationStatus($showMigrations = false, ?string $overrideMigrationFolderName = null): string
@@ -297,7 +292,6 @@ class Service
      * @param string|null $outputPathAndFilename A file to write SQL to, instead of executing it - implicitly enables dry-run
      * @param boolean $dryRun Whether to do a dry run or not
      * @param boolean $quiet Whether to do a quiet run or not
-     * @return string
      * @throws DBALException
      */
     public function executeMigrations(string $version = 'latest', ?string $outputPathAndFilename = null, $dryRun = false, $quiet = false, ?string $overrideMigrationFolderName = null): string
@@ -404,7 +398,6 @@ class Service
      * @param string $version The version to migrate to
      * @param string|null $outputPathAndFilename A file to write SQL to, instead of executing it
      * @param boolean $dryRun Whether to do a dry run or not
-     * @return string
      * @throws DBALException
      * @throws FilesException
      */
@@ -459,7 +452,6 @@ class Service
      * as migrated or not.
      *
      * @param string $version The version to add or remove
-     * @return void
      * @throws DBALException
      * @throws FilesException
      */
@@ -623,7 +615,6 @@ class Service
     /**
      * Get a migration folder name based on current connection platform
      *
-     * @return string
      * @throws DBALException
      */
     public function getMigrationFolderName(): string

@@ -102,7 +102,6 @@ class SimpleFileBackend extends IndependentAbstractBackend implements PhpCapable
      * initializes the default cache directory.
      *
      * @param FrontendInterface $cache The cache frontend
-     * @return void
      * @throws Exception
      */
     public function setCache(FrontendInterface $cache): void
@@ -116,7 +115,6 @@ class SimpleFileBackend extends IndependentAbstractBackend implements PhpCapable
      * Sets the directory where the cache files are stored
      *
      * @param string $cacheDirectory Full path of the cache directory
-     * @return void
      * @api
      */
     public function setCacheDirectory(string $cacheDirectory): void
@@ -142,7 +140,6 @@ class SimpleFileBackend extends IndependentAbstractBackend implements PhpCapable
      * @param string $data The data to be stored
      * @param array<string> $tags Ignored in this type of cache backend
      * @param int|null $lifetime Ignored in this type of cache backend
-     * @return void
      * @throws Exception if the directory does not exist or is not writable or exceeds the maximum allowed path length, or if no cache frontend has been set.
      * @throws \InvalidArgumentException
      * @api
@@ -275,7 +272,6 @@ class SimpleFileBackend extends IndependentAbstractBackend implements PhpCapable
     /**
      * Removes all cache entries of this cache.
      *
-     * @return void
      * @throws FilesException
      * @api
      */
@@ -289,7 +285,6 @@ class SimpleFileBackend extends IndependentAbstractBackend implements PhpCapable
      * Checks if the given cache entry files are still valid or if their
      * lifetime has exceeded.
      *
-     * @return boolean
      * @api
      */
     protected function isCacheFileExpired(string $cacheEntryPathAndFilename): bool
@@ -300,7 +295,6 @@ class SimpleFileBackend extends IndependentAbstractBackend implements PhpCapable
     /**
      * Not necessary
      *
-     * @return void
      * @api
      */
     public function collectGarbage(): void
@@ -344,7 +338,6 @@ class SimpleFileBackend extends IndependentAbstractBackend implements PhpCapable
      * Returns the data of the current cache entry pointed to by the cache entry
      * iterator.
      *
-     * @return mixed
      * @api
      */
     public function current(): mixed
@@ -360,7 +353,6 @@ class SimpleFileBackend extends IndependentAbstractBackend implements PhpCapable
     /**
      * Move forward to the next cache entry
      *
-     * @return void
      * @api
      */
     public function next(): void
@@ -378,7 +370,6 @@ class SimpleFileBackend extends IndependentAbstractBackend implements PhpCapable
      * Returns the identifier of the current cache entry pointed to by the cache
      * entry iterator.
      *
-     * @return string
      * @api
      */
     public function key(): string
@@ -406,7 +397,6 @@ class SimpleFileBackend extends IndependentAbstractBackend implements PhpCapable
     /**
      * Rewinds the cache entry iterator to the first element
      *
-     * @return void
      * @api
      * @phpstan-assert \DirectoryIterator $this->cacheFilesIterator
      */
@@ -420,7 +410,6 @@ class SimpleFileBackend extends IndependentAbstractBackend implements PhpCapable
     }
 
     /**
-     * @return void
      * @throws Exception
      */
     protected function throwExceptionIfPathExceedsMaximumLength(string $cacheEntryPathAndFilename): void
@@ -430,9 +419,6 @@ class SimpleFileBackend extends IndependentAbstractBackend implements PhpCapable
         }
     }
 
-    /**
-     * @return ?string
-     */
     public function getBaseDirectory(): ?string
     {
         return $this->baseDirectory;
@@ -560,7 +546,6 @@ class SimpleFileBackend extends IndependentAbstractBackend implements PhpCapable
     /**
      * Sets up this backend by creating the required cache directory if it doesn't exist yet
      *
-     * @return Result
      * @api
      */
     public function setup(): Result
@@ -577,7 +562,6 @@ class SimpleFileBackend extends IndependentAbstractBackend implements PhpCapable
     /**
      * Validates that the configured cache directory exists and is writeable and returns some details about its configuration if that's the case
      *
-     * @return Result
      * @api
      */
     public function getStatus(): Result

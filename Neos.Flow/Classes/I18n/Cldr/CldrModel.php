@@ -98,7 +98,6 @@ class CldrModel
     /**
      * When it's called, CLDR file is parsed or cache is loaded, if available.
      *
-     * @return void
      * @throws Exception\InvalidCldrDataException
      * @throws \Neos\Cache\Exception
      */

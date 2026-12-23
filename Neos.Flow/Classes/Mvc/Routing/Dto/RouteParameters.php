@@ -44,8 +44,6 @@ final class RouteParameters implements CacheAwareInterface
 
     /**
      * Creates an empty instance of this class
-     *
-     * @return RouteParameters
      */
     public static function createEmpty(): self
     {
@@ -89,9 +87,6 @@ final class RouteParameters implements CacheAwareInterface
         return $this->parameters[$parameterName] ?? null;
     }
 
-    /**
-     * @return bool
-     */
     public function isEmpty(): bool
     {
         return $this->parameters === [];
@@ -105,9 +100,6 @@ final class RouteParameters implements CacheAwareInterface
         return $this->parameters;
     }
 
-    /**
-     * @return string
-     */
     public function getCacheEntryIdentifier(): string
     {
         $cacheIdentifierParts = [];

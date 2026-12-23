@@ -68,7 +68,6 @@ class FileBackend extends SimpleFileBackend implements PhpCapableBackendInterfac
      * On the positive side, a frozen cache backend is much faster on read access.
      * A frozen backend can only be thawed by calling the flush() method.
      *
-     * @return void
      * @throws \RuntimeException
      */
     public function freeze(): void
@@ -104,8 +103,6 @@ class FileBackend extends SimpleFileBackend implements PhpCapableBackendInterfac
 
     /**
      * Tells if this backend is frozen.
-     *
-     * @return boolean
      */
     public function isFrozen(): bool
     {
@@ -120,7 +117,6 @@ class FileBackend extends SimpleFileBackend implements PhpCapableBackendInterfac
      * flag accordingly.
      *
      * @param FrontendInterface $cache The cache frontend
-     * @return void
      * @throws Exception
      */
     public function setCache(FrontendInterface $cache): void
@@ -146,7 +142,6 @@ class FileBackend extends SimpleFileBackend implements PhpCapableBackendInterfac
      * @param string $data The data to be stored
      * @param array<string> $tags Tags to associate with this cache entry
      * @param ?integer $lifetime Lifetime of this cache entry in seconds. If NULL is specified, the default lifetime is used. "0" means unlimited lifetime.
-     * @return void
      * @throws \RuntimeException
      * @throws Exception if the directory does not exist or is not writable or exceeds the maximum allowed path length, or if no cache frontend has been set.
      * @throws \InvalidArgumentException
@@ -289,7 +284,6 @@ class FileBackend extends SimpleFileBackend implements PhpCapableBackendInterfac
     /**
      * Removes all cache entries of this cache and sets the frozen flag to false.
      *
-     * @return void
      * @throws FilesException
      * @api
      */
@@ -338,7 +332,6 @@ class FileBackend extends SimpleFileBackend implements PhpCapableBackendInterfac
      * Checks if the given cache entry files are still valid or if their
      * lifetime has exceeded.
      *
-     * @return boolean
      * @api
      */
     protected function isCacheFileExpired(string $cacheEntryPathAndFilename, bool $acquireLock = true): bool
@@ -357,7 +350,6 @@ class FileBackend extends SimpleFileBackend implements PhpCapableBackendInterfac
     /**
      * Does garbage collection
      *
-     * @return void
      * @api
      */
     public function collectGarbage(): void

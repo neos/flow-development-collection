@@ -13,7 +13,6 @@ class ActionRequestFactory
 {
     /**
      * @param array<mixed> $additionalArguments
-     * @return ActionRequest
      * @throws Exception\InvalidActionNameException
      * @throws Exception\InvalidArgumentNameException
      * @throws Exception\InvalidArgumentTypeException
@@ -60,9 +59,6 @@ class ActionRequestFactory
         return $arguments;
     }
 
-    /**
-     * @return ActionRequest
-     */
     protected function prepareActionRequest(ServerRequestInterface $httpRequest): ActionRequest
     {
         return ActionRequest::fromHttpRequest($httpRequest);
@@ -71,7 +67,6 @@ class ActionRequestFactory
     /**
      * Set the default controller and action names if none has been specified.
      *
-     * @return ActionRequest
      * @throws Exception\InvalidActionNameException
      * @throws Exception\InvalidControllerNameException
      */

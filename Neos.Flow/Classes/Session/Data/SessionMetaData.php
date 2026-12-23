@@ -46,7 +46,6 @@ class SessionMetaData
     /**
      * Create session metadata from classic cache format for backwards compatibility
      * @param array{'storageIdentifier': string, 'lastActivityTimestamp': int, 'tags': string[]} $data
-     * @return self
      * @deprecated this will be removed with Flow 10
      */
     public static function createFromSessionIdentifierStringAndOldArrayCacheFormat(string $sessionIdentifier, array $data): self

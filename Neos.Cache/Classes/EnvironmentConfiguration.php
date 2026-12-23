@@ -53,25 +53,16 @@ class EnvironmentConfiguration
         $this->maximumPathLength = $maximumPathLength;
     }
 
-    /**
-     * @return int
-     */
     public function getMaximumPathLength(): int
     {
         return $this->maximumPathLength;
     }
 
-    /**
-     * @return string
-     */
     public function getFileCacheBasePath(): string
     {
         return $this->fileCacheBasePath;
     }
 
-    /**
-     * @return string
-     */
     public function getApplicationIdentifier(): string
     {
         return $this->applicationIdentifier;

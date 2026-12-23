@@ -323,7 +323,6 @@ class ReflectionService
      * implementation was found in the package defining the interface, false is returned.
      *
      * @param class-string $interfaceName
-     * @return string|bool
      * @throws ClassLoadingForReflectionFailedException
      * @throws InvalidClassException
      * @throws \ReflectionException
@@ -597,7 +596,6 @@ class ReflectionService
     /**
      * Tells if the specified method is final or not
      *
-     * @return bool
      * @throws ClassLoadingForReflectionFailedException
      * @throws InvalidClassException
      * @throws \ReflectionException
@@ -691,7 +689,6 @@ class ReflectionService
      *
      * @param class-string $className
      * @param class-string $annotationClassName
-     * @return bool
      * @throws \ReflectionException
      * @api
      */
@@ -928,7 +925,6 @@ class ReflectionService
      * Returns the property type
      *
      * @param class-string $className
-     * @return string|null
      * @throws ClassLoadingForReflectionFailedException
      * @throws InvalidClassException
      * @throws \ReflectionException
@@ -941,7 +937,6 @@ class ReflectionService
 
     /**
      * @param class-string $className
-     * @return bool
      * @throws ClassLoadingForReflectionFailedException
      * @throws InvalidClassException
      * @throws \ReflectionException
@@ -968,7 +963,6 @@ class ReflectionService
      * Tells if the specified class property is tagged with the given tag
      *
      * @param class-string $className
-     * @return bool
      * @throws ClassLoadingForReflectionFailedException
      * @throws InvalidClassException
      * @throws \ReflectionException
@@ -985,7 +979,6 @@ class ReflectionService
      *
      * @param class-string $className
      * @param class-string $annotationClassName
-     * @return bool
      * @throws ClassLoadingForReflectionFailedException
      * @throws InvalidClassException
      * @throws \ReflectionException
@@ -1078,8 +1071,6 @@ class ReflectionService
 
     /**
      * Returns the class schema for the given class
-     *
-     * @return ClassSchema|null
      */
     public function getClassSchema(string|object $classNameOrObject): ?ClassSchema
     {
@@ -1557,7 +1548,6 @@ class ReflectionService
 
     /**
      * @param class-string $className
-     * @return ClassSchema
      * @throws ClassLoadingForReflectionFailedException
      * @throws ClassSchemaConstraintViolationException
      * @throws InvalidClassException
@@ -1633,7 +1623,6 @@ class ReflectionService
     }
 
     /**
-     * @return bool
      * @throws ClassLoadingForReflectionFailedException
      * @throws ClassSchemaConstraintViolationException
      * @throws InvalidClassException
@@ -1920,7 +1909,6 @@ class ReflectionService
      * Checks which classes lack a cache entry and removes their reflection data
      * accordingly.
      *
-     * @return void
      * @throws ClassLoadingForReflectionFailedException
      * @throws InvalidClassException
      * @throws \ReflectionException
@@ -2061,7 +2049,6 @@ class ReflectionService
 
     /**
      * Clean a given type from possibly prefixed backslash
-     * @return string
      */
     protected function cleanTypeName(string $typeName): string
     {
@@ -2098,9 +2085,6 @@ class ReflectionService
         $this->logger?->log($severity, $message, $additionalData);
     }
 
-    /**
-     * @return string|null
-     */
     private function renderParameterType(?\ReflectionType $parameterType = null): string|null
     {
         return match (true) {

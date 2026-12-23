@@ -25,7 +25,6 @@ abstract class Files
      * It's needed to compare paths (especially on windows).
      *
      * @param string $path Path which should transformed to the Unix Style.
-     * @return string
      * @api
      */
     public static function getUnixStylePath(string $path): string
@@ -39,7 +38,6 @@ abstract class Files
     /**
      * Makes sure path has a trailing slash
      *
-     * @return string
      * @api
      */
     public static function getNormalizedPath(string $path): string
@@ -343,7 +341,6 @@ abstract class Files
      * constant.
      *
      * @param integer $errorCode One of the UPLOAD_ERR_ constants
-     * @return string
      */
     public static function getUploadErrorMessage(int $errorCode): string
     {
@@ -500,7 +497,6 @@ abstract class Files
      *
      * @param string $target The absolute target where the symlink should point to relatively
      * @param string $link The absolute path to the link where the symlink will be created
-     * @return boolean
      * @throws FilesException
      */
     public static function createRelativeSymlink(string $target, string $link): bool
@@ -532,7 +528,6 @@ abstract class Files
      *
      * @param string $from An absolute path to base on
      * @param string $to An absolute path to find the relative representation onto $from
-     * @return string
      */
     public static function getRelativePath(string $from, string $to): string
     {

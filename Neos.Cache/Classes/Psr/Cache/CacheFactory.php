@@ -48,7 +48,6 @@ class CacheFactory
      * @param string $cacheIdentifier The name / identifier of the cache to create.
      * @param class-string<BackendInterface> $backendObjectName Object name of the cache backend
      * @param array<mixed> $backendOptions (optional) Array of backend options
-     * @return CacheItemPoolInterface
      * @throws InvalidBackendException
      */
     public function create($cacheIdentifier, $backendObjectName, array $backendOptions = []): CacheItemPoolInterface
@@ -65,7 +64,6 @@ class CacheFactory
     /**
      * @param string $cacheIdentifier
      * @param BackendInterface $backend
-     * @return CacheItemPoolInterface
      */
     protected function instantiateCache($cacheIdentifier, $backend): CacheItemPoolInterface
     {

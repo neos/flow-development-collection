@@ -251,7 +251,6 @@ class Argument
     /**
      * Return the Property Mapping Configuration used for this argument; can be used by the initialize*action to modify the Property Mapping.
      *
-     * @return MvcPropertyMappingConfiguration
      * @api
      */
     public function getPropertyMappingConfiguration(): MvcPropertyMappingConfiguration
@@ -271,9 +270,6 @@ class Argument
         return $this->validationResults;
     }
 
-    /**
-     * @return bool
-     */
     public function getMapRequestBody(): bool
     {
         return $this->mapRequestBody;

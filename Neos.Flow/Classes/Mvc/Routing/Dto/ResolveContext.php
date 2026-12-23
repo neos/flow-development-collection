@@ -74,9 +74,6 @@ final class ResolveContext
         }
     }
 
-    /**
-     * @return UriInterface
-     */
     public function getBaseUri(): UriInterface
     {
         return $this->baseUri;
@@ -90,25 +87,16 @@ final class ResolveContext
         return $this->routeValues;
     }
 
-    /**
-     * @return bool
-     */
     public function isForceAbsoluteUri(): bool
     {
         return $this->forceAbsoluteUri;
     }
 
-    /**
-     * @return string
-     */
     public function getUriPathPrefix(): string
     {
         return $this->uriPathPrefix;
     }
 
-    /**
-     * @return RouteParameters
-     */
     public function getParameters(): RouteParameters
     {
         return $this->parameters;

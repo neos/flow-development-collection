@@ -94,7 +94,6 @@ class CurrencyReader
      * Generates an internal representation of currency fractions which can be found
      * in supplementalData.xml CLDR file.
      *
-     * @return void
      * @see CurrencyReader::$fractions
      */
     protected function generateFractions(): void

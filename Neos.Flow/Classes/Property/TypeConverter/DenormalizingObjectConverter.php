@@ -68,9 +68,6 @@ final class DenormalizingObjectConverter implements TypeConverterInterface
         return self::canConvertFromSourceType(gettype($source), $targetType);
     }
 
-    /**
-     * @return boolean
-     */
     public static function canConvertFromSourceType(string $sourceType, string $targetType): bool
     {
         if (class_exists($targetType)) {
@@ -96,9 +93,6 @@ final class DenormalizingObjectConverter implements TypeConverterInterface
         return false;
     }
 
-    /**
-     * @return boolean
-     */
     public static function isDenormalizable(string $targetType): bool
     {
         return self::canConvertFromSourceType('array', $targetType)

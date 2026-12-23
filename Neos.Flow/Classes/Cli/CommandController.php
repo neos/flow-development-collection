@@ -101,7 +101,6 @@ class CommandController implements CommandControllerInterface
      *
      * @param Request $request The request object
      * @param Response $response The response, modified by this handler
-     * @return void
      * @throws InvalidArgumentTypeException
      * @throws NoSuchCommandException
      * @api
@@ -260,8 +259,6 @@ class CommandController implements CommandControllerInterface
 
     /**
      * Returns the CLI Flow command depending on the environment
-     *
-     * @return string
      */
     public function getFlowInvocationString(): string
     {

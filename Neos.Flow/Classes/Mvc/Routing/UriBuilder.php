@@ -467,8 +467,6 @@ class UriBuilder
     /**
      * Get the path of the argument namespaces of all parent requests.
      * Example: mainrequest.subrequest.subsubrequest
-     *
-     * @return string
      */
     protected function getRequestNamespacePath(ActionRequest $request): string
     {

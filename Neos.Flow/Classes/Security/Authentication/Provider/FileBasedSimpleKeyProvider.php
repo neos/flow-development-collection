@@ -101,7 +101,6 @@ class FileBasedSimpleKeyProvider extends AbstractProvider
     }
 
     /**
-     * @return void
      * @throws \Neos\Flow\Security\Exception
      */
     protected function validateCredentials(PasswordTokenInterface $authenticationToken): void

@@ -107,25 +107,16 @@ class CacheManager
         $this->logger = $logger;
     }
 
-    /**
-     * @return void
-     */
     public function injectCacheFactory(CacheFactoryInterface $cacheFactory): void
     {
         $this->cacheFactory = $cacheFactory;
     }
 
-    /**
-     * @return void
-     */
     public function injectConfigurationManager(ConfigurationManager $configurationManager): void
     {
         $this->configurationManager = $configurationManager;
     }
 
-    /**
-     * @return void
-     */
     public function injectEnvironment(Environment $environment): void
     {
         $this->environment = $environment;
@@ -146,7 +137,6 @@ class CacheManager
      *
      * @todo enforce via extractor
      * @param array<string,CacheConfiguration> $cacheConfigurations The cache configurations to set
-     * @return void
      * @throws \InvalidArgumentException
      */
     public function setCacheConfigurations(array $cacheConfigurations): void
@@ -164,7 +154,6 @@ class CacheManager
      * Registers a cache so it can be retrieved at a later point.
      *
      * @param FrontendInterface $cache The cache frontend to be registered
-     * @return void
      * @throws DuplicateIdentifierException if a cache with the given identifier has already been registered.
      * @api
      */
@@ -202,8 +191,6 @@ class CacheManager
 
     /**
      * Return a SimpleCache frontend for the cache specified by $identifier
-     *
-     * @return CacheInterface
      */
     public function getSimpleCache(string $identifier): CacheInterface
     {
@@ -220,7 +207,6 @@ class CacheManager
     /**
      * Return a SimpleCache frontend for the cache specified by $identifier
      *
-     * @return CacheItemPoolInterface
      * @throws NoSuchCacheException
      */
     public function getCacheItemPool(string $identifier): CacheItemPoolInterface
@@ -262,7 +248,6 @@ class CacheManager
      * Flushes all registered caches
      *
      * @param boolean $flushPersistentCaches If set to true, even those caches which are flagged as "persistent" will be flushed
-     * @return void
      * @api
      */
     public function flushCaches(bool $flushPersistentCaches = false): void
@@ -286,7 +271,6 @@ class CacheManager
      *
      * @param string $tag Tag to search for
      * @param boolean $flushPersistentCaches If set to true, even those caches which are flagged as "persistent" will be flushed
-     * @return void
      * @api
      */
     public function flushCachesByTag(string $tag, bool $flushPersistentCaches = false): void
@@ -324,7 +308,6 @@ class CacheManager
      *
      * @param string $fileMonitorIdentifier Identifier of the File Monitor
      * @param array<string,mixed> $changedFiles A list of full paths to changed files
-     * @return void
      */
     public function flushSystemCachesByChangedFiles(string $fileMonitorIdentifier, array $changedFiles): void
     {
@@ -345,7 +328,6 @@ class CacheManager
      * Flushes entries tagged with class names if their class source files have changed.
      *
      * @param array<string,mixed> $changedFiles A list of full paths to changed files
-     * @return void
      * @see flushSystemCachesByChangedFiles()
      */
     protected function flushClassCachesByChangedFiles(array $changedFiles): void
@@ -412,7 +394,6 @@ class CacheManager
      * Flushes caches as needed if settings, routes or policies have changed
      *
      * @param array<string,mixed> $changedFiles A list of full paths to changed files
-     * @return void
      * @see flushSystemCachesByChangedFiles()
      */
     protected function flushConfigurationCachesByChangedFiles(array $changedFiles): void
@@ -462,7 +443,6 @@ class CacheManager
      * Flushes I18n caches if translation files have changed
      *
      * @param array<string, mixed> $changedFiles A list of full paths to changed files
-     * @return void
      * @see flushSystemCachesByChangedFiles()
      */
     protected function flushTranslationCachesByChangedFiles(array $changedFiles): void
@@ -478,8 +458,6 @@ class CacheManager
 
     /**
      * Instantiates all registered caches.
-     *
-     * @return void
      */
     protected function createAllCaches(): void
     {
@@ -492,8 +470,6 @@ class CacheManager
 
     /**
      * Instantiates the cache for $identifier.
-     *
-     * @return void
      */
     protected function createCache(string $identifier): void
     {

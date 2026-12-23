@@ -246,7 +246,6 @@ class PluralsReader
      * The properties $rulesets and $rulesetsIndices should be empty before
      * running this method.
      *
-     * @return void
      * @throws Exception\InvalidPluralRuleException
      * @see PluralsReader::$rulesets
      */

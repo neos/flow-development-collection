@@ -88,9 +88,6 @@ class TemplateVariableContainer extends StandardVariableProvider
         return $subject;
     }
 
-    /**
-     * @return string
-     */
     protected function resolveSubVariableReferences(string $propertyPath): string
     {
         if (str_contains($propertyPath, '{')) {

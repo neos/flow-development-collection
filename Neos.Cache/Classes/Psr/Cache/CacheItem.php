@@ -59,42 +59,27 @@ class CacheItem implements CacheItemInterface
         $this->value = $value;
     }
 
-    /**
-     * @return string
-     */
     public function getKey(): string
     {
         return $this->key;
     }
 
-    /**
-     * @return mixed
-     */
     public function get(): mixed
     {
         return $this->value;
     }
 
-    /**
-     * @return bool
-     */
     public function isHit(): bool
     {
         return $this->hit;
     }
 
-    /**
-     * @return static
-     */
     public function set(mixed $value): static
     {
         $this->value = $value;
         return $this;
     }
 
-    /**
-     * @return static
-     */
     public function expiresAt(?\DateTimeInterface $expiration): static
     {
         $this->expirationDate = null;
@@ -105,9 +90,6 @@ class CacheItem implements CacheItemInterface
         return $this;
     }
 
-    /**
-     * @return static
-     */
     public function expiresAfter(int|\DateInterval|null $time): static
     {
         $expiresAt = null;

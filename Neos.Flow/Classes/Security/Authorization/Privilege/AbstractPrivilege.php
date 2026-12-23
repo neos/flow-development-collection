@@ -94,8 +94,6 @@ abstract class AbstractPrivilege implements PrivilegeInterface
 
     /**
      * Unique identifier of this privilege
-     *
-     * @return string
      */
     public function getCacheEntryIdentifier(): string
     {
@@ -186,8 +184,6 @@ abstract class AbstractPrivilege implements PrivilegeInterface
 
     /**
      * Returns the matcher string with replaced parameter markers. @see getMatcher()
-     *
-     * @return string
      */
     public function getParsedMatcher(): string
     {

@@ -102,7 +102,6 @@ class DateHelper implements ProtectedContextAwareInterface
      *
      * @param string $formatLength FormatLength in CLDR format ("Full", "Long", "Medium", "Short") (see https://cldr.unicode.org/translation/date-time/date-time-patterns#basic-date-formats)
      * @param null|string $locale String locale - example (de|en|en_US). If not provided the current locale of I18nService is used.
-     * @return string
      */
     public function formatCldrDate(\DateTimeInterface $dateTime, string $formatLength = DatesReader::FORMAT_LENGTH_DEFAULT, ?string $locale = null): string
     {
@@ -115,7 +114,6 @@ class DateHelper implements ProtectedContextAwareInterface
      *
      * @param string $formatLength FormatLength in CLDR format ("Full", "Long", "Medium", "Short") (see https://cldr.unicode.org/translation/date-time/date-time-patterns#basic-time-formats)
      * @param null|string $locale String locale - example (de|en|en_US). If not provided the current locale of I18nService is used.
-     * @return string
      */
     public function formatCldrTime(\DateTimeInterface $dateTime, string $formatLength = DatesReader::FORMAT_LENGTH_DEFAULT, ?string $locale = null): string
     {
@@ -128,7 +126,6 @@ class DateHelper implements ProtectedContextAwareInterface
      *
      * @param string $formatLength FormatLength in CLDR format ("Full", "Long", "Medium", "Short") (see https://cldr.unicode.org/translation/date-time/date-time-patterns#basic-date-formats and https://cldr.unicode.org/translation/date-time/date-time-patterns#basic-date-formats)
      * @param null|string $locale String locale - example (de|en|en_US). If not provided the current locale of I18nService is used.
-     * @return string
      */
     public function formatCldrDateTime(\DateTimeInterface $dateTime, string $formatLength = DatesReader::FORMAT_LENGTH_DEFAULT, ?string $locale = null): string
     {
@@ -145,7 +142,6 @@ class DateHelper implements ProtectedContextAwareInterface
      *     Date.create('first day of next year')
      *
      * @param String $time A date/time string. For valid formats see http://php.net/manual/en/datetime.formats.php
-     * @return \DateTime
      */
     public function create(string $time): \DateTime
     {

@@ -49,7 +49,6 @@ class YamlSource
      *
      * @param string $pathAndFilename Full path and filename of the file to load, excluding the file extension (ie. ".yaml")
      * @param boolean $allowSplitSource If true, the type will be used as a prefix when looking for configuration files
-     * @return boolean
      */
     public function has(string $pathAndFilename, bool $allowSplitSource = false): bool
     {

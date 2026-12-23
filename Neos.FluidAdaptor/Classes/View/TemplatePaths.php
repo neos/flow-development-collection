@@ -79,9 +79,6 @@ class TemplatePaths extends \TYPO3Fluid\Fluid\View\TemplatePaths
         $this->packageManager = $packageManager;
     }
 
-    /**
-     * @return string
-     */
     public function getTemplateRootPathPattern(): string
     {
         return $this->templateRootPathPattern;

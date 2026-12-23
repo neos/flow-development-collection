@@ -44,7 +44,6 @@ class ClassNameIndex
      * names. Note: Make sure to sort the array before!
      *
      * @param array<class-string> $classNames
-     * @return void
      */
     public function setClassNames(array $classNames): void
     {
@@ -86,8 +85,6 @@ class ClassNameIndex
     /**
      * Sets this index to all class names which are present currently and
      * contained in the given index
-     *
-     * @return void
      */
     public function applyIntersect(ClassNameIndex $classNameIndex): void
     {
@@ -110,8 +107,6 @@ class ClassNameIndex
     /**
      * Sets this index to all class names which are either already present or are
      * contained in the given index
-     *
-     * @return void
      */
     public function applyUnion(ClassNameIndex $classNameIndex): void
     {
@@ -128,9 +123,6 @@ class ClassNameIndex
         }
     }
 
-    /**
-     * @return void
-     */
     public function sort(): void
     {
         ksort($this->classNames);

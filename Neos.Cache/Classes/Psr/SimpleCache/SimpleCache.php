@@ -62,7 +62,6 @@ class SimpleCache implements CacheInterface
      * @param string $key An identifier used for this cache entry
      * @param mixed $value The variable to cache
      * @param null|int|\DateInterval $ttl Lifetime of this cache entry in seconds. If NULL is specified, the default lifetime is used. "0" or negative integers are treted as delete
-     * @return bool
      *
      * @throws Exception
      * @throws InvalidArgumentException
@@ -112,7 +111,6 @@ class SimpleCache implements CacheInterface
     }
 
     /**
-     * @return bool
      * @throws Exception
      * @throws InvalidArgumentException
      */
@@ -126,9 +124,6 @@ class SimpleCache implements CacheInterface
         }
     }
 
-    /**
-     * @return bool
-     */
     public function clear(): bool
     {
         $this->backend->flush();
@@ -152,7 +147,6 @@ class SimpleCache implements CacheInterface
 
     /**
      * @param iterable<string> $values
-     * @return bool
      * @throws Exception
      * @throws InvalidArgumentException
      */
@@ -173,7 +167,6 @@ class SimpleCache implements CacheInterface
 
     /**
      * @param iterable<string> $keys
-     * @return bool
      * @throws InvalidArgumentException
      * @throws Exception
      */
@@ -187,7 +180,6 @@ class SimpleCache implements CacheInterface
     }
 
     /**
-     * @return bool
      * @throws InvalidArgumentException
      */
     public function has(string $key): bool
@@ -196,9 +188,6 @@ class SimpleCache implements CacheInterface
         return $this->backend->has($key);
     }
 
-    /**
-     * @return bool
-     */
     protected function isValidEntryIdentifier(string $key): bool
     {
         return (preg_match(self::PATTERN_ENTRYIDENTIFIER, $key) === 1);
@@ -206,7 +195,6 @@ class SimpleCache implements CacheInterface
 
     /**
      * @param string $key
-     * @return void
      * @throws InvalidArgumentException
      */
     protected function ensureValidEntryIdentifier($key): void
@@ -216,9 +204,6 @@ class SimpleCache implements CacheInterface
         }
     }
 
-    /**
-     * @return int
-     */
     protected function calculateLifetimeFromDateInterval(\DateInterval $ttl): int
     {
         $now = new \DateTimeImmutable();

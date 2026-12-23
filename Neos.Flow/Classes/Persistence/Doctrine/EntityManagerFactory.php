@@ -150,7 +150,6 @@ class EntityManagerFactory
      * The logger middleware needs to be set on the configuration applied to the Driver and Connection
      *
      * @param class-string $configuredSqlLogger
-     * @return Configuration
      * @throws InvalidConfigurationException
      */
     protected function enableSqlLogger(string $configuredSqlLogger, Configuration $doctrineConfiguration): Configuration

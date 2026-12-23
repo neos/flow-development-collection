@@ -88,8 +88,6 @@ abstract class TypeHandling
 
     /**
      * Returns true if the $type is a literal.
-     *
-     * @return boolean
      */
     public static function isLiteral(string $type): bool
     {
@@ -98,8 +96,6 @@ abstract class TypeHandling
 
     /**
      * Returns true if the $type is a simple type.
-     *
-     * @return boolean
      */
     public static function isSimpleType(string $type): bool
     {
@@ -110,7 +106,6 @@ abstract class TypeHandling
      * Returns true if the $type is a collection type.
      *
      * @param string|class-string<object> $type
-     * @return boolean
      */
     public static function isCollectionType(string $type): bool
     {
@@ -134,8 +129,6 @@ abstract class TypeHandling
 
     /**
      * Returns true if the $type is a union type.
-     *
-     * @return boolean
      */
     public static function isUnionType(string $type): bool
     {
@@ -144,8 +137,6 @@ abstract class TypeHandling
 
     /**
      * Returns true if the $type is an intersection type.
-     *
-     * @return boolean
      */
     public static function isIntersectionType(string $type): bool
     {

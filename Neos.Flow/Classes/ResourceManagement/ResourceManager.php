@@ -673,7 +673,6 @@ class ResourceManager
      * Code that imports a stream and sets a filename from outside afterwards (e.g. the client filename of an
      * upload) must call this before importing, otherwise the content is stored before the name is checked.
      *
-     * @return void
      * @throws Exception
      * @internal
      */

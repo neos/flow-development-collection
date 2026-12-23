@@ -108,7 +108,6 @@ class ClassLoader
      * a package and specifically registered classes.
      *
      * @param string $className Name of the class/interface to load
-     * @return boolean
      */
     public function loadClass(string $className): bool
     {
@@ -164,7 +163,6 @@ class ClassLoader
      *
      * @param array<mixed> $possiblePaths
      * @param array<string> $namespaceParts
-     * @return boolean
      */
     protected function loadClassFromPossiblePaths(array $possiblePaths, array $namespaceParts, int $packageNamespacePartCount): bool
     {
@@ -287,7 +285,6 @@ class ClassLoader
      *
      * @param array<string> $classNameParts Parts of the FQ classname.
      * @param string $classPath Already detected class path to a possible package.
-     * @return string
      */
     protected function buildClassPathWithPsr0(array $classNameParts, string $classPath): string
     {
@@ -302,7 +299,6 @@ class ClassLoader
      * @param array<string> $classNameParts Parts of the FQ classname.
      * @param string $classPath Already detected class path to a possible package.
      * @param integer $packageNamespacePartCount Amount of parts of the className that is also part of the package namespace.
-     * @return string
      */
     protected function buildClassPathWithPsr4(array $classNameParts, string $classPath, int $packageNamespacePartCount): string
     {
@@ -324,8 +320,6 @@ class ClassLoader
 
     /**
      * Is the given mapping type predictable in terms of path to class name
-     *
-     * @return boolean
      */
     public static function isAutoloadTypeWithPredictableClassPath(string $mappingType): bool
     {

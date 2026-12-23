@@ -65,7 +65,6 @@ class Environment
      * Sets the base path of the temporary directory
      *
      * @param string $temporaryDirectoryBase Base path of the temporary directory, with trailing slash
-     * @return void
      */
     public function setTemporaryDirectoryBase(string $temporaryDirectoryBase): void
     {
@@ -104,8 +103,6 @@ class Environment
 
     /**
      * Whether or not URL rewriting is enabled.
-     *
-     * @return bool
      */
     public function isRewriteEnabled(): bool
     {
@@ -157,9 +154,6 @@ class Environment
         return $temporaryDirectory;
     }
 
-    /**
-     * @return ApplicationContext
-     */
     public function getContext(): ApplicationContext
     {
         return $this->context;

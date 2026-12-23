@@ -191,8 +191,6 @@ class TranslationParameterToken implements ProtectedContextAwareInterface, \Stri
 
     /**
      * Runs translate to avoid the need of calling translate as a finishing method
-     *
-     * @return string
      */
     public function __toString(): string
     {

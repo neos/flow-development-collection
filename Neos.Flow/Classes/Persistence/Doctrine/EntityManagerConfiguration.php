@@ -53,7 +53,6 @@ class EntityManagerConfiguration
      * for further use.
      *
      * @param array<string, mixed> $settings
-     * @return void
      * @throws InvalidConfigurationException
      */
     public function injectSettings(array $settings): void
@@ -126,7 +125,6 @@ class EntityManagerConfiguration
      * At the moment, these are custom DQL functions.
      *
      * @param array<string,mixed> $configuredSettings
-     * @return void
      */
     protected function applyDqlSettingsToConfiguration(array $configuredSettings, Configuration $doctrineConfiguration): void
     {
@@ -168,7 +166,6 @@ class EntityManagerConfiguration
      * Apply configured settings regarding Doctrine's second level cache.
      *
      * @param array<string,mixed> $configuredSettings
-     * @return void
      * @throws NoSuchCacheException
      */
     protected function applySecondLevelCacheSettingsToConfiguration(array $configuredSettings, Configuration $doctrineConfiguration): void

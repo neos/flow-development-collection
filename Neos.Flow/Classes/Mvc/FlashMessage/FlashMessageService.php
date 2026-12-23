@@ -55,8 +55,6 @@ class FlashMessageService
 
     /**
      * Persist all FlashMessageContainers that have been instantiated during the current request cycle
-     *
-     * @return HttpResponseInterface
      */
     public function persistFlashMessages(HttpResponseInterface $response): HttpResponseInterface
     {
@@ -69,7 +67,6 @@ class FlashMessageService
     /**
      * Load the FlashMessageContainer for the given request
      *
-     * @return FlashMessageContainer
      * @throws InvalidFlashMessageConfigurationException
      * @throws InvalidRequestPatternException|NoRequestPatternFoundException
      */
@@ -80,7 +77,6 @@ class FlashMessageService
     }
 
     /**
-     * @return FlashMessageStorageInterface
      * @throws InvalidFlashMessageConfigurationException
      * @throws InvalidRequestPatternException|NoRequestPatternFoundException
      */

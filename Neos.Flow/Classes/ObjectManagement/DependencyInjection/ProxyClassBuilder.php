@@ -438,7 +438,6 @@ class ProxyClassBuilder
      * Builds code which calls the lifecycle initialization method, if any.
      *
      * @param int $cause a ObjectManagerInterface::INITIALIZATIONCAUSE_* constant which is the cause of the initialization command being called.
-     * @return string
      */
     protected function buildLifecycleInitializationCode(Configuration $objectConfiguration, int $cause): string
     {
@@ -459,7 +458,6 @@ class ProxyClassBuilder
      * Builds code which registers the lifecycle shutdown method, if any.
      *
      * @param int $cause a ObjectManagerInterface::INITIALIZATIONCAUSE_* constant which is the cause of the initialization command being called.
-     * @return string
      */
     protected function buildLifecycleShutdownCode(Configuration $objectConfiguration, int $cause): string
     {
@@ -553,7 +551,6 @@ class ProxyClassBuilder
      * Compile the result of methods marked with CompileStatic into the proxy class
      *
      * @param class-string $className
-     * @return void
      * @throws ClassLoadingForReflectionFailedException
      * @throws InvalidClassException
      * @throws ObjectException

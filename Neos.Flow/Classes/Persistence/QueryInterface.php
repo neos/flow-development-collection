@@ -101,7 +101,6 @@ interface QueryInterface
     /**
      * Returns the type this query cares for.
      *
-     * @return string
      * @api
      */
     public function getType(): string;
@@ -160,7 +159,6 @@ interface QueryInterface
     /**
      * Returns the maximum size of the result set to limit.
      *
-     * @return integer|null
      * @api
      */
     public function getLimit(): ?int;
@@ -176,7 +174,6 @@ interface QueryInterface
     /**
      * Returns the DISTINCT flag for this query.
      *
-     * @return boolean
      * @api
      */
     public function isDistinct(): bool;

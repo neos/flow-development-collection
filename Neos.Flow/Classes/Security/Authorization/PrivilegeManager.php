@@ -148,17 +148,11 @@ class PrivilegeManager implements PrivilegeManagerInterface
         return false;
     }
 
-    /**
-     * @return PrivilegePermissionResult
-     */
     protected function applyPrivilegeToResult(PrivilegePermissionResult $result, ?PrivilegeInterface $privilege = null): PrivilegePermissionResult
     {
         return $result->withPrivilege($privilege);
     }
 
-    /**
-     * @return \Closure
-     */
     protected function getPrivilegeByTypeReducer(string $privilegeType): \Closure
     {
         return fn (array $availablePrivileges, Role $role) => array_merge($availablePrivileges, $role->getPrivilegesByType($privilegeType));
@@ -166,7 +160,6 @@ class PrivilegeManager implements PrivilegeManagerInterface
 
     /**
      * @param mixed $subject
-     * @return \Closure
      */
     protected function getPrivilegeSubjectFilter($subject): \Closure
     {

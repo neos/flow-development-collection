@@ -172,8 +172,6 @@ class Bootstrap
 
     /**
      * Returns the request handler (if any) which is currently handling the request.
-     *
-     * @return RequestHandlerInterface
      */
     public function getActiveRequestHandler(): RequestHandlerInterface
     {
@@ -214,7 +212,6 @@ class Bootstrap
      * Tells if the given command controller is registered for compiletime or not.
      *
      * @param string $commandIdentifier Package key, controller name and command name separated by colon, e.g. "neos.flow:cache:flush"
-     * @return boolean
      * @api
      */
     public function isCompiletimeCommand(string $commandIdentifier): bool
@@ -256,7 +253,6 @@ class Bootstrap
      * Builds a boot sequence with the minimum modules necessary for both, compiletime
      * and runtime.
      *
-     * @return Sequence
      * @api
      */
     public function buildEssentialsSequence(string $identifier): Sequence
@@ -287,7 +283,6 @@ class Bootstrap
      * Builds a boot sequence starting all modules necessary for the compiletime state.
      * This includes all of the "essentials" sequence.
      *
-     * @return Sequence
      * @api
      */
     public function buildCompiletimeSequence(): Sequence
@@ -307,7 +302,6 @@ class Bootstrap
      * Builds a boot sequence starting all modules necessary for the runtime state.
      * This includes all of the "essentials" sequence.
      *
-     * @return Sequence
      * @api
      */
     public function buildRuntimeSequence(): Sequence
@@ -344,7 +338,6 @@ class Bootstrap
     /**
      * Returns the signal slot dispatcher instance
      *
-     * @return Dispatcher
      * @api
      */
     public function getSignalSlotDispatcher(): Dispatcher
@@ -383,7 +376,6 @@ class Bootstrap
     /**
      * Returns the object manager instance
      *
-     * @return ObjectManagerInterface
      * @throws FlowException
      */
     public function getObjectManager(): ObjectManagerInterface

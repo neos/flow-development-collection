@@ -241,7 +241,6 @@ class Scripts
     /**
      * Initializes the System Logger
      *
-     * @return void
      * @throws FlowException
      * @throws InvalidConfigurationTypeException
      */
@@ -274,7 +273,6 @@ class Scripts
      *         }
      *     }
      * } $settings The Neos.Flow settings
-     * @return ThrowableStorageInterface
      * @throws FlowException
      * @throws InvalidConfigurationTypeException
      */

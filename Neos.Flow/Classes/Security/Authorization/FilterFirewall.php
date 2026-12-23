@@ -101,7 +101,6 @@ class FilterFirewall implements FirewallInterface
 
     /**
      * @param array<string,mixed> $filterConfiguration
-     * @return RequestFilter
      * @throws \Neos\Flow\Security\Exception\NoInterceptorFoundException
      * @throws \Neos\Flow\Security\Exception\NoRequestPatternFoundException
      */
