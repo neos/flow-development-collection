@@ -331,7 +331,7 @@ class Debugger
             return static::getBacktraceCodePlaintext($trace, $includeCode);
         }
         $backtraceCode = '<ol class="Flow-Debug-Backtrace" reversed>';
-        foreach ($trace as $index => $step) {
+        foreach ($trace as $step) {
             $backtraceCode .= '<li class="Flow-Debug-Backtrace-Step">';
             $class = isset($step['class']) ? $step['class'] . '<span class="color-muted">::</span>' : '';
 

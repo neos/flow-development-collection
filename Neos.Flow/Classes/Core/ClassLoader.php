@@ -197,7 +197,7 @@ class ClassLoader
      */
     public function setPackages(array $activePackages)
     {
-        foreach ($activePackages as $packageKey => $package) {
+        foreach ($activePackages as $package) {
             foreach ($package->getFlattenedAutoloadConfiguration() as $configuration) {
                 $this->createNamespaceMapEntry($configuration['namespace'], $configuration['classPath'], $configuration['mappingType']);
             }

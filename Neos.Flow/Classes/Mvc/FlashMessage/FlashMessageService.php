@@ -61,7 +61,7 @@ class FlashMessageService
      */
     public function persistFlashMessages(HttpResponseInterface $response): HttpResponseInterface
     {
-        foreach ($this->instantiatedStorages as $containerName => $flashMessageStorage) {
+        foreach ($this->instantiatedStorages as $flashMessageStorage) {
             $response = $flashMessageStorage->persist($response);
         }
         return $response;
