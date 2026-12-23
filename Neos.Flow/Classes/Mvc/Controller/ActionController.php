@@ -100,7 +100,7 @@ class ActionController extends AbstractController
      * @var ViewInterface|null
      * @api
      */
-    protected $view = null;
+    protected $view;
 
     /**
      * Pattern after which the view object name is built if no format-specific
@@ -129,7 +129,7 @@ class ActionController extends AbstractController
      * @var string
      * @api
      */
-    protected $defaultViewObjectName = null;
+    protected $defaultViewObjectName;
 
     /**
      * @Flow\InjectConfiguration(package="Neos.Flow", path="mvc.view.defaultImplementation")

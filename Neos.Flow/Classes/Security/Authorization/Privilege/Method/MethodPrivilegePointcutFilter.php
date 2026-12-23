@@ -32,7 +32,7 @@ class MethodPrivilegePointcutFilter implements PointcutFilterInterface
     /**
      * @var PointcutFilterComposite[]
      */
-    protected $filters = null;
+    protected $filters;
 
     /**
      * @var array<mixed>

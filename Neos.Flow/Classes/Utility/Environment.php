@@ -49,7 +49,7 @@ class Environment
     /**
      * @var string|null
      */
-    protected $temporaryDirectory = null;
+    protected $temporaryDirectory;
 
     /**
      * Initializes the environment instance.

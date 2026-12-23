@@ -157,7 +157,7 @@ class ConfigurationManager
      *
      * @var string|null
      */
-    protected $temporaryDirectoryPath = null;
+    protected $temporaryDirectoryPath;
 
     /**
      * @var array<string,mixed>

@@ -52,7 +52,7 @@ class PropertyMappingConfiguration implements PropertyMappingConfigurationInterf
     /**
      * @var TypeConverterInterface
      */
-    protected $typeConverter = null;
+    protected $typeConverter;
 
     /**
      * List of allowed property names to be converted

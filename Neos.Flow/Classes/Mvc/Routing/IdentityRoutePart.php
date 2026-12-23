@@ -65,7 +65,7 @@ class IdentityRoutePart extends DynamicRoutePart
      *
      * @var string
      */
-    protected $uriPattern = null;
+    protected $uriPattern;
 
     /**
      * @param class-string $objectType

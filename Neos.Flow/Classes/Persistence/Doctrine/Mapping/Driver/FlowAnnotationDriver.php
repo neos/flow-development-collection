@@ -75,7 +75,7 @@ class FlowAnnotationDriver implements DoctrineMappingDriverInterface, PointcutFi
     /**
      * @var integer
      */
-    protected $tableNameLengthLimit = null;
+    protected $tableNameLengthLimit;
 
     /**
      * @param ReflectionService $reflectionService

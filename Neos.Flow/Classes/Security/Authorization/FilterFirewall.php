@@ -29,17 +29,17 @@ class FilterFirewall implements FirewallInterface
     /**
      * @var ObjectManagerInterface
      */
-    protected $objectManager = null;
+    protected $objectManager;
 
     /**
      * @var RequestPatternResolver
      */
-    protected $requestPatternResolver = null;
+    protected $requestPatternResolver;
 
     /**
      * @var InterceptorResolver
      */
-    protected $interceptorResolver = null;
+    protected $interceptorResolver;
 
     /**
      * @var RequestFilter[]

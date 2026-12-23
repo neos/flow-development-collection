@@ -43,7 +43,7 @@ abstract class AbstractTagBasedViewHelper extends AbstractViewHelper
      * @var TagBuilder
      * @api
      */
-    protected $tag = null;
+    protected $tag;
 
     /**
      * Name of the tag to be created by this view helper

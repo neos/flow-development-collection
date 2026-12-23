@@ -87,7 +87,7 @@ class UriBuilder
     /**
      * @var string|null
      */
-    protected $format = null;
+    protected $format;
 
     /**
      * Sets the current request and resets the UriBuilder

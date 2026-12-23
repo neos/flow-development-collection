@@ -70,21 +70,21 @@ class FileMonitor
      *
      * @var array<string,int>|null
      */
-    protected $changedFiles = null;
+    protected $changedFiles;
 
     /**
      * The changed paths for this monitor
      *
      * @var array<string,int>|null
      */
-    protected $changedPaths = null;
+    protected $changedPaths;
 
     /**
      * Array of directories and files that were cached on the last run.
      *
      * @var array<string,array<string,int>>|null
      */
-    protected $directoriesAndFiles = null;
+    protected $directoriesAndFiles;
 
     /**
      * Constructs this file monitor

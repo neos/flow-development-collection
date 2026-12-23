@@ -66,7 +66,7 @@ use Neos\Utility\OpcodeCacheHelper;
 class Scripts
 {
     /** @var string|null */
-    protected static $builtPhpCommand = null;
+    protected static $builtPhpCommand;
 
     /**
      * Initializes the Class Loader

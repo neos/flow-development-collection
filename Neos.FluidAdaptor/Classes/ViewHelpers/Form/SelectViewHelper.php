@@ -135,7 +135,7 @@ class SelectViewHelper extends AbstractFormFieldViewHelper
     /**
      * @var mixed
      */
-    protected $selectedValue = null;
+    protected $selectedValue;
 
     /**
      * Initialize arguments.

@@ -127,12 +127,12 @@ class Context
     /**
      * @var ActionRequest|null
      */
-    protected $request = null;
+    protected $request;
 
     /**
      * @var Role[]|null
      */
-    protected $roles = null;
+    protected $roles;
 
     /**
      * Whether authorization is disabled @see areAuthorizationChecksDisabled()
@@ -146,7 +146,7 @@ class Context
      *
      * @var string|null
      */
-    protected $contextHash = null;
+    protected $contextHash;
 
     /**
      * CSRF tokens that are valid during this request but will be gone after.

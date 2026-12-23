@@ -56,7 +56,7 @@ class Pointcut implements PointcutFilterInterface
      * An identifier which is used to detect circular references between pointcuts
      * @var mixed
      */
-    protected $pointcutQueryIdentifier = null;
+    protected $pointcutQueryIdentifier;
 
     /**
      * Counts how often this pointcut's matches() method has been called during one query

@@ -56,7 +56,7 @@ class ActionRequest
      * Subpackage key of the controller which is supposed to handle this request.
      * @var string|null
      */
-    protected $controllerSubpackageKey = null;
+    protected $controllerSubpackageKey;
 
     /**
      * Object name of the controller which is supposed to handle this request.

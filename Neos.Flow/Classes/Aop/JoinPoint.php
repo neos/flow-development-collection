@@ -56,13 +56,13 @@ class JoinPoint implements JoinPointInterface
      * The result of the method invocations (only used for After Returning advices)
      * @var mixed
      */
-    protected $result = null;
+    protected $result;
 
     /**
      * The exception thrown (only used for After Throwing advices)
      * @var \Exception|null
      */
-    protected $exception = null;
+    protected $exception;
 
     /**
      * Constructor, creates the join point
