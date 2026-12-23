@@ -23,7 +23,7 @@ use Neos\Flow\Security\Authorization\Privilege\PrivilegeInterface;
  */
 class Role implements \Stringable
 {
-    private const ROLE_IDENTIFIER_PATTERN = '/^(\w+(?:\.\w+)*)\:(\w+)$/';   // Vendor(.Package)?:RoleName
+    private const string ROLE_IDENTIFIER_PATTERN = '/^(\w+(?:\.\w+)*)\:(\w+)$/';   // Vendor(.Package)?:RoleName
 
     /**
      * The identifier of this role

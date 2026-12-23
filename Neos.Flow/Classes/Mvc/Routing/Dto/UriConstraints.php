@@ -35,18 +35,18 @@ use Psr\Http\Message\UriInterface;
  */
 final class UriConstraints
 {
-    public const CONSTRAINT_SCHEME = 'scheme';
-    public const CONSTRAINT_HOST = 'host';
-    public const CONSTRAINT_HOST_PREFIX = 'hostPrefix';
-    public const CONSTRAINT_HOST_SUFFIX = 'hostSuffix';
-    public const CONSTRAINT_PORT = 'port';
-    public const CONSTRAINT_PATH = 'path';
-    public const CONSTRAINT_PATH_PREFIX = 'pathPrefix';
-    public const CONSTRAINT_PATH_SUFFIX = 'pathSuffix';
-    public const CONSTRAINT_QUERY_STRING = 'queryString';
-    public const CONSTRAINT_FRAGMENT = 'fragment';
+    public const string CONSTRAINT_SCHEME = 'scheme';
+    public const string CONSTRAINT_HOST = 'host';
+    public const string CONSTRAINT_HOST_PREFIX = 'hostPrefix';
+    public const string CONSTRAINT_HOST_SUFFIX = 'hostSuffix';
+    public const string CONSTRAINT_PORT = 'port';
+    public const string CONSTRAINT_PATH = 'path';
+    public const string CONSTRAINT_PATH_PREFIX = 'pathPrefix';
+    public const string CONSTRAINT_PATH_SUFFIX = 'pathSuffix';
+    public const string CONSTRAINT_QUERY_STRING = 'queryString';
+    public const string CONSTRAINT_FRAGMENT = 'fragment';
 
-    public const HTTP_DEFAULT_HOST = 'localhost';
+    public const string HTTP_DEFAULT_HOST = 'localhost';
 
     /**
      * @var array<mixed>

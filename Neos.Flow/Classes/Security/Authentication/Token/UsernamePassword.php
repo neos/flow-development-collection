@@ -22,8 +22,8 @@ use Neos\Utility\ObjectAccess;
  */
 class UsernamePassword extends AbstractToken implements UsernamePasswordTokenInterface
 {
-    private const DEFAULT_USERNAME_POST_FIELD = '__authentication.Neos.Flow.Security.Authentication.Token.UsernamePassword.username';
-    private const DEFAULT_PASSWORD_POST_FIELD = '__authentication.Neos.Flow.Security.Authentication.Token.UsernamePassword.password';
+    private const string DEFAULT_USERNAME_POST_FIELD = '__authentication.Neos.Flow.Security.Authentication.Token.UsernamePassword.username';
+    private const string DEFAULT_PASSWORD_POST_FIELD = '__authentication.Neos.Flow.Security.Authentication.Token.UsernamePassword.password';
 
     /**
      * The username/password credentials

@@ -49,7 +49,7 @@ use Psr\Log\LoggerInterface;
  */
 class Session implements CookieEnabledInterface
 {
-    private const FLOW_OBJECT_STORAGE_KEY = 'Neos_Flow_Object_ObjectManager';
+    private const string FLOW_OBJECT_STORAGE_KEY = 'Neos_Flow_Object_ObjectManager';
 
     #[Flow\Inject(lazy: false)]
     protected ObjectManagerInterface $objectManager;
