@@ -13,9 +13,7 @@ namespace Neos\Flow\Security\Channel;
  */
 
 use Neos\Flow\Annotations as Flow;
-use Neos\Flow\Security\Authentication\AuthenticationManagerInterface;
 use Neos\Flow\Security\Authorization\InterceptorInterface;
-use Neos\Flow\Security\Context;
 
 /**
  * This security interceptor switches the current channel between HTTP and HTTPS protocol.
@@ -35,14 +33,10 @@ class HttpsInterceptor implements InterceptorInterface
     /**
      * Constructor.
      *
-     * @param Context $securityContext The current security context
-     * @param AuthenticationManagerInterface $authenticationManager The authentication Manager
      * @phpstan-ignore-next-line todo why are the params unused?
      */
-    public function __construct(
-        Context $securityContext,
-        AuthenticationManagerInterface $authenticationManager
-    ) {
+    public function __construct()
+    {
     }
 
     /**
