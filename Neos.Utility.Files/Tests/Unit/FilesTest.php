@@ -398,6 +398,37 @@ final class FilesTest extends TestCase
         self::assertSame('target content', file_get_contents('vfs://Foo/target/bar/baz/file.txt'));
     }
 
+    #[Test]
+    public function copyDirectoryRecursivelyAcceptsSourceDirectoryWithTrailingSlash()
+    {
+        Files::createDirectoryRecursively('vfs://Foo/source/bar');
+        file_put_contents('vfs://Foo/source/bar/file.txt', 'source content');
+
+        Files::copyDirectoryRecursively('vfs://Foo/source/', 'vfs://Foo/target');
+
+        self::assertTrue(is_file('vfs://Foo/target/bar/file.txt'));
+        self::assertFalse(is_dir('vfs://Foo/targetbar'));
+    }
+
+    #[Test]
+    public function copyDirectoryRecursivelyKeepsFileNamesContainingTheSourcePath()
+    {
+        $originalWorkingDirectory = getcwd();
+        $temporaryDirectory = sys_get_temp_dir() . '/' . uniqid('FlowFilesTest');
+        Files::createDirectoryRecursively($temporaryDirectory . '/data');
+        file_put_contents($temporaryDirectory . '/data/metadata.txt', 'source content');
+        chdir($temporaryDirectory);
+
+        try {
+            Files::copyDirectoryRecursively('data', 'target');
+
+            self::assertTrue(is_file('target/metadata.txt'));
+        } finally {
+            chdir($originalWorkingDirectory);
+            Files::removeDirectoryRecursively($temporaryDirectory);
+        }
+    }
+
     /**
      * @return \Iterator<(int | string), mixed>
      */
