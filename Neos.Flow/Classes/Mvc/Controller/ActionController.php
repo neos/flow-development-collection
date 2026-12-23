@@ -321,11 +321,11 @@ class ActionController extends AbstractController
     {
         $actionMethodName = $request->getControllerActionName() . 'Action';
         if (!is_callable([$this, $actionMethodName])) {
-            throw new NoSuchActionException(sprintf('An action "%s" does not exist in controller "%s".', $actionMethodName, get_class($this)), 1186669086);
+            throw new NoSuchActionException(sprintf('An action "%s" does not exist in controller "%s".', $actionMethodName, static::class), 1186669086);
         }
         $publicActionMethods = static::getPublicActionMethods($this->objectManager);
         if (!isset($publicActionMethods[$actionMethodName])) {
-            throw new InvalidActionVisibilityException(sprintf('The action "%s" in controller "%s" is not public!', $actionMethodName, get_class($this)), 1186669086);
+            throw new InvalidActionVisibilityException(sprintf('The action "%s" in controller "%s" is not public!', $actionMethodName, static::class), 1186669086);
         }
         return $actionMethodName;
     }
@@ -358,7 +358,7 @@ class ActionController extends AbstractController
                 $dataType = 'array';
             }
             if ($dataType === null) {
-                throw new InvalidArgumentTypeException('The argument type for parameter $' . $parameterName . ' of method ' . get_class($this) . '->' . $this->actionMethodName . '() could not be detected.', 1253175643);
+                throw new InvalidArgumentTypeException('The argument type for parameter $' . $parameterName . ' of method ' . static::class . '->' . $this->actionMethodName . '() could not be detected.', 1253175643);
             }
             $defaultValue = ($parameterInfo['defaultValue'] ?? null);
             if ($defaultValue === null && $parameterInfo['optional'] === true) {
@@ -450,7 +450,7 @@ class ActionController extends AbstractController
         } else {
             $validateAnnotations = [];
         }
-        $parameterValidators = $this->validatorResolver->buildMethodArgumentsValidatorConjunctions(get_class($this), $this->actionMethodName, $methodParameters, $validateAnnotations);
+        $parameterValidators = $this->validatorResolver->buildMethodArgumentsValidatorConjunctions(static::class, $this->actionMethodName, $methodParameters, $validateAnnotations);
 
         if (isset($actionIgnoredArguments[$this->actionMethodName])) {
             $ignoredArguments = $actionIgnoredArguments[$this->actionMethodName];
@@ -615,7 +615,7 @@ class ActionController extends AbstractController
             }
 
             if (!$result instanceof StreamInterface) {
-                throw new \Exception('Cannot assign object of type ' . get_class($result) . ' to HTTP response body', 1744326907);
+                throw new \Exception('Cannot assign object of type ' . $result::class . ' to HTTP response body', 1744326907);
             }
 
             return $httpResponse->withBody($result);
@@ -643,7 +643,7 @@ class ActionController extends AbstractController
         }
 
         $policyEnforcement = $this->objectManager->get(PolicyEnforcement::class);
-        $policyEnforcement->setJoinPoint(new JoinPoint($this, get_class($this), $this->actionMethodName, $namedArguments));
+        $policyEnforcement->setJoinPoint(new JoinPoint($this, static::class, $this->actionMethodName, $namedArguments));
         $policyEnforcement->invoke();
     }
 
@@ -728,7 +728,7 @@ class ActionController extends AbstractController
                 'View class has to implement ViewInterface but "%s" in action "%s" of controller "%s" does not.',
                 $viewObjectName,
                 $request->getControllerActionName(),
-                get_class($this)
+                static::class
             ), 1355153188);
         }
 
@@ -881,7 +881,7 @@ class ActionController extends AbstractController
      */
     protected function getFlattenedValidationErrorMessage()
     {
-        $outputMessage = 'Validation failed while trying to call ' . get_class($this) . '->' . $this->actionMethodName . '().' . PHP_EOL;
+        $outputMessage = 'Validation failed while trying to call ' . static::class . '->' . $this->actionMethodName . '().' . PHP_EOL;
         $logMessage = $outputMessage;
 
         foreach ($this->arguments->getValidationResults()->getFlattenedErrors() as $propertyPath => $errors) {
@@ -904,6 +904,6 @@ class ActionController extends AbstractController
      */
     protected function getErrorFlashMessage()
     {
-        return new Error\Error('An error occurred while trying to call %1$s->%2$s()', null, [get_class($this), $this->actionMethodName]);
+        return new Error\Error('An error occurred while trying to call %1$s->%2$s()', null, [static::class, $this->actionMethodName]);
     }
 }

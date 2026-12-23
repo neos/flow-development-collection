@@ -136,7 +136,7 @@ class PrivilegeTarget
         $privilegeParameters = array_map($this->createParameterMapper($parameters), $this->parameterDefinitions);
         $privilege = new $this->privilegeClassName($this, $this->matcher, $permission, $privilegeParameters);
         if (!$privilege instanceof PrivilegeInterface) {
-            throw new SecurityException(sprintf('Expected instance of PrivilegeInterface, got "%s"', get_class($privilege)), 1395869340);
+            throw new SecurityException(sprintf('Expected instance of PrivilegeInterface, got "%s"', $privilege::class), 1395869340);
         }
         $privilege->injectObjectManager($this->objectManager);
 

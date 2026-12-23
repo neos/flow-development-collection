@@ -311,7 +311,7 @@ abstract class AbstractExceptionHandler implements ExceptionHandlerInterface
         }
 
         $exceptionMessage .= PHP_EOL;
-        $exceptionMessage .= $this->renderExceptionDetailCli('Type', get_class($exception));
+        $exceptionMessage .= $this->renderExceptionDetailCli('Type', $exception::class);
         if ($exception->getCode()) {
             $exceptionMessage .= $this->renderExceptionDetailCli('Code', $exception->getCode());
         }

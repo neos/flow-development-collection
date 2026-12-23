@@ -180,7 +180,7 @@ class FormatResolver
             $foundFormatter = $this->objectManager->get($possibleClassName);
         }
         if (!$foundFormatter instanceof FormatterInterface) {
-            throw new \Exception('No valid formatter found, got ' . get_class($foundFormatter), 1744412948);
+            throw new \Exception('No valid formatter found, got ' . $foundFormatter::class, 1744412948);
         }
 
         $this->formatters[$formatterType] = $foundFormatter;

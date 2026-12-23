@@ -375,7 +375,7 @@ class RoutingCommandController extends CommandController
                 return;
             }
             if (is_object($value)) {
-                $this->outputLine(' object (%s)', [get_class($value)]);
+                $this->outputLine(' object (%s)', [$value::class]);
             }
             $this->outputLine(' %s', [$value]);
         }

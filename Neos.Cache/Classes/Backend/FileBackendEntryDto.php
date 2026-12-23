@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Neos\Cache\Backend;
 
-final class FileBackendEntryDto
+final class FileBackendEntryDto implements \Stringable
 {
     private const EXPIRYTIME_LENGTH = 14;
     private const DATASIZE_DIGITS = 10;

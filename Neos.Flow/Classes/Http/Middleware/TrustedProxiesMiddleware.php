@@ -101,7 +101,7 @@ class TrustedProxiesMiddleware implements MiddlewareInterface
         $hostHeader = $this->getFirstTrustedProxyHeaderValue(self::HEADER_HOST, $trustedRequest);
         $portFromHost = null;
         if ($hostHeader !== null) {
-            if (strpos($hostHeader, '[') === 0 && strrpos($hostHeader, ']') !== false) {
+            if (str_starts_with($hostHeader, '[') && strrpos($hostHeader, ']') !== false) {
                 $portSeparatorIndex = strrpos($hostHeader, ':', -strrpos($hostHeader, ']'));
             } else {
                 $portSeparatorIndex = strrpos($hostHeader, ':');
@@ -269,7 +269,7 @@ class TrustedProxiesMiddleware implements MiddlewareInterface
                     return $matches[1];
                 } elseif (filter_var($ipCandidate, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6)) { // IPv6 without port
                     return $ipCandidate;
-                } elseif (strpos($ipCandidate, ':') !== false) { // IPv4 with port
+                } elseif (str_contains($ipCandidate, ':')) { // IPv4 with port
                     $parts = explode(':', $ipCandidate);
                     if (count($parts) === 2) {
                         return $parts[0];
@@ -289,7 +289,7 @@ class TrustedProxiesMiddleware implements MiddlewareInterface
                     $ipCandidate = $matches[1];
                 } elseif (filter_var($ipCandidateString, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6)) { // IPv6 without port
                     $ipCandidate = $ipCandidateString;
-                } elseif (strpos($ipCandidateString, ':') !== false) { // IPv4 with port
+                } elseif (str_contains($ipCandidateString, ':')) { // IPv4 with port
                     $parts = explode(':', $ipCandidateString);
                     if (count($parts) === 2) {
                         $ipCandidate = $parts[0];

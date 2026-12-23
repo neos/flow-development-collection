@@ -95,7 +95,7 @@ class UsernamePassword extends AbstractToken implements UsernamePasswordTokenInt
      *
      * @return string The username credential
      */
-    public function __toString()
+    public function __toString(): string
     {
         return 'Username: "' . $this->credentials['username'] . '"';
     }

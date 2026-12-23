@@ -289,7 +289,7 @@ class ProxyClassBuilder
 
         foreach ($methodNames as $methodName) {
             foreach ($this->reflectionService->getMethodAnnotations($aspectClassName, $methodName) as $annotation) {
-                $annotationClass = get_class($annotation);
+                $annotationClass = $annotation::class;
                 switch ($annotationClass) {
                     case Flow\Around::class:
                         /** @var Flow\Around $annotation */
@@ -623,7 +623,7 @@ class ProxyClassBuilder
                 $methodsAndAdvicesArrayCode .= "                '" . $adviceType . "' => array(\n";
                 foreach ($adviceConfigurations as $adviceConfiguration) {
                     $advice = $adviceConfiguration['advice'];
-                    $methodsAndAdvicesArrayCode .= "                    new \\" . get_class($advice) . "('" . $advice->getAspectObjectName() . "', '" . $advice->getAdviceMethodName() . "', \$objectManager, " . $adviceConfiguration['runtimeEvaluationsClosureCode'] . "),\n";
+                    $methodsAndAdvicesArrayCode .= "                    new \\" . $advice::class . "('" . $advice->getAspectObjectName() . "', '" . $advice->getAdviceMethodName() . "', \$objectManager, " . $adviceConfiguration['runtimeEvaluationsClosureCode'] . "),\n";
                 }
                 $methodsAndAdvicesArrayCode .= "                ),\n";
             }
@@ -689,7 +689,7 @@ class ProxyClassBuilder
 
                     if ($pointcut->matches($targetClassName, $methodName, $methodDeclaringClassName, $pointcutQueryIdentifier)) {
                         $advice = $advisor->getAdvice();
-                        $interceptedMethods[$methodName]['groupedAdvices'][get_class($advice)][] = [
+                        $interceptedMethods[$methodName]['groupedAdvices'][$advice::class][] = [
                             'advice' => $advice,
                             'runtimeEvaluationsClosureCode' => $pointcut->getRuntimeEvaluationsClosureCode()
                         ];

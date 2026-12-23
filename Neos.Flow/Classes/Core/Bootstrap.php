@@ -155,7 +155,7 @@ class Bootstrap
      */
     public function registerRequestHandler(RequestHandlerInterface $requestHandler)
     {
-        $this->requestHandlers[get_class($requestHandler)] = $requestHandler;
+        $this->requestHandlers[$requestHandler::class] = $requestHandler;
     }
 
     /**
@@ -239,7 +239,7 @@ class Bootstrap
             for ($offset = 0; $offset < $packageKeyPartsCount; $offset++) {
                 $possibleCommandControllerIdentifier = implode('.', array_slice($packageKeyParts, $offset)) . ':' . $controllerName;
 
-                if (substr($fullControllerIdentifier, -2, 2) === ':*') {
+                if (str_ends_with($fullControllerIdentifier, ':*')) {
                     if ($possibleCommandControllerIdentifier === $shortControllerIdentifier) {
                         return true;
                     }

@@ -241,16 +241,12 @@ readonly class ConfigurationParser
      */
     protected static function parseScope(string $value): int
     {
-        switch ($value) {
-            case 'singleton':
-                return Configuration::SCOPE_SINGLETON;
-            case 'prototype':
-                return Configuration::SCOPE_PROTOTYPE;
-            case 'session':
-                return Configuration::SCOPE_SESSION;
-            default:
-                throw new InvalidObjectConfigurationException('Invalid scope "' . $value . '"', 1167574991);
-        }
+        return match ($value) {
+            'singleton' => Configuration::SCOPE_SINGLETON,
+            'prototype' => Configuration::SCOPE_PROTOTYPE,
+            'session' => Configuration::SCOPE_SESSION,
+            default => throw new InvalidObjectConfigurationException('Invalid scope "' . $value . '"', 1167574991),
+        };
     }
 
     /**

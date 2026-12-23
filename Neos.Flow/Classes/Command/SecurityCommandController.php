@@ -174,7 +174,7 @@ class SecurityCommandController extends CommandController
     {
         $systemRoleIdentifiers = ['Neos.Flow:Everybody', 'Neos.Flow:Anonymous', 'Neos.Flow:AuthenticatedUser'];
 
-        if (strpos($privilegeType, '\\') === false) {
+        if (!str_contains($privilegeType, '\\')) {
             $privilegeType = sprintf('\Neos\Flow\Security\Authorization\Privilege\%s\%sPrivilegeInterface', ucfirst($privilegeType), ucfirst($privilegeType));
         }
         if (!class_exists($privilegeType) && !interface_exists($privilegeType)) {
@@ -199,7 +199,7 @@ class SecurityCommandController extends CommandController
                         $requestedRoles[$currentParentRole->getIdentifier()] = $currentParentRole;
                     }
                 }
-            } catch (NoSuchRoleException $exception) {
+            } catch (NoSuchRoleException) {
                 $this->outputLine('The role %s was not defined.', [$roleIdentifier]);
                 $this->quit(1);
             }
@@ -336,7 +336,7 @@ class SecurityCommandController extends CommandController
             try {
                 $reflectionClass = new \ReflectionClass($className);
                 /** @phpstan-ignore catch.neverThrown */
-            } catch (\ReflectionException $exception) {
+            } catch (\ReflectionException) {
                 continue;
             }
             foreach ($reflectionClass->getMethods() as $reflectionMethod) {

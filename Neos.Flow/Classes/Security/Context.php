@@ -262,39 +262,23 @@ class Context
     {
         if (isset($settings['security']['authentication']['authenticationStrategy'])) {
             $authenticationStrategyName = $settings['security']['authentication']['authenticationStrategy'];
-            switch ($authenticationStrategyName) {
-                case 'allTokens':
-                    $this->authenticationStrategy = self::AUTHENTICATE_ALL_TOKENS;
-                    break;
-                case 'oneToken':
-                    $this->authenticationStrategy = self::AUTHENTICATE_ONE_TOKEN;
-                    break;
-                case 'atLeastOneToken':
-                    $this->authenticationStrategy = self::AUTHENTICATE_AT_LEAST_ONE_TOKEN;
-                    break;
-                case 'anyToken':
-                    $this->authenticationStrategy = self::AUTHENTICATE_ANY_TOKEN;
-                    break;
-                default:
-                    throw new Exception('Invalid setting "' . $authenticationStrategyName . '" for security.authentication.authenticationStrategy', 1291043022);
-            }
+            $this->authenticationStrategy = match ($authenticationStrategyName) {
+                'allTokens' => self::AUTHENTICATE_ALL_TOKENS,
+                'oneToken' => self::AUTHENTICATE_ONE_TOKEN,
+                'atLeastOneToken' => self::AUTHENTICATE_AT_LEAST_ONE_TOKEN,
+                'anyToken' => self::AUTHENTICATE_ANY_TOKEN,
+                default => throw new Exception('Invalid setting "' . $authenticationStrategyName . '" for security.authentication.authenticationStrategy', 1291043022),
+            };
         }
 
         if (isset($settings['security']['csrf']['csrfStrategy'])) {
             $csrfStrategyName = $settings['security']['csrf']['csrfStrategy'];
-            switch ($csrfStrategyName) {
-                case 'onePerRequest':
-                    $this->csrfProtectionStrategy = self::CSRF_ONE_PER_REQUEST;
-                    break;
-                case 'onePerSession':
-                    $this->csrfProtectionStrategy = self::CSRF_ONE_PER_SESSION;
-                    break;
-                case 'onePerUri':
-                    $this->csrfProtectionStrategy = self::CSRF_ONE_PER_URI;
-                    break;
-                default:
-                    throw new Exception('Invalid setting "' . $csrfStrategyName . '" for security.csrf.csrfStrategy', 1291043024);
-            }
+            $this->csrfProtectionStrategy = match ($csrfStrategyName) {
+                'onePerRequest' => self::CSRF_ONE_PER_REQUEST,
+                'onePerSession' => self::CSRF_ONE_PER_SESSION,
+                'onePerUri' => self::CSRF_ONE_PER_URI,
+                default => throw new Exception('Invalid setting "' . $csrfStrategyName . '" for security.csrf.csrfStrategy', 1291043024),
+            };
         }
     }
 
@@ -741,7 +725,7 @@ class Context
             sprintf(
                 'Session %s contains auth token %s for provider %s. Status: %s',
                 $session->getId(),
-                get_class($matchingSessionToken),
+                $matchingSessionToken::class,
                 $matchingSessionToken->getAuthenticationProviderName(),
                 $this->tokenStatusLabels[$matchingSessionToken->getAuthenticationStatus()]
             ),

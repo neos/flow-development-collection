@@ -265,7 +265,7 @@ class SimpleFileBackend extends IndependentAbstractBackend implements PhpCapable
                     $this->cacheFilesIterator = null;
                     return true;
                 }
-            } catch (\Exception $e) {
+            } catch (\Exception) {
             }
             usleep(random_int(10, 500));
         }
@@ -416,7 +416,7 @@ class SimpleFileBackend extends IndependentAbstractBackend implements PhpCapable
     {
         $this->cacheFilesIterator ??= new \DirectoryIterator($this->cacheDirectory);
         $this->cacheFilesIterator->rewind();
-        while (substr($this->cacheFilesIterator->getFilename(), 0, 1) === '.' && $this->cacheFilesIterator->valid()) {
+        while (str_starts_with($this->cacheFilesIterator->getFilename(), '.') && $this->cacheFilesIterator->valid()) {
             $this->cacheFilesIterator->next();
         }
     }
@@ -467,7 +467,7 @@ class SimpleFileBackend extends IndependentAbstractBackend implements PhpCapable
         if (!is_writable($cacheDirectory)) {
             try {
                 Files::createDirectoryRecursively($cacheDirectory);
-            } catch (FilesException $exception) {
+            } catch (FilesException) {
                 throw new Exception('The cache directory "' . $cacheDirectory . '" could not be created.', 1264426237);
             }
         }
@@ -515,7 +515,7 @@ class SimpleFileBackend extends IndependentAbstractBackend implements PhpCapable
                     flock($file, LOCK_UN);
                 }
                 fclose($file);
-            } catch (\Exception $e) {
+            } catch (\Exception) {
             }
 
             if ($data !== false) {
@@ -557,7 +557,7 @@ class SimpleFileBackend extends IndependentAbstractBackend implements PhpCapable
                     flock($file, LOCK_UN);
                 }
                 fclose($file);
-            } catch (\Exception $e) {
+            } catch (\Exception) {
             }
             if ($result !== false) {
                 clearstatcache(true, $cacheEntryPathAndFilename);

@@ -123,7 +123,7 @@ class ObjectManager implements ObjectManagerInterface
         }
 
         $this->objects = $objects;
-        foreach ([ObjectManagerInterface::class, get_class($this)] as $objectName) {
+        foreach ([ObjectManagerInterface::class, static::class] as $objectName) {
             $this->objects[$objectName][self::KEY_SCOPE] ??= ObjectConfiguration::SCOPE_SINGLETON;
             $this->objects[$objectName][self::KEY_INSTANCE] = $this;
         }
@@ -173,7 +173,7 @@ class ObjectManager implements ObjectManagerInterface
      */
     public function registerShutdownObject($object, $shutdownLifecycleMethodName): void
     {
-        if (str_starts_with(get_class($object), 'Neos\Flow\\')) {
+        if (str_starts_with($object::class, 'Neos\Flow\\')) {
             $this->internalShutdownObjects[$object] = $shutdownLifecycleMethodName;
         } else {
             $this->shutdownObjects[$object] = $shutdownLifecycleMethodName;
@@ -212,7 +212,7 @@ class ObjectManager implements ObjectManagerInterface
             }
 
             $instance = $this->buildObjectByFactory($objectName);
-            $this->registerInstance($objectName, get_class($instance), $instance);
+            $this->registerInstance($objectName, $instance::class, $instance);
             return $instance;
         }
 
@@ -446,7 +446,7 @@ class ObjectManager implements ObjectManagerInterface
             throw new Exception\WrongScopeException('Cannot set instance of object "' . $objectName . '" because it is of scope prototype. Only session and singleton instances can be set.', 1265370540);
         }
 
-        $this->registerInstance($objectName, get_class($instance), $instance);
+        $this->registerInstance($objectName, $instance::class, $instance);
     }
 
     /**

@@ -322,12 +322,12 @@ class Service
 
         try {
             $resolvedVersion = $dependencyFactory->getVersionAliasResolver()->resolveVersionAlias($version);
-        } catch (UnknownMigrationVersion $e) {
+        } catch (UnknownMigrationVersion) {
             return sprintf(
                 'Unknown version: %s',
                 OutputFormatter::escape($version)
             );
-        } catch (NoMigrationsToExecute | NoMigrationsFoundWithCriteria $e) {
+        } catch (NoMigrationsToExecute | NoMigrationsFoundWithCriteria) {
             $currentVersion = $dependencyFactory->getVersionAliasResolver()->resolveVersionAlias('current');
             return ($quiet === false ? $this->exitMessageForAlias($currentVersion, $version) : '');
         }
@@ -388,7 +388,7 @@ class Service
                 $versionAlias,
                 (string)$currentVersion
             );
-        } elseif (in_array($versionAlias, ['next', 'prev'], true) || strpos($versionAlias, 'current') === 0) {
+        } elseif (in_array($versionAlias, ['next', 'prev'], true) || str_starts_with($versionAlias, 'current')) {
             $message = sprintf(
                 'The version "%s" couldn\'t be reached, you are at version "%s"',
                 $versionAlias,
@@ -514,7 +514,7 @@ class Service
 
         try {
             $availableMigration = $dependencyFactory->getMigrationRepository()->getMigration($version);
-        } catch (MigrationClassNotFound $e) {
+        } catch (MigrationClassNotFound) {
             $availableMigration = null;
         }
 
@@ -634,7 +634,7 @@ class Service
         $diffGenerator = $dependencyFactory->getDiffGenerator();
         try {
             $path = $diffGenerator->generate($fqcn, $filterExpression);
-        } catch (NoChangesDetected $exception) {
+        } catch (NoChangesDetected) {
             return ['No changes detected', false];
         }
 

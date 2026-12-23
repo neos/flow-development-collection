@@ -249,7 +249,7 @@ class Session implements CookieEnabledInterface
             if (is_array($sessionObjects)) {
                 foreach ($sessionObjects as $object) {
                     if ($object instanceof ProxyInterface) {
-                        $objectName = $this->objectManager->getObjectNameByClassName(get_class($object));
+                        $objectName = $this->objectManager->getObjectNameByClassName($object::class);
                         if ($objectName && $this->objectManager->getScope($objectName) === ObjectConfiguration::SCOPE_SESSION) {
                             $this->objectManager->setInstance($objectName, $object);
                             $this->objectManager->get(Aspect\LazyLoadingAspect::class)->registerSessionInstance($objectName, $object);
@@ -513,7 +513,7 @@ class Session implements CookieEnabledInterface
     protected function forgetSessionInstances(): void
     {
         foreach ($this->objectManager->getSessionInstances() as $sessionInstance) {
-            $objectName = $this->objectManager->getObjectNameByClassName(get_class($sessionInstance));
+            $objectName = $this->objectManager->getObjectNameByClassName($sessionInstance::class);
             if ($objectName !== false) {
                 $this->objectManager->forgetInstance($objectName);
             }

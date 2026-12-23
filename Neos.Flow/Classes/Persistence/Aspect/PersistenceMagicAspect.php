@@ -112,7 +112,7 @@ class PersistenceMagicAspect
     public function generateValueHash(JoinPointInterface $joinPoint)
     {
         $proxy = $joinPoint->getProxy();
-        $proxyClassName = get_class($proxy);
+        $proxyClassName = $proxy::class;
         $hashSourceParts = [];
 
         $classSchema = $this->reflectionService->getClassSchema($proxyClassName);

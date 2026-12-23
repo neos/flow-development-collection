@@ -93,7 +93,7 @@ class MediaTypeConverter extends AbstractTypeConverter implements MediaTypeConve
             case 'xml':
                 try {
                     $xmlElement = new \SimpleXMLElement(urldecode($requestBody), LIBXML_NOERROR);
-                } catch (\Exception $exception) {
+                } catch (\Exception) {
                     return [];
                 }
                 $result = Arrays::convertObjectToArray($xmlElement);

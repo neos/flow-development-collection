@@ -22,7 +22,7 @@ use Neos\Flow\Annotations as Flow;
  * @see http://tools.ietf.org/html/rfc6265
  * @Flow\Proxy(false)
  */
-class Cookie
+class Cookie implements \Stringable
 {
     /**
      * A token as per RFC 2616, Section 2.2
@@ -181,7 +181,7 @@ class Cookie
         $expectedNameValuePair = $nameValueAndUnparsedAttributes[0];
         $unparsedAttributes = $nameValueAndUnparsedAttributes[1] ?? '';
 
-        if (strpos($expectedNameValuePair, '=') === false) {
+        if (!str_contains($expectedNameValuePair, '=')) {
             return null;
         }
         $cookieNameAndValue = explode('=', $expectedNameValuePair, 2);
@@ -208,7 +208,7 @@ class Cookie
                     case 'EXPIRES':
                         try {
                             $expiresAttribute = new \DateTime($attributeValue);
-                        } catch (\Exception $exception) {
+                        } catch (\Exception) {
                             // as of RFC 6265 Section 5.2.1, a non parsable Expires date should result into
                             // ignoring, but since the Cookie constructor relies on it, we'll
                             // assume a Session cookie with an expiry date of 0.
@@ -226,7 +226,7 @@ class Cookie
                         }
                         break;
                     case 'PATH':
-                        if ($attributeValue === '' || substr($attributeValue, 0, 1) !== '/') {
+                        if ($attributeValue === '' || !str_starts_with($attributeValue, '/')) {
                             $pathAttribute = '/';
                         } else {
                             $pathAttribute = $attributeValue;
@@ -417,7 +417,7 @@ class Cookie
      *
      * @return string
      */
-    public function __toString()
+    public function __toString(): string
     {
         if ($this->value === false) {
             $value = 0;

@@ -789,7 +789,7 @@ class FlowAnnotationDriver implements DoctrineMappingDriverInterface, PointcutFi
                             $mapping['type'] = $propertyMetaData['type'];
                             break;
                         default:
-                            if (strpos($propertyMetaData['type'], '\\') !== false) {
+                            if (str_contains($propertyMetaData['type'], '\\')) {
                                 if (class_exists($propertyMetaData['type']) && $this->reflectionService->isClassAnnotatedWith($propertyMetaData['type'], Flow\ValueObject::class)) {
                                     $valueObjectAnnotation = $this->reflectionService->getClassAnnotation($propertyMetaData['type'], Flow\ValueObject::class);
                                     if ($valueObjectAnnotation && $valueObjectAnnotation->embedded === true) {
@@ -1141,7 +1141,7 @@ class FlowAnnotationDriver implements DoctrineMappingDriverInterface, PointcutFi
         $this->classNames = array_filter(
             $this->classNames,
             fn ($className) => !interface_exists($className, false)
-                    && strpos($className, Compiler::ORIGINAL_CLASSNAME_SUFFIX) === false
+                    && !str_contains($className, Compiler::ORIGINAL_CLASSNAME_SUFFIX)
         );
 
         return $this->classNames;

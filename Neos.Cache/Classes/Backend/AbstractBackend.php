@@ -83,7 +83,7 @@ abstract class AbstractBackend implements BackendInterface
             }
 
             if ($throwExceptionIfPropertyNotSettable) {
-                throw new \InvalidArgumentException('Invalid cache backend option "' . $propertyName . '" for backend of type "' . get_class($this) . '"', 1231267498);
+                throw new \InvalidArgumentException('Invalid cache backend option "' . $propertyName . '" for backend of type "' . static::class . '"', 1231267498);
             }
         }
     }

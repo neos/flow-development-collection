@@ -1250,7 +1250,7 @@ class ReflectionService
         }
 
         foreach ($this->annotationReader->getClassAnnotations($class) as $annotation) {
-            $annotationClassName = get_class($annotation);
+            $annotationClassName = $annotation::class;
             $this->annotatedClasses[$annotationClassName][$className] = true;
             $this->classReflectionData[$className][self::DATA_CLASS_ANNOTATIONS][] = $annotation;
         }
@@ -1311,7 +1311,7 @@ class ReflectionService
 
         foreach ($this->annotationReader->getPropertyAnnotations($property) as $annotation) {
             /** @phpstan-ignore offsetAccess.nonOffsetAccessible  (the offset exists) */
-            $this->classReflectionData[$className][self::DATA_CLASS_PROPERTIES][$propertyName][self::DATA_PROPERTY_ANNOTATIONS][get_class($annotation)][] = $annotation;
+            $this->classReflectionData[$className][self::DATA_CLASS_PROPERTIES][$propertyName][self::DATA_PROPERTY_ANNOTATIONS][$annotation::class][] = $annotation;
         }
 
         foreach ($property->getAttributes() as $attribute) {
@@ -1407,7 +1407,7 @@ class ReflectionService
         $this->classReflectionData[$className][self::DATA_CLASS_METHODS][$methodName][self::DATA_METHOD_VISIBILITY] = $this->extractVisibility($method);
 
         foreach ($this->getMethodAnnotations($className, $methodName) as $methodAnnotation) {
-            $annotationClassName = get_class($methodAnnotation);
+            $annotationClassName = $methodAnnotation::class;
             $this->classesByMethodAnnotations[$annotationClassName][$className] ??= [];
             $this->classesByMethodAnnotations[$annotationClassName][$className][$methodName] = $methodName;
         }
@@ -1502,7 +1502,7 @@ class ReflectionService
         }
 
         // expand SomeElementType[]" to "array<\ElementTypeNamespace\SomeElementType>"
-        if (substr_compare($typeWithoutNull, '[]', -2, 2) === 0) {
+        if (str_ends_with($typeWithoutNull, '[]')) {
             $elementType = substr($typeWithoutNull, 0, -2);
             return 'array<' . $this->expandType($class, $elementType) . '>' . ($isNullable ? '|null' : '');
         }

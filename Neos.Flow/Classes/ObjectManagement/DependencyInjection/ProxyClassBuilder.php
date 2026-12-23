@@ -612,7 +612,7 @@ class ProxyClassBuilder
 
             try {
                 $typeInformation = TypeHandling::parseType($propertyType);
-            } catch (\Throwable $throwable) {
+            } catch (\Throwable) {
                 // we will skip on unparsable types
                 continue;
             }

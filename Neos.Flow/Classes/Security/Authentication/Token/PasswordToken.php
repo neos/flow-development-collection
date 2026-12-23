@@ -69,7 +69,7 @@ class PasswordToken extends AbstractToken implements PasswordTokenInterface
      *
      * @return string
      */
-    public function __toString()
+    public function __toString(): string
     {
         return 'Password token';
     }
