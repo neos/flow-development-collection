@@ -178,7 +178,7 @@ class ProxyClassBuilder
         foreach ($targetClassNameCandidates->getClassNames() as $targetClassName) {
             $isUnproxied = $this->objectConfigurationCache->has('unproxiedClass-' . str_replace('\\', '_', $targetClassName));
             $hasCacheEntry = $this->compiler->hasCacheEntryForClass($targetClassName) || $isUnproxied;
-            if ($rebuildEverything === true || $hasCacheEntry === false) {
+            if ($rebuildEverything || $hasCacheEntry === false) {
                 $proxyBuildResult = $this->buildProxyClass($targetClassName, $this->aspectContainers);
                 if ($proxyBuildResult === false && get_parent_class($targetClassName) !== false) {
                     // In case the proxy was not built because there was nothing advised,
@@ -186,7 +186,7 @@ class ProxyClassBuilder
                     $treatedSubClasses = $this->addBuildMethodsAndAdvicesCodeToClass($targetClassName, $treatedSubClasses);
                 }
                 $treatedSubClasses = $this->proxySubClassesOfClassToEnsureAdvices($targetClassName, $targetClassNameCandidates, $treatedSubClasses);
-                if ($proxyBuildResult !== false) {
+                if ($proxyBuildResult) {
                     if ($isUnproxied) {
                         $this->objectConfigurationCache->remove('unproxiedClass-' . str_replace('\\', '_', $targetClassName));
                     }

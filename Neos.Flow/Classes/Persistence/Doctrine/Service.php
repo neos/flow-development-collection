@@ -552,7 +552,7 @@ class Service
             $marked = true;
         }
 
-        if ($marked === true) {
+        if ($marked) {
             return;
         }
 

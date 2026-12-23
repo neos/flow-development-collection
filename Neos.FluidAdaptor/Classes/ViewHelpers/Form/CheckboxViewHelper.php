@@ -106,7 +106,7 @@ class CheckboxViewHelper extends AbstractFormFieldViewHelper
                         // assume an entity
                         $checked = $valueAttribute === $this->persistenceManager->getIdentifierByObject($value);
                     }
-                    if ($checked === true) {
+                    if ($checked) {
                         break;
                     }
                 }

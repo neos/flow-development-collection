@@ -99,7 +99,7 @@ class SchemaValidator
             }
         }
 
-        if (is_string($schema) === true) {
+        if (is_string($schema)) {
             $result->merge($this->validateType($value, ['type' => $schema], $types));
         } elseif ($this->isNumericallyIndexedArray($schema)) {
             $isValid = false;
@@ -374,7 +374,7 @@ class SchemaValidator
         if (isset($schema['items'])) {
             foreach ($value as $index => $itemValue) {
                 $itemResult = $this->validate($itemValue, $schema['items'], $types);
-                if ($itemResult->hasErrors()  === true) {
+                if ($itemResult->hasErrors()) {
                     $result->forProperty('__index_' . $index)->merge($itemResult);
                 }
             }
@@ -439,7 +439,7 @@ class SchemaValidator
             foreach (array_values($propertyKeysToHandle) as $propertyKey) {
                 foreach ($schema['patternProperties'] as $propertyPattern => $propertySchema) {
                     $keyResult = $this->validateStringType($propertyKey, ['pattern' => $propertyPattern], $types);
-                    if ($keyResult->hasErrors() === true) {
+                    if ($keyResult->hasErrors()) {
                         continue;
                     }
                     $subresult = $this->validate($value[$propertyKey], $propertySchema, $types);
@@ -455,7 +455,7 @@ class SchemaValidator
             foreach (array_values($propertyKeysToHandle) as $propertyKey) {
                 foreach ($schema['formatProperties'] as $propertyPattern => $propertySchema) {
                     $keyResult = $this->validateStringType($propertyKey, ['format' => $propertyPattern], $types);
-                    if ($keyResult->hasErrors() === true) {
+                    if ($keyResult->hasErrors()) {
                         continue;
                     }
                     $subresult = $this->validate($value[$propertyKey], $propertySchema, $types);

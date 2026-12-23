@@ -298,7 +298,7 @@ class SecurityCommandController extends CommandController
             }
         }
 
-        if ($allActionsAreProtected === true) {
+        if ($allActionsAreProtected) {
             $this->outputLine('All public controller actions are covered by your security policy. Good job!');
         }
     }

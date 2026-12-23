@@ -671,7 +671,7 @@ class Context
         $requestPatternsByType = [];
         foreach ($token->getRequestPatterns() as $requestPattern) {
             $patternType = TypeHandling::getTypeForValue($requestPattern);
-            if (isset($requestPatternsByType[$patternType]) && $requestPatternsByType[$patternType] === true) {
+            if (isset($requestPatternsByType[$patternType]) && $requestPatternsByType[$patternType]) {
                 continue;
             }
             if (!$this->request) {

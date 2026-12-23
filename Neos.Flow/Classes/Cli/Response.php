@@ -189,7 +189,7 @@ class Response
         }
 
         $content = $this->getContent();
-        if ($this->hasColorSupport() === true) {
+        if ($this->hasColorSupport()) {
             $content =  preg_replace('|\<b>(((?!\</b>).)*)\</b>|', "\x1B[" . self::STYLE_BRIGHT . "m\$1\x1B[0m", $content) ?: '';
             $content =  preg_replace('|\<i>(((?!\</i>).)*)\</i>|', "\x1B[" . self::STYLE_ITALIC . "m\$1\x1B[0m", $content) ?: '';
             $content =  preg_replace('|\<u>(((?!\</u>).)*)\</u>|', "\x1B[" . self::STYLE_UNDERLINED . "m\$1\x1B[0m", $content) ?: '';

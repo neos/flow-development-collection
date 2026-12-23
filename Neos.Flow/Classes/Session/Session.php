@@ -213,7 +213,7 @@ class Session implements CookieEnabledInterface
      */
     public function canBeResumed(): bool
     {
-        if ($this->sessionCookie === null || $this->started === true) {
+        if ($this->sessionCookie === null || $this->started) {
             return false;
         }
         $sessionIdentifier = $this->sessionCookie->getValue();
@@ -278,7 +278,7 @@ class Session implements CookieEnabledInterface
      */
     public function getId(): string
     {
-        if ($this->started !== true || !$this->sessionMetaData) {
+        if (!$this->started || !$this->sessionMetaData) {
             throw new Exception\SessionNotStartedException('Tried to retrieve the session identifier, but the session has not been started yet.)', 1351171517);
         }
         return $this->sessionMetaData->sessionIdentifier->value;
@@ -295,13 +295,13 @@ class Session implements CookieEnabledInterface
      */
     public function renewId(): string
     {
-        if ($this->started !== true) {
+        if (!$this->started) {
             throw new Exception\SessionNotStartedException('Tried to renew the session identifier, but the session has not been started yet.', 1351182429);
         }
         if (!$this->sessionMetaData) {
             throw new \Exception('Missing session metadata');
         }
-        if ($this->remote === true) {
+        if ($this->remote) {
             throw new Exception\OperationNotSupportedException(sprintf('Tried to renew the session identifier on a remote session (%s).', $this->sessionMetaData->sessionIdentifier->value), 1354034230);
         }
         if (!$this->sessionCookie) {
@@ -331,7 +331,7 @@ class Session implements CookieEnabledInterface
      */
     public function getData(string $key): mixed
     {
-        if ($this->started !== true || !$this->sessionMetaData) {
+        if (!$this->started || !$this->sessionMetaData) {
             throw new Exception\SessionNotStartedException('Tried to get session data, but the session has not been started yet.', 1351162255);
         }
         return $this->sessionKeyValueStore->retrieve($this->sessionMetaData->storageIdentifier, $key);
@@ -346,7 +346,7 @@ class Session implements CookieEnabledInterface
      */
     public function hasKey(string $key): bool
     {
-        if ($this->started !== true || !$this->sessionMetaData) {
+        if (!$this->started || !$this->sessionMetaData) {
             throw new Exception\SessionNotStartedException('Tried to check a session data entry, but the session has not been started yet.', 1352488661);
         }
         return $this->sessionKeyValueStore->has($this->sessionMetaData->storageIdentifier, $key);
@@ -366,7 +366,7 @@ class Session implements CookieEnabledInterface
      */
     public function putData(string $key, mixed $data): void
     {
-        if ($this->started !== true || !$this->sessionMetaData) {
+        if (!$this->started || !$this->sessionMetaData) {
             throw new Exception\SessionNotStartedException('Tried to create a session data entry, but the session has not been started yet.', 1351162259);
         }
         if (is_resource($data)) {
@@ -388,7 +388,7 @@ class Session implements CookieEnabledInterface
      */
     public function getLastActivityTimestamp(): int
     {
-        if ($this->started !== true || !$this->sessionMetaData) {
+        if (!$this->started || !$this->sessionMetaData) {
             throw new Exception\SessionNotStartedException('Tried to retrieve the last activity timestamp of a session which has not been started yet.', 1354290378);
         }
         return $this->sessionMetaData->lastActivityTimestamp;
@@ -408,7 +408,7 @@ class Session implements CookieEnabledInterface
      */
     public function addTag(string $tag): void
     {
-        if ($this->started !== true) {
+        if (!$this->started) {
             throw new Exception\SessionNotStartedException('Tried to tag a session which has not been started yet.', 1355143533);
         }
         if (!$this->sessionMetaDataStore->isValidSessionTag($tag)) {
@@ -427,7 +427,7 @@ class Session implements CookieEnabledInterface
      */
     public function removeTag(string $tag): void
     {
-        if ($this->started !== true) {
+        if (!$this->started) {
             throw new Exception\SessionNotStartedException('Tried to tag a session which has not been started yet.', 1355150140);
         }
         $this->sessionMetaData = $this->sessionMetaData?->withRemovedTag($tag);
@@ -443,7 +443,7 @@ class Session implements CookieEnabledInterface
      */
     public function getTags(): array
     {
-        if ($this->started !== true) {
+        if (!$this->started) {
             throw new Exception\SessionNotStartedException('Tried to retrieve tags from a session which has not been started yet.', 1355141501);
         }
         return $this->sessionMetaData?->tags ?: [];
@@ -456,13 +456,13 @@ class Session implements CookieEnabledInterface
      */
     public function touch(): void
     {
-        if ($this->started !== true) {
+        if (!$this->started) {
             throw new Exception\SessionNotStartedException('Tried to touch a session, but the session has not been started yet.', 1354284318);
         }
 
         // Only makes sense for remote sessions because the currently active session
         // will be updated on shutdown anyway:
-        if ($this->remote === true && $this->sessionMetaData) {
+        if ($this->remote && $this->sessionMetaData) {
             $this->sessionMetaData = $this->sessionMetaData->withLastActivityTimestamp($this->now);
             $this->writeSessionMetaDataCacheEntry();
         }
@@ -490,11 +490,11 @@ class Session implements CookieEnabledInterface
      */
     public function destroy(?string $reason = null): void
     {
-        if ($this->started !== true) {
+        if (!$this->started) {
             throw new Exception\SessionNotStartedException('Tried to destroy a session which has not been started yet.', 1351162668);
         }
 
-        if ($this->remote !== true) {
+        if (!$this->remote) {
             $this->sessionCookie?->expire();
             $this->forgetSessionInstances();
         }
@@ -532,7 +532,7 @@ class Session implements CookieEnabledInterface
      */
     public function shutdownObject(): void
     {
-        if ($this->started === true && $this->remote === false) {
+        if ($this->started && $this->remote === false) {
             if ($this->sessionMetaData && $this->sessionMetaDataStore->has($this->sessionMetaData->sessionIdentifier)) {
                 $this->sessionKeyValueStore->store(
                     $this->sessionMetaData->storageIdentifier,

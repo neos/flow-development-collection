@@ -183,7 +183,7 @@ class ClassNameIndex
             }
         }
 
-        if ($found === true) {
+        if ($found) {
             $startIndex = $currentPosition;
             while ($startIndex >= 0 && str_starts_with($pointcuts[$startIndex], $prefixFilter)) {
                 $startIndex--;

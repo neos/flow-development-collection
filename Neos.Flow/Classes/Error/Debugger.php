@@ -232,7 +232,7 @@ class Debugger
             }
         }
 
-        if ($renderProperties === true && !$plaintext) {
+        if ($renderProperties && !$plaintext) {
             if ($scope === '') {
                 $scope = 'prototype';
             }
@@ -272,7 +272,7 @@ class Debugger
             }
         }
 
-        if ($renderProperties === true) {
+        if ($renderProperties) {
             if ($object instanceof \SplObjectStorage) {
                 $dump .= ' (' . (count($object) ?: 'empty') . ')';
                 foreach ($object as $value) {
@@ -372,7 +372,7 @@ class Debugger
                 } elseif (is_numeric($argument)) {
                     $arguments .= (string)$argument;
                 } elseif (is_bool($argument)) {
-                    $arguments .= ($argument === true ? 'true' : 'false');
+                    $arguments .= ($argument ? 'true' : 'false');
                 } elseif (is_array($argument)) {
                     $arguments .= sprintf(
                         '<em title="%s">array|%d|</em>',
@@ -443,7 +443,7 @@ class Debugger
                 } elseif (is_numeric($argument)) {
                     $arguments .= (string)$argument;
                 } elseif (is_bool($argument)) {
-                    $arguments .= ($argument === true ? 'true' : 'false');
+                    $arguments .= ($argument ? 'true' : 'false');
                 } elseif (is_array($argument)) {
                     $arguments .= 'array|' . count($argument) . '|';
                 } else {
@@ -711,7 +711,7 @@ function var_dump($variable, ?string $title = null, bool $return = false, ?bool 
 		';
     }
 
-    if ($return === true) {
+    if ($return) {
         return $output;
     }
     echo $output;

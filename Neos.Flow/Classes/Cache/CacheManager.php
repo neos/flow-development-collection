@@ -180,7 +180,7 @@ class CacheManager
             throw new DuplicateIdentifierException('A cache with identifier "' . $identifier . '" has already been registered.', 1203698223);
         }
         $this->caches[$identifier] = $cache;
-        if ($persistent === true) {
+        if ($persistent) {
             $this->persistentCaches[$identifier] = $cache;
         }
     }
@@ -402,12 +402,12 @@ class CacheManager
             $this->logger->info('Aspect classes have been modified, flushing the whole proxy classes cache.', LogEnvironment::fromMethodName(__METHOD__));
             $objectClassesCache->flush();
         }
-        if ($flushDoctrineProxyCache === true) {
+        if ($flushDoctrineProxyCache) {
             $this->logger->info('Domain model changes have been detected, triggering Doctrine 2 proxy rebuilding.', LogEnvironment::fromMethodName(__METHOD__));
             $this->getCache('Flow_Persistence_Doctrine')->flush();
             $objectConfigurationCache->remove('doctrineProxyCodeUpToDate');
         }
-        if ($flushPolicyCache === true) {
+        if ($flushPolicyCache) {
             $this->logger->info('Controller changes have been detected, trigger AOP rebuild.', LogEnvironment::fromMethodName(__METHOD__));
             $this->getCache('Flow_Security_Authorization_Privilege_Method')->flush();
             $objectConfigurationCache->remove('allAspectClassesUpToDate');

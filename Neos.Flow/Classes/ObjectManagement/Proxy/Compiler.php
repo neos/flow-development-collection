@@ -99,7 +99,7 @@ class Compiler
         }
 
         $classReflection = new \ReflectionClass($fullClassName);
-        if ($classReflection->isInternal() === true) {
+        if ($classReflection->isInternal()) {
             return false;
         }
 

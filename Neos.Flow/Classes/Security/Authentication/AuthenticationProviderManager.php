@@ -211,7 +211,7 @@ class AuthenticationProviderManager implements AuthenticationManagerInterface
      */
     public function logout(): void
     {
-        if ($this->isAuthenticated() !== true) {
+        if (!$this->isAuthenticated()) {
             return;
         }
         $this->isAuthenticated = null;

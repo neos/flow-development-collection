@@ -97,7 +97,7 @@ class FileBackend extends SimpleFileBackend implements PhpCapableBackendInterfac
         } else {
             $data = serialize($this->cacheEntryIdentifiers);
         }
-        if ($this->writeCacheFile($cachePathAndFileName, $data) !== false) {
+        if ($this->writeCacheFile($cachePathAndFileName, $data)) {
             $this->frozen = true;
         }
     }
@@ -172,7 +172,7 @@ class FileBackend extends SimpleFileBackend implements PhpCapableBackendInterfac
         $expiryTime = ($lifetime === 0) ? 0 : (time() + $lifetime);
         $entry = new FileBackendEntryDto($data, $tags, $expiryTime);
         $result = $this->writeCacheFile($cacheEntryPathAndFilename, (string)$entry);
-        if ($result !== false) {
+        if ($result) {
             if ($this->cacheEntryFileExtension === '.php') {
                 OpcodeCacheHelper::clearAllActive($cacheEntryPathAndFilename);
             }

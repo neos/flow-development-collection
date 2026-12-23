@@ -121,11 +121,11 @@ abstract class TypeHandling
             return true;
         }
 
-        if (class_exists($type) === true || interface_exists($type) === true) {
+        if (class_exists($type) || interface_exists($type)) {
             foreach (self::$collectionTypes as $collectionType) {
                 if (class_exists($collectionType) || interface_exists($collectionType)) {
                     /** @var class-string<\Traversable<mixed>> $collectionType */
-                    if (is_subclass_of($type, $collectionType) === true) {
+                    if (is_subclass_of($type, $collectionType)) {
                         return true;
                     }
                 }

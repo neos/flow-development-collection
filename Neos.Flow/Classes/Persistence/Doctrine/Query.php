@@ -493,7 +493,7 @@ class Query implements QueryInterface
             return $this->queryBuilder->expr()->isNull($aliasedPropertyName);
         }
 
-        if ($caseSensitive === true) {
+        if ($caseSensitive) {
             return $this->queryBuilder->expr()->eq($aliasedPropertyName, $this->getParamNeedle($operand));
         }
 
@@ -514,7 +514,7 @@ class Query implements QueryInterface
     public function like(string $propertyName, string $operand, bool $caseSensitive = true)
     {
         $aliasedPropertyName = $this->getPropertyNameWithAlias($propertyName);
-        if ($caseSensitive === true) {
+        if ($caseSensitive) {
             return $this->queryBuilder->expr()->like($aliasedPropertyName, $this->getParamNeedle($operand));
         }
 

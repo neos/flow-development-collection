@@ -243,11 +243,11 @@ class PointcutFilterComposite implements PointcutFilterInterface
                 }
 
                 $currentSubConditionsCode = $this->buildRuntimeEvaluationsConditionCode($subOperator, $subCondition, $useGlobalObjects);
-                if ($negateCurrentSubCondition === true) {
+                if ($negateCurrentSubCondition) {
                     $currentSubConditionsCode = '(!' . $currentSubConditionsCode . ')';
                 }
 
-                $subConditionsCode .= ($isFirst === true ? '(' : ' ' . $subOperator . ' ') . $currentSubConditionsCode;
+                $subConditionsCode .= ($isFirst ? '(' : ' ' . $subOperator . ' ') . $currentSubConditionsCode;
                 $isFirst = false;
             }
             $subConditionsCode .= ')';
@@ -272,7 +272,7 @@ class PointcutFilterComposite implements PointcutFilterInterface
         if (count($conditionsCode) > 1) {
             $resultCode = '(' . $resultCode . ')';
         }
-        if ($negateCondition === true) {
+        if ($negateCondition) {
             $resultCode = '(!' . $resultCode . ')';
         }
 
@@ -306,13 +306,13 @@ class PointcutFilterComposite implements PointcutFilterInterface
                 $rightValue = $this->buildArgumentEvaluationAccessCode($argumentConstraint['value'][$i], $useGlobalObjects);
 
                 if ($argumentConstraint['operator'][$i] === 'in') {
-                    $argumentConstraintsConditionsCode .= ($isFirst === true ? '(' : ' && ') . '(' . $rightValue . ' instanceof \SplObjectStorage || ' . $rightValue . ' instanceof \Doctrine\Common\Collections\Collection ? ' . $leftValue . ' !== NULL && ' . $rightValue . '->contains(' . $leftValue . ') : in_array(' . $leftValue . ', ' . $rightValue . '))';
+                    $argumentConstraintsConditionsCode .= ($isFirst ? '(' : ' && ') . '(' . $rightValue . ' instanceof \SplObjectStorage || ' . $rightValue . ' instanceof \Doctrine\Common\Collections\Collection ? ' . $leftValue . ' !== NULL && ' . $rightValue . '->contains(' . $leftValue . ') : in_array(' . $leftValue . ', ' . $rightValue . '))';
                 } elseif ($argumentConstraint['operator'][$i] === 'contains') {
-                    $argumentConstraintsConditionsCode .= ($isFirst === true ? '(' : ' && ') . '(' . $leftValue . ' instanceof \SplObjectStorage || ' . $leftValue . ' instanceof \Doctrine\Common\Collections\Collection ? ' . $rightValue . ' !== NULL && ' . $leftValue . '->contains(' . $rightValue . ') : in_array(' . $rightValue . ', ' . $leftValue . '))';
+                    $argumentConstraintsConditionsCode .= ($isFirst ? '(' : ' && ') . '(' . $leftValue . ' instanceof \SplObjectStorage || ' . $leftValue . ' instanceof \Doctrine\Common\Collections\Collection ? ' . $rightValue . ' !== NULL && ' . $leftValue . '->contains(' . $rightValue . ') : in_array(' . $rightValue . ', ' . $leftValue . '))';
                 } elseif ($argumentConstraint['operator'][$i] === 'matches') {
-                    $argumentConstraintsConditionsCode .= ($isFirst === true ? '(' : ' && ') . '(!empty(array_intersect(' . $leftValue . ', ' . $rightValue . ')))';
+                    $argumentConstraintsConditionsCode .= ($isFirst ? '(' : ' && ') . '(!empty(array_intersect(' . $leftValue . ', ' . $rightValue . ')))';
                 } else {
-                    $argumentConstraintsConditionsCode .= ($isFirst === true ? '(' : ' && ') . $leftValue . ' ' . $argumentConstraint['operator'][$i] . ' ' . $rightValue;
+                    $argumentConstraintsConditionsCode .= ($isFirst ? '(' : ' && ') . $leftValue . ' ' . $argumentConstraint['operator'][$i] . ' ' . $rightValue;
                 }
 
                 $isFirst = false;
@@ -343,13 +343,13 @@ class PointcutFilterComposite implements PointcutFilterInterface
             $rightValue = $this->buildArgumentEvaluationAccessCode($constraint['rightValue'], $useGlobalObjects);
 
             if ($constraint['operator'] === 'in') {
-                $evaluateConditionsCode .= ($isFirst === true ? '(' : ' && ') . '(' . $rightValue . ' instanceof \SplObjectStorage || ' . $rightValue . ' instanceof \Doctrine\Common\Collections\Collection ? ' . $leftValue . ' !== NULL && ' . $rightValue . '->contains(' . $leftValue . ') : in_array(' . $leftValue . ', ' . $rightValue . '))';
+                $evaluateConditionsCode .= ($isFirst ? '(' : ' && ') . '(' . $rightValue . ' instanceof \SplObjectStorage || ' . $rightValue . ' instanceof \Doctrine\Common\Collections\Collection ? ' . $leftValue . ' !== NULL && ' . $rightValue . '->contains(' . $leftValue . ') : in_array(' . $leftValue . ', ' . $rightValue . '))';
             } elseif ($constraint['operator'] === 'contains') {
-                $evaluateConditionsCode .= ($isFirst === true ? '(' : ' && ') . '(' . $leftValue . ' instanceof \SplObjectStorage || ' . $leftValue . ' instanceof \Doctrine\Common\Collections\Collection ? ' . $rightValue . ' !== NULL && ' . $leftValue . '->contains(' . $rightValue . ') : in_array(' . $rightValue . ', ' . $leftValue . '))';
+                $evaluateConditionsCode .= ($isFirst ? '(' : ' && ') . '(' . $leftValue . ' instanceof \SplObjectStorage || ' . $leftValue . ' instanceof \Doctrine\Common\Collections\Collection ? ' . $rightValue . ' !== NULL && ' . $leftValue . '->contains(' . $rightValue . ') : in_array(' . $rightValue . ', ' . $leftValue . '))';
             } elseif ($constraint['operator'] === 'matches') {
-                $evaluateConditionsCode .= ($isFirst === true ? '(' : ' && ') . '(!empty(array_intersect(' . $leftValue . ', ' . $rightValue . ')))';
+                $evaluateConditionsCode .= ($isFirst ? '(' : ' && ') . '(!empty(array_intersect(' . $leftValue . ', ' . $rightValue . ')))';
             } else {
-                $evaluateConditionsCode .= ($isFirst === true ? '(' : ' && ') . $leftValue . ' ' . $constraint['operator'] . ' ' . $rightValue;
+                $evaluateConditionsCode .= ($isFirst ? '(' : ' && ') . $leftValue . ' ' . $constraint['operator'] . ' ' . $rightValue;
             }
 
             $isFirst = false;

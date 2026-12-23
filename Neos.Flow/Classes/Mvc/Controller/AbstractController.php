@@ -286,7 +286,7 @@ abstract class AbstractController implements ControllerInterface
      */
     protected function redirect(string $actionName, ?string $controllerName = null, ?string $packageKey = null, array $arguments = [], int $delay = 0, int $statusCode = 303, ?string $format = null): never
     {
-        if ($packageKey !== null && str_contains($packageKey, '\\') !== false) {
+        if ($packageKey !== null && str_contains($packageKey, '\\')) {
             [$packageKey, $subpackageKey] = explode('\\', $packageKey, 2);
         } else {
             $subpackageKey = null;

@@ -149,7 +149,7 @@ class MemcachedBackend extends IndependentAbstractBackend implements TaggableBac
             $this->memcache->setOption(\Memcached::OPT_COMPRESSION, $useCompression);
             return;
         }
-        if ($useCompression === true) {
+        if ($useCompression) {
             $this->flags ^= MEMCACHE_COMPRESSED;
         } else {
             $this->flags &= ~MEMCACHE_COMPRESSED;

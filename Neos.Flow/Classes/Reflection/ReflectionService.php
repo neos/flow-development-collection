@@ -1609,7 +1609,7 @@ class ReflectionService
         if (
             class_exists($possibleRepositoryClassName)
             && is_subclass_of($possibleRepositoryClassName, RepositoryInterface::class)
-            && $this->isClassReflected($possibleRepositoryClassName) === true
+            && $this->isClassReflected($possibleRepositoryClassName)
         ) {
             $classSchema->setRepositoryClassName($possibleRepositoryClassName);
         }
@@ -1647,7 +1647,7 @@ class ReflectionService
             $skipArtificialIdentity = $this->evaluateClassPropertyAnnotationsForSchema($classSchema, $propertyName) ? true : $skipArtificialIdentity;
         }
 
-        if ($skipArtificialIdentity !== true) {
+        if (!$skipArtificialIdentity) {
             $classSchema->addProperty('Persistence_Object_Identifier', 'string');
         }
     }

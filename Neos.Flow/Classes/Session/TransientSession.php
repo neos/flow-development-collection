@@ -91,7 +91,7 @@ class TransientSession implements SessionInterface
      */
     public function getId(): string
     {
-        if ($this->started !== true) {
+        if (!$this->started) {
             throw new Exception\SessionNotStartedException('The session has not been started yet.', 1218034659);
         }
         return $this->sessionId;
@@ -106,7 +106,7 @@ class TransientSession implements SessionInterface
      */
     public function getData(string $key): mixed
     {
-        if ($this->started !== true) {
+        if (!$this->started) {
             throw new Exception\SessionNotStartedException('The session has not been started yet.', 1218034660);
         }
         return $this->data[$key] ?? null;
@@ -127,7 +127,7 @@ class TransientSession implements SessionInterface
      */
     public function putData(string $key, mixed $data): void
     {
-        if ($this->started !== true) {
+        if (!$this->started) {
             throw new Exception\SessionNotStartedException('The session has not been started yet.', 1218034661);
         }
         $this->data[$key] = $data;
@@ -140,7 +140,7 @@ class TransientSession implements SessionInterface
      */
     public function close(): void
     {
-        if ($this->started !== true) {
+        if (!$this->started) {
             throw new Exception\SessionNotStartedException('The session has not been started yet.', 1218034662);
         }
         $this->started = false;
@@ -155,7 +155,7 @@ class TransientSession implements SessionInterface
      */
     public function destroy(?string $reason = null): void
     {
-        if ($this->started !== true) {
+        if (!$this->started) {
             throw new Exception\SessionNotStartedException('The session has not been started yet.', 1218034663);
         }
         $this->data = [];
@@ -199,7 +199,7 @@ class TransientSession implements SessionInterface
      */
     public function addTag(string $tag): void
     {
-        if ($this->started !== true) {
+        if (!$this->started) {
             throw new Exception\SessionNotStartedException('The session has not been started yet.', 1422551048);
         }
         $this->tags[$tag] = true;
@@ -215,7 +215,7 @@ class TransientSession implements SessionInterface
      */
     public function removeTag(string $tag): void
     {
-        if ($this->started !== true) {
+        if (!$this->started) {
             throw new Exception\SessionNotStartedException('The session has not been started yet.', 1422551049);
         }
         if (isset($this->tags[$tag])) {
@@ -232,7 +232,7 @@ class TransientSession implements SessionInterface
      */
     public function getTags(): array
     {
-        if ($this->started !== true) {
+        if (!$this->started) {
             throw new Exception\SessionNotStartedException('The session has not been started yet.', 1422551050);
         }
         return array_keys($this->tags);

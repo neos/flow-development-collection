@@ -115,7 +115,7 @@ class LockManager
      */
     public function exitIfSiteLocked()
     {
-        if ($this->isSiteLocked() === true) {
+        if ($this->isSiteLocked()) {
             $this->doExit();
         }
     }

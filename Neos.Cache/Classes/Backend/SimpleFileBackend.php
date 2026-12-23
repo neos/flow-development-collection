@@ -159,7 +159,7 @@ class SimpleFileBackend extends IndependentAbstractBackend implements PhpCapable
         $cacheEntryPathAndFilename = $this->cacheDirectory . $entryIdentifier . $this->cacheEntryFileExtension;
         $result = $this->writeCacheFile($cacheEntryPathAndFilename, $data);
 
-        if ($result !== false) {
+        if ($result) {
             if ($this->cacheEntryFileExtension === '.php') {
                 OpcodeCacheHelper::clearAllActive($cacheEntryPathAndFilename);
             }
@@ -229,7 +229,7 @@ class SimpleFileBackend extends IndependentAbstractBackend implements PhpCapable
         }
 
         $result = false;
-        if (flock($file, LOCK_EX) !== false) {
+        if (flock($file, LOCK_EX)) {
             $result = unlink($fileName);
             flock($file, LOCK_UN);
         }
@@ -260,7 +260,7 @@ class SimpleFileBackend extends IndependentAbstractBackend implements PhpCapable
             try {
                 $result = $this->tryRemoveWithLock($cacheEntryPathAndFilename);
 
-                if ($result === true) {
+                if ($result) {
                     clearstatcache(true, $cacheEntryPathAndFilename);
                     $this->cacheFilesIterator = null;
                     return true;
@@ -506,7 +506,7 @@ class SimpleFileBackend extends IndependentAbstractBackend implements PhpCapable
                 if ($file === false) {
                     continue;
                 }
-                if (flock($file, LOCK_SH) !== false) {
+                if (flock($file, LOCK_SH)) {
                     $data = '';
                     $data = $maxlen > 0
                         ? file_get_contents($cacheEntryPathAndFilename, false, null, $offset, $maxlen)
@@ -550,7 +550,7 @@ class SimpleFileBackend extends IndependentAbstractBackend implements PhpCapable
                 if ($file === false) {
                     continue;
                 }
-                if (flock($file, LOCK_EX) !== false) {
+                if (flock($file, LOCK_EX)) {
                     // We need to truncate the file in case it was already present
                     ftruncate($file, 0);
                     $result = !(fwrite($file, $data) === false);
@@ -559,7 +559,7 @@ class SimpleFileBackend extends IndependentAbstractBackend implements PhpCapable
                 fclose($file);
             } catch (\Exception) {
             }
-            if ($result !== false) {
+            if ($result) {
                 clearstatcache(true, $cacheEntryPathAndFilename);
                 return $result;
             }

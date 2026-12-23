@@ -141,7 +141,7 @@ class PrivilegeManager implements PrivilegeManagerInterface
         }
 
         $privilegeFound = $privileges !== [];
-        if ($result->getDenies() === 0 && $result->getGrants() === 0 && $privilegeFound === true && $this->allowAccessIfAllAbstain === true) {
+        if ($result->getDenies() === 0 && $result->getGrants() === 0 && $privilegeFound && $this->allowAccessIfAllAbstain === true) {
             return true;
         }
 

@@ -538,7 +538,7 @@ class Route
                 $routeMatches = $matchResult === true;
                 $routePartValue = $routeMatches ? $routePart->getValue() : null;
             }
-            if ($routeMatches !== true) {
+            if (!$routeMatches) {
                 if ($routePart->isOptional() && $optionalPartCount === 1) {
                     if ($routePart->getDefaultValue() === null) {
                         return false;

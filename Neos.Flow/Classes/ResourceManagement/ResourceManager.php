@@ -648,7 +648,7 @@ class ResourceManager
 
         $this->throwIfFileExtensionIsBlocked($pathInfo['basename']);
 
-        if ($openBasedirEnabled === true) {
+        if ($openBasedirEnabled) {
             // Move uploaded file to a readable folder before trying to read sha1 value of file
             $newTemporaryTargetPathAndFilename = $this->environment->getPathToTemporaryDirectory() . 'ResourceUpload.' . Algorithms::generateRandomString(13) . '.tmp';
             if (move_uploaded_file($temporaryTargetPathAndFilename, $newTemporaryTargetPathAndFilename) === false) {

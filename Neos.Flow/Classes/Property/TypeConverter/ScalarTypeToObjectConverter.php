@@ -62,11 +62,9 @@ class ScalarTypeToObjectConverter extends AbstractTypeConverter
         if (!class_exists($targetType)) {
             return false;
         }
-        if ((
-            $this->reflectionService->isClassAnnotatedWith($targetType, Flow\Entity::class) ||
-            $this->reflectionService->isClassAnnotatedWith($targetType, Flow\ValueObject::class) ||
-            $this->reflectionService->isClassAnnotatedWith($targetType, Entity::class)
-        ) === true) {
+        if ($this->reflectionService->isClassAnnotatedWith($targetType, Flow\Entity::class) ||
+        $this->reflectionService->isClassAnnotatedWith($targetType, Flow\ValueObject::class) ||
+        $this->reflectionService->isClassAnnotatedWith($targetType, Entity::class)) {
             return false;
         }
 

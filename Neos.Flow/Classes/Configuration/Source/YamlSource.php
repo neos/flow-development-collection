@@ -53,7 +53,7 @@ class YamlSource
      */
     public function has(string $pathAndFilename, bool $allowSplitSource = false): bool
     {
-        if ($allowSplitSource === true) {
+        if ($allowSplitSource) {
             $pathsAndFileNames = glob($pathAndFilename . '.*.yaml');
             if ($pathsAndFileNames !== false) {
                 foreach ($pathsAndFileNames as $pathAndFilename) {
@@ -85,7 +85,7 @@ class YamlSource
     {
         $this->detectFilesWithWrongExtension($pathAndFilename, $allowSplitSource);
         $pathsAndFileNames = [$pathAndFilename . '.yaml'];
-        if ($allowSplitSource === true) {
+        if ($allowSplitSource) {
             $splitSourcePathsAndFileNames = glob($pathAndFilename . '.*.yaml') ?: [];
             $splitSourcePathsAndFileNames = array_merge($splitSourcePathsAndFileNames, glob($pathAndFilename . '.*.yml') ?: []);
             if ($splitSourcePathsAndFileNames != []) {

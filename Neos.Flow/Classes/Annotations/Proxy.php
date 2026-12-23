@@ -89,7 +89,7 @@ final class Proxy
 
     public function __construct(bool $enabled = true, bool $forceSerializationCode = false)
     {
-        if ($enabled === false && $forceSerializationCode === true) {
+        if ($enabled === false && $forceSerializationCode) {
             throw new ProxyCompilerException('Cannot disable a Proxy but forceSerializationCode at the same time.', 1756813222);
         }
 

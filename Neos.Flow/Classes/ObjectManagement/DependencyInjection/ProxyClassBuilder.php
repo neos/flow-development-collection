@@ -89,7 +89,7 @@ class ProxyClassBuilder
             /** @var class-string $className */
             $className = $objectConfiguration->getClassName();
             if ($objectName !== $className
-                || $this->compiler->hasCacheEntryForClass($className) === true
+                || $this->compiler->hasCacheEntryForClass($className)
                 || $this->reflectionService->isClassAbstract($className)
             ) {
                 continue;

@@ -72,7 +72,7 @@ class StaticResourceHelper implements ProtectedContextAwareInterface
     protected function getLocalizedResourcePath(string $packageKey, string $pathAndFilename, bool $localize = false): string
     {
         $resourcePath = sprintf('resource://%s/%s', $packageKey, $pathAndFilename);
-        if ($localize === true) {
+        if ($localize) {
             $localizedResourcePathData = $this->i18nService->getLocalizedFilename($resourcePath);
             $resourcePath = $localizedResourcePathData[0];
         }

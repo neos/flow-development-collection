@@ -91,7 +91,7 @@ class PersistenceManager extends AbstractPersistenceManager
      */
     public function persistAll(bool $onlyAllowedObjects = false): void
     {
-        if ($onlyAllowedObjects === true) {
+        if ($onlyAllowedObjects) {
             $this->persistAllowedObjects();
             return;
         }
@@ -211,7 +211,7 @@ class PersistenceManager extends AbstractPersistenceManager
             /** @phpstan-ignore return.type */
             return $this->newObjects[$identifier];
         }
-        if ($useLazyLoading === true) {
+        if ($useLazyLoading) {
             return $this->entityManager->getReference($objectType, $identifier);
         }
 

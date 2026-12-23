@@ -155,7 +155,7 @@ abstract class Files
         }
 
         if (self::is_link($path)) {
-            if (self::unlink($path) !== true) {
+            if (!self::unlink($path)) {
                 throw new FilesException('Could not unlink symbolic link "' . $path . '".', 1323697654);
             }
         } else {
@@ -165,7 +165,7 @@ abstract class Files
                     continue;
                 }
                 if (!$fileInfo->isDir()) {
-                    if (self::unlink($fileInfo->getPathname()) !== true) {
+                    if (!self::unlink($fileInfo->getPathname())) {
                         throw new FilesException('Could not unlink file "' . $fileInfo->getPathname() . '".', 1169047619);
                     }
                 } elseif (!$directoryIterator->isDot()) {
@@ -233,13 +233,13 @@ abstract class Files
     public static function removeDirectoryRecursively(string $path)
     {
         if (self::is_link($path)) {
-            if (self::unlink($path) !== true) {
+            if (!self::unlink($path)) {
                 throw new FilesException('Could not unlink symbolic link "' . $path . '".', 1316000297);
             }
         } else {
             self::emptyDirectoryRecursively($path);
             try {
-                if (rmdir($path) !== true) {
+                if (!rmdir($path)) {
                     throw new FilesException('Could not remove directory "' . $path . '".', 1316000298);
                 }
             } catch (\Exception) {

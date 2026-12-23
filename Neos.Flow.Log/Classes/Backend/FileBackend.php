@@ -87,7 +87,7 @@ class FileBackend extends AbstractBackend
      */
     public function setCreateParentDirectories(bool $flag): void
     {
-        $this->createParentDirectories = ($flag === true);
+        $this->createParentDirectories = ($flag);
     }
 
     /**
@@ -127,7 +127,7 @@ class FileBackend extends AbstractBackend
      */
     public function setLogMessageOrigin(bool $flag): void
     {
-        $this->logMessageOrigin = ($flag === true);
+        $this->logMessageOrigin = ($flag);
     }
 
     /**
