@@ -67,7 +67,7 @@ class Ip
         }
         if (strlen($subnet) === 16 && strncmp($subnet, $v4inv6prefix, 12) === 0) {
             $subnet = substr($subnet, 12);
-            $bits = $bits === null ? null : (int)max(0, $bits - 96);
+            $bits = $bits === null ? null : max(0, $bits - 96);
         }
 
         // ensure same length of ip and subnet

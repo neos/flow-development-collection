@@ -489,7 +489,7 @@ abstract class Files
         }
         $size = (float)$matches['size'];
         if (empty($matches['unit'])) {
-            return (float)round($size);
+            return round($size);
         }
         $unit = strtoupper(trim($matches['unit']));
         if ($unit !== 'B' && strlen($unit) === 1) {

@@ -398,7 +398,7 @@ class UriBuilder
         if ($this->request !== $this->request->getMainRequest()) {
             $subRequest = $this->request;
             while ($subRequest instanceof ActionRequest) {
-                $requestArguments = (array)$subRequest->getArguments();
+                $requestArguments = $subRequest->getArguments();
 
                 // Reset arguments for the request that is bound to this UriBuilder instance
                 if ($subRequest === $this->request) {
