@@ -174,7 +174,7 @@ class Browser implements ClientInterface
             $location = urldecode($location);
             if (str_starts_with($location, '/')) {
                 // Location header is a host-absolute URL; so we need to prepend the hostname to create a full URL.
-                $location = (string)RequestInformationHelper::generateBaseUri($request) . ltrim($location, '/');
+                $location = RequestInformationHelper::generateBaseUri($request) . ltrim($location, '/');
             }
 
             if (in_array($location, $this->redirectionStack, true) || count($this->redirectionStack) >= $this->maximumRedirections) {

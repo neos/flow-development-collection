@@ -142,7 +142,7 @@ class Service
         }
 
         if ($strict === true) {
-            $possibleLocalizedFilename = $pathAndFilenameWithoutExtension . '.' . (string)$locale . $extension;
+            $possibleLocalizedFilename = $pathAndFilenameWithoutExtension . '.' . $locale . $extension;
             if (file_exists($possibleLocalizedFilename)) {
                 return [$possibleLocalizedFilename, $locale];
             }
