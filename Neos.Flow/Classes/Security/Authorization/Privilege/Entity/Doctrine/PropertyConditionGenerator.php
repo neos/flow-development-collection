@@ -496,7 +496,7 @@ class PropertyConditionGenerator implements SqlGeneratorInterface
      */
     protected function getConstraintStringForSimpleProperty(DoctrineSqlFilter $sqlFilter, $propertyPointer, $operandDefinition = null)
     {
-        $operandDefinition = ($operandDefinition === null ? $this->operandDefinition : $operandDefinition);
+        $operandDefinition = ($operandDefinition ?? $this->operandDefinition);
         $parameter = null;
         $addNullExpression = false;
         try {

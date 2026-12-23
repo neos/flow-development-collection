@@ -485,7 +485,7 @@ class ResourceManager
     {
         $this->initialize();
 
-        return isset($this->storages[$storageName]) ? $this->storages[$storageName] : null;
+        return $this->storages[$storageName] ?? null;
     }
 
     /**
@@ -499,7 +499,7 @@ class ResourceManager
     {
         $this->initialize();
 
-        return isset($this->collections[$collectionName]) ? $this->collections[$collectionName] : null;
+        return $this->collections[$collectionName] ?? null;
     }
 
     /**
@@ -618,8 +618,8 @@ class ResourceManager
                 throw new Exception(sprintf('The configuration for the resource collection "%s" defined in your settings has not defined a valid "target" option. Please check the configuration syntax and make sure that the specified class "%s" really exists.', $collectionName, $collectionDefinition['target']), 1361468924);
             }
 
-            $pathPatterns = (isset($collectionDefinition['pathPatterns'])) ? $collectionDefinition['pathPatterns'] : [];
-            $filenames = (isset($collectionDefinition['filenames'])) ? $collectionDefinition['filenames'] : [];
+            $pathPatterns = $collectionDefinition['pathPatterns'] ?? [];
+            $filenames = $collectionDefinition['filenames'] ?? [];
 
             $this->collections[$collectionName] = new Collection($collectionName, $this->storages[$collectionDefinition['storage']], $this->targets[$collectionDefinition['target']], $pathPatterns);
         }

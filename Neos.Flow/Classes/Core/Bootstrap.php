@@ -647,14 +647,6 @@ class Bootstrap
             return $variableValue;
         }
 
-        if (isset($_SERVER[$variableName])) {
-            return $_SERVER[$variableName];
-        }
-
-        if (isset($_SERVER[$redirectVariableName])) {
-            return $_SERVER[$redirectVariableName];
-        }
-
-        return null;
+        return $_SERVER[$variableName] ?? $_SERVER[$redirectVariableName] ?? null;
     }
 }

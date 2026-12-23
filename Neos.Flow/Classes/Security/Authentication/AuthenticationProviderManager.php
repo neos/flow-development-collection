@@ -208,9 +208,7 @@ class AuthenticationProviderManager implements AuthenticationManagerInterface
             }
         }
 
-        return $this->isAuthenticated !== null
-            ? $this->isAuthenticated
-            : false;
+        return $this->isAuthenticated ?? false;
     }
 
     /**

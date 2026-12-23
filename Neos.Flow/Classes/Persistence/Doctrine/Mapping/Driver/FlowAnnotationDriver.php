@@ -476,7 +476,7 @@ class FlowAnnotationDriver implements DoctrineMappingDriverInterface, PointcutFi
             $lengthLimit = $this->getMaxIdentifierLength();
         }
         if (strlen($identifier) > $lengthLimit) {
-            $identifier = substr($identifier, 0, $lengthLimit - 6) . '_' . substr(sha1($hashSource !== null ? $hashSource : $identifier), 0, 5);
+            $identifier = substr($identifier, 0, $lengthLimit - 6) . '_' . substr(sha1($hashSource ?? $identifier), 0, 5);
         }
 
         return $identifier;
@@ -547,10 +547,10 @@ class FlowAnnotationDriver implements DoctrineMappingDriverInterface, PointcutFi
                     $joinColumnName = $this->buildJoinTableColumnName($className);
                 }
                 if (count($idProperties) === 0) {
-                    $joinColumn['name'] = $joinColumn['name'] === null ? $joinColumnName : $joinColumn['name'];
+                    $joinColumn['name'] = $joinColumn['name'] ?? $joinColumnName;
                     $joinColumn['referencedColumnName'] = strtolower('Persistence_Object_Identifier');
                 } elseif (count($idProperties) === 1) {
-                    $joinColumn['name'] = $joinColumn['name'] === null ? $joinColumnName : $joinColumn['name'];
+                    $joinColumn['name'] = $joinColumn['name'] ?? $joinColumnName;
                     $joinColumn['referencedColumnName'] = strtolower(current($idProperties));
                 }
             }
@@ -1169,7 +1169,7 @@ class FlowAnnotationDriver implements DoctrineMappingDriverInterface, PointcutFi
     protected function joinColumnToArray(ORM\JoinColumn $joinColumnAnnotation, ?string $propertyName = null): array
     {
         return [
-            'name' => $joinColumnAnnotation->name === null ? $propertyName : $joinColumnAnnotation->name,
+            'name' => $joinColumnAnnotation->name ?? $propertyName,
             'unique' => $joinColumnAnnotation->unique,
             'nullable' => $joinColumnAnnotation->nullable,
             'onDelete' => $joinColumnAnnotation->onDelete,

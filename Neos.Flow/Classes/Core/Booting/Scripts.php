@@ -763,7 +763,7 @@ class Scripts
                 }
                 if (file_exists(FLOW_PATH_DATA . 'Logs/Exceptions') && is_dir(FLOW_PATH_DATA . 'Logs/Exceptions') && is_writable(FLOW_PATH_DATA . 'Logs/Exceptions')) {
                     // Logs the command string `php ./flow foo:bar` inside `Logs/Exceptions/123-command.txt`
-                    $referenceCode = date('YmdHis', $_SERVER['REQUEST_TIME']) . substr(md5((string)rand()), 0, 6);
+                    $referenceCode = date('YmdHis', $_SERVER['REQUEST_TIME']) . substr(md5((string)random_int(0, mt_getrandmax())), 0, 6);
                     $errorDumpPathAndFilename = FLOW_PATH_DATA . 'Logs/Exceptions/' . $referenceCode . '-command.txt';
                     file_put_contents($errorDumpPathAndFilename, $command);
                     $exceptionMessage .= sprintf(' It has been stored in: %s', basename($errorDumpPathAndFilename));
