@@ -272,7 +272,7 @@ abstract class Repository extends EntityRepository implements RepositoryInterfac
     {
         $query = $this->createQuery();
         $caseSensitive = isset($arguments[1]) ? (bool)$arguments[1] : true;
-        $cacheResult = isset($arguments[2]) ? (bool)$arguments[2] : false;
+        $cacheResult = isset($arguments[2]) && (bool)$arguments[2];
 
         if (isset($method[10]) && str_starts_with($method, 'findOneBy')) {
             $propertyName = lcfirst(substr($method, 9));

@@ -153,7 +153,7 @@ class CachePool implements CacheItemPoolInterface
     {
         $deleted = true;
         foreach ($keys as $key) {
-            $deleted = $this->deleteItem($key) ? $deleted : false;
+            $deleted = $this->deleteItem($key) && $deleted;
         }
 
         return $deleted;
