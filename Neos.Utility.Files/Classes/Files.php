@@ -298,8 +298,9 @@ abstract class Files
             throw new FilesException('"' . $targetDirectory . '" is no directory.', 1235428780);
         }
 
+        $sourcePathLength = strlen(self::concatenatePaths([$sourceDirectory]));
         foreach (self::getRecursiveDirectoryGenerator($sourceDirectory, null, false, $copyDotFiles) as $filename) {
-            $relativeFilename = str_replace($sourceDirectory, '', $filename);
+            $relativeFilename = substr($filename, $sourcePathLength);
             self::createDirectoryRecursively($targetDirectory . dirname($relativeFilename));
             $targetPathAndFilename = self::concatenatePaths([$targetDirectory, $relativeFilename]);
             if ($keepExistingFiles === false || !file_exists($targetPathAndFilename)) {
