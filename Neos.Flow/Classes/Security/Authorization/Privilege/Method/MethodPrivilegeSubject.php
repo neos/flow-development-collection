@@ -27,7 +27,6 @@ class MethodPrivilegeSubject implements PrivilegeSubjectInterface
 
     /**
      * @param JoinPointInterface $joinPoint
-     * @return void
      */
     public function __construct(JoinPointInterface $joinPoint)
     {

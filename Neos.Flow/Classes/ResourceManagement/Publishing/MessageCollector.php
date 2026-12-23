@@ -123,8 +123,6 @@ class MessageCollector
 
     /**
      * Flush all notification during the object lifecycle
-     *
-     * @return void
      */
     public function __destruct()
     {
