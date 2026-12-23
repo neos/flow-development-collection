@@ -39,7 +39,6 @@ class EntityManagerConfiguration
 {
     /**
      * @Flow\Inject
-     * @var ObjectManagerInterface
      */
     protected ObjectManagerInterface $objectManager;
 

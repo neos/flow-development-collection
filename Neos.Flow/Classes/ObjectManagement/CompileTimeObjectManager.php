@@ -51,19 +51,10 @@ use Neos\Flow\Reflection\ReflectionService;
  */
 class CompileTimeObjectManager extends ObjectManager
 {
-    /**
-     * @var VariableFrontend|null
-     */
     protected ?VariableFrontend $configurationCache = null;
 
-    /**
-     * @var ReflectionService|null
-     */
     protected ?ReflectionService $reflectionService = null;
 
-    /**
-     * @var ConfigurationManager|null
-     */
     protected ?ConfigurationManager $configurationManager = null;
 
     /**

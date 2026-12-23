@@ -31,7 +31,6 @@ class Configuration
 
     /**
      * Name of the object
-     * @var string $objectName
      */
     protected string $objectName;
 
@@ -43,19 +42,16 @@ class Configuration
 
     /**
      * Key of the package the specified object is part of
-     * @var string
      */
     protected string $packageKey = '';
 
     /**
      * If set, specifies the factory object name used to create this object
-     * @var string
      */
     protected string $factoryObjectName = '';
 
     /**
      * Name of the factory method.
-     * @var string
      */
     protected string $factoryMethodName = '';
 
@@ -65,9 +61,6 @@ class Configuration
      */
     protected array $factoryArguments = [];
 
-    /**
-     * @var int
-     */
     protected int $scope = self::SCOPE_PROTOTYPE;
 
     /**
@@ -84,25 +77,21 @@ class Configuration
 
     /**
      * Mode of the autowiring feature. One of the AUTOWIRING_MODE_* constants
-     * @var integer
      */
     protected int $autowiring = self::AUTOWIRING_MODE_ON;
 
     /**
      * Name of the method to call during the initialization of the object (after dependencies are injected)
-     * @var string
      */
     protected string $lifecycleInitializationMethodName = 'initializeObject';
 
     /**
      * Name of the method to call during the shutdown of the framework
-     * @var string
      */
     protected string $lifecycleShutdownMethodName = 'shutdownObject';
 
     /**
      * Information about where this configuration has been created. Used in error messages to make debugging easier.
-     * @var string
      */
     protected string $configurationSourceHint = '< unknown >';
 

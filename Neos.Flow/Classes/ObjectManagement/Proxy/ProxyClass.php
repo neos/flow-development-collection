@@ -26,15 +26,11 @@ class ProxyClass
 {
     /**
      * Namespace, extracted from the fully qualified original class name
-     *
-     * @var string
      */
     protected string $namespace = '';
 
     /**
      * The original class name
-     *
-     * @var string
      */
     protected string $originalClassName;
 
@@ -45,9 +41,6 @@ class ProxyClass
      */
     protected string $fullOriginalClassName;
 
-    /**
-     * @var ProxyConstructorGenerator|null
-     */
     protected ?ProxyConstructorGenerator $constructor = null;
 
     /**
@@ -77,9 +70,6 @@ class ProxyClass
      */
     protected array $properties = [];
 
-    /**
-     * @var ReflectionService
-     */
     protected ReflectionService $reflectionService;
 
     /**
