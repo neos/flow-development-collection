@@ -260,6 +260,7 @@ final class StringHelperTest extends UnitTestCase
         yield 'NULL separator' => ['The bad parts', null, null, ['The bad parts']];
         yield 'empty separator' => ['Foo', '', null, ['F', 'o', 'o']];
         yield 'empty separator with limit' => ['Foo', '', 2, ['F', 'o']];
+        yield 'empty separator with multibyte characters' => ['Öl€', '', null, ['Ö', 'l', '€']];
     }
 
     #[DataProvider('splitExamples')]
