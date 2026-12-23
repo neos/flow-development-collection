@@ -79,7 +79,6 @@ class CommandController implements CommandControllerInterface
     }
 
     /**
-     * @param CommandManager $commandManager
      * @return void
      */
     public function injectCommandManager(CommandManager $commandManager)
@@ -90,7 +89,6 @@ class CommandController implements CommandControllerInterface
     /**
      * Injects the reflection service
      *
-     * @param ObjectManagerInterface $objectManager
      * @return void
      */
     public function injectObjectManager(ObjectManagerInterface $objectManager)
@@ -198,8 +196,6 @@ class CommandController implements CommandControllerInterface
      * Request is directly transferred to the other command / controller
      * without the need for a new request.
      *
-     * @param string $commandName
-     * @param ?string $controllerObjectName
      * @param array<mixed> $arguments
      * @return void
      * @throws StopCommandException

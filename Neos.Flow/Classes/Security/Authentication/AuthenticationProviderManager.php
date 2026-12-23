@@ -71,9 +71,6 @@ class AuthenticationProviderManager implements AuthenticationManagerInterface
      */
     protected $authenticationStrategy;
 
-    /**
-     * @param TokenAndProviderFactoryInterface $tokenAndProviderFactory
-     */
     public function __construct(TokenAndProviderFactoryInterface $tokenAndProviderFactory)
     {
         $this->tokenAndProviderFactory = $tokenAndProviderFactory;

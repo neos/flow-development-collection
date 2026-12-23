@@ -25,9 +25,6 @@ class MethodPrivilegeSubject implements PrivilegeSubjectInterface
      */
     protected $joinPoint;
 
-    /**
-     * @param JoinPointInterface $joinPoint
-     */
     public function __construct(JoinPointInterface $joinPoint)
     {
         $this->joinPoint = $joinPoint;

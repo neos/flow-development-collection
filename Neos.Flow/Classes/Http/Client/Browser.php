@@ -101,7 +101,6 @@ class Browser implements ClientInterface
     /**
      * Inject the request engine
      *
-     * @param RequestEngineInterface $requestEngine
      * @return void
      */
     public function setRequestEngine(RequestEngineInterface $requestEngine)
@@ -202,7 +201,6 @@ class Browser implements ClientInterface
     /**
      * Sends a prepared request and returns the respective response.
      *
-     * @param RequestInterface $request
      * @return ResponseInterface
      * @throws \Psr\Http\Client\ClientExceptionInterface
      * @api
@@ -288,7 +286,6 @@ class Browser implements ClientInterface
     /**
      * Submit a form
      *
-     * @param \Symfony\Component\DomCrawler\Form $form
      * @return ResponseInterface
      * @api
      */

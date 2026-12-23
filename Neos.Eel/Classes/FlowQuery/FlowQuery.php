@@ -142,7 +142,6 @@ class FlowQuery implements ProtectedContextAwareInterface, \IteratorAggregate, \
      * Setter for setting the operation resolver from the outside, only needed
      * to successfully run unit tests (hacky!)
      *
-     * @param OperationResolverInterface $operationResolver
      * @return void
      */
     public function setOperationResolver(OperationResolverInterface $operationResolver)

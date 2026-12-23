@@ -67,7 +67,6 @@ interface SessionInterface
     /**
      * Returns true if $key is available.
      *
-     * @param string $key
      * @return bool
      */
     public function hasKey(string $key): bool;

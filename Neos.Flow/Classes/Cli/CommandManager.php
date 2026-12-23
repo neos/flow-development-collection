@@ -181,7 +181,6 @@ class CommandManager
      *  - if the commandIdentifier matches the second command part (CommandController name, case insensitive)
      * The first part (package key) can be reduced to the last subpackage, as long as the result is unambiguous.
      *
-     * @param Command $command
      * @param string $commandIdentifier command identifier in the format foo:bar:baz (all lower case)
      * @return boolean true if the specified command identifier matches this commands identifier
      */
@@ -214,8 +213,6 @@ class CommandManager
     /**
      * Get the possible parameters for the command specified by CommandController and method name.
      *
-     * @param string $controllerObjectName
-     * @param string $commandMethodName
      * @return array<string,mixed>
      */
     public function getCommandMethodParameters(string $controllerObjectName, string $commandMethodName): array
@@ -226,7 +223,6 @@ class CommandManager
     }
 
     /**
-     * @param ObjectManagerInterface $objectManager
      * @return array<class-string<CommandController>, array<string, array<string,mixed>>> of method arguments per controller and method.
      * @Flow\CompileStatic
      */

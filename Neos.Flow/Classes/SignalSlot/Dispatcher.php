@@ -44,7 +44,6 @@ class Dispatcher
     /**
      * Injects the object manager
      *
-     * @param ObjectManagerInterface $objectManager
      * @return void
      */
     public function injectObjectManager(ObjectManagerInterface $objectManager): void
@@ -99,11 +98,7 @@ class Dispatcher
 
     /**
      * @param class-string $signalClassName
-     * @param string $signalName
      * @param mixed $slotClassNameOrObject
-     * @param string $slotMethodName
-     * @param bool $passSignalInformation
-     * @param bool $useSignalInformationObject
      * @return void
      */
     private function connectSignalToSlot(string $signalClassName, string $signalName, $slotClassNameOrObject, string $slotMethodName, bool $passSignalInformation, bool $useSignalInformationObject): void

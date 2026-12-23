@@ -36,7 +36,6 @@ interface ThrowableStorageInterface
      * Set a closure that returns information about the current request to be stored with the exception.
      * Note this is not yet public API and bound to change.
      *
-     * @param \Closure $requestInformationRenderer
      * @return self
      */
     public function setRequestInformationRenderer(\Closure $requestInformationRenderer);
@@ -45,7 +44,6 @@ interface ThrowableStorageInterface
      * Set a closure that takes a backtrace array and returns a representation useful for this storage.
      * Note this is not yet public API and bound to change.
      *
-     * @param \Closure $backtraceRenderer
      * @return self
      */
     public function setBacktraceRenderer(\Closure $backtraceRenderer);

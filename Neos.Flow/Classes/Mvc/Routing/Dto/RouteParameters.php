@@ -72,7 +72,6 @@ final class RouteParameters implements CacheAwareInterface
     /**
      * Checks whether a given parameter exists
      *
-     * @param string $parameterName
      * @return bool
      */
     public function has(string $parameterName)
@@ -83,7 +82,6 @@ final class RouteParameters implements CacheAwareInterface
     /**
      * Returns the value for a given $parameterName, or NULL if it doesn't exist
      *
-     * @param string $parameterName
      * @return bool|float|int|string|CacheAwareInterface|null
      */
     public function getValue(string $parameterName)

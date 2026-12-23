@@ -108,7 +108,6 @@ class PointcutClassNameFilter implements PointcutFilterInterface
     /**
      * This method is used to optimize the matching process.
      *
-     * @param ClassNameIndex $classNameIndex
      * @return ClassNameIndex
      */
     public function reduceTargetClassNames(ClassNameIndex $classNameIndex): ClassNameIndex

@@ -28,7 +28,6 @@ class NullBackend extends AbstractCacheBackend implements PhpCapableBackendInter
     /**
      * Successfully ignore every configured property
      *
-     * @param string $propertyName
      * @param mixed $propertyValue
      * @return boolean TRUE
      */

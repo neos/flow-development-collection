@@ -44,7 +44,6 @@ abstract class AbstractXmlParser
     }
 
     /**
-     * @param string $sourcePath
      * @return \SimpleXMLElement
      * @throws Exception\InvalidXmlFileException
      */

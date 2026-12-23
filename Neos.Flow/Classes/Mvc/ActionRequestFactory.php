@@ -12,7 +12,6 @@ use Psr\Http\Message\ServerRequestInterface;
 class ActionRequestFactory
 {
     /**
-     * @param ServerRequestInterface $httpRequest
      * @param array<mixed> $additionalArguments
      * @return ActionRequest
      * @throws Exception\InvalidActionNameException
@@ -32,7 +31,6 @@ class ActionRequestFactory
     }
 
     /**
-     * @param ServerRequestInterface $httpRequest
      * @return array<mixed>
      */
     protected function mergeHttpRequestArguments(ServerRequestInterface $httpRequest): array
@@ -63,7 +61,6 @@ class ActionRequestFactory
     }
 
     /**
-     * @param ServerRequestInterface $httpRequest
      * @return ActionRequest
      */
     protected function prepareActionRequest(ServerRequestInterface $httpRequest): ActionRequest
@@ -74,7 +71,6 @@ class ActionRequestFactory
     /**
      * Set the default controller and action names if none has been specified.
      *
-     * @param ActionRequest $actionRequest
      * @return ActionRequest
      * @throws Exception\InvalidActionNameException
      * @throws Exception\InvalidControllerNameException

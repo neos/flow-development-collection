@@ -59,8 +59,6 @@ class TranslationParameterToken implements ProtectedContextAwareInterface, \Stri
     /**
      * Inject the translator into the token.
      * Used for testing.
-     *
-     * @param Translator $translator
      */
     public function injectTranslator(Translator $translator): void
     {

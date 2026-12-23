@@ -282,7 +282,6 @@ class Argument
     /**
      * Set if the request body should be mapped into this argument.
      *
-     * @param bool $mapRequestBody
      * @return Argument $this
      */
     public function setMapRequestBody(bool $mapRequestBody): Argument

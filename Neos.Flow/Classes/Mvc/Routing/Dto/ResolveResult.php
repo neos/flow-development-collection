@@ -50,7 +50,6 @@ final class ResolveResult
     private $lifetime;
 
     /**
-     * @param string $resolvedValue
      * @param UriConstraints $uriConstraints
      * @param RouteTags $tags
      */

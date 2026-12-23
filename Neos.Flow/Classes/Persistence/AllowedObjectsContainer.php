@@ -31,8 +31,6 @@ final class AllowedObjectsContainer extends \SplObjectStorage
 
     /**
      * Set the internal flag to return true for `shouldCheck()` on the next invocation.
-     *
-     * @param bool $checkNext
      */
     public function checkNext(bool $checkNext = true): void
     {

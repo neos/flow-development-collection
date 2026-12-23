@@ -68,7 +68,6 @@ class CachePool implements CacheItemPoolInterface
     /**
      * Returns a Cache Item representing the specified key.
      *
-     * @param string $key
      * @return CacheItemInterface
      * @throws InvalidArgumentException
      */
@@ -102,7 +101,6 @@ class CachePool implements CacheItemPoolInterface
     /**
      * Confirms if the cache contains specified cache item.
      *
-     * @param string $key
      * @return bool
      * @throws InvalidArgumentException
      */
@@ -129,7 +127,6 @@ class CachePool implements CacheItemPoolInterface
     /**
      * Removes the item from the pool.
      *
-     * @param string $key
      * @return bool
      * @throws InvalidArgumentException
      */
@@ -163,7 +160,6 @@ class CachePool implements CacheItemPoolInterface
      * Persists a cache item immediately.
      * If the expirationDate of the saved item is in the past an instant removal is triggered.
      *
-     * @param CacheItemInterface $item
      * @return bool
      * @throws \Neos\Cache\Exception
      */
@@ -190,7 +186,6 @@ class CachePool implements CacheItemPoolInterface
     /**
      * Sets a cache item to be persisted later.
      *
-     * @param CacheItemInterface $item
      * @return bool
      */
     public function saveDeferred(CacheItemInterface $item): bool

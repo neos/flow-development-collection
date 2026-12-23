@@ -184,8 +184,6 @@ class ConfigurationManager
      * Set an absolute file path to store configuration caches in.
      *
      * If never called no cache will be active.
-     *
-     * @param string $temporaryDirectoryPath
      */
     public function setTemporaryDirectoryPath(string $temporaryDirectoryPath): void
     {
@@ -272,7 +270,6 @@ class ConfigurationManager
     /**
      * Emits a signal after The ConfigurationManager has been loaded
      *
-     * @param ConfigurationManager $configurationManager
      * @return void
      * @Flow\Signal
      */
@@ -502,7 +499,6 @@ class ConfigurationManager
      *
      * This is applied before caching to allow runtime evaluation of constants and environment variables.
      *
-     * @param string $phpString
      * @return string
      */
     protected function replaceVariablesInPhpString(string $phpString): string

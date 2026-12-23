@@ -643,7 +643,6 @@ class SchemaValidator
     /**
      * Create Error Object
      *
-     * @param string $expectation
      * @param mixed $value
      * @return Error
      */

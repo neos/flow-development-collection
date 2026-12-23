@@ -68,7 +68,6 @@ class SecurityCommandController extends CommandController
     /**
      * Injects the Cache Manager because we cannot inject an automatically factored cache during compile time.
      *
-     * @param CacheManager $cacheManager
      * @return void
      */
     public function injectCacheManager(CacheManager $cacheManager)

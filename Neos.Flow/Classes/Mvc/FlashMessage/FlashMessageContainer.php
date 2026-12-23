@@ -30,7 +30,6 @@ class FlashMessageContainer
     /**
      * Add a flash message object.
      *
-     * @param Message $message
      * @return void
      * @api
      */

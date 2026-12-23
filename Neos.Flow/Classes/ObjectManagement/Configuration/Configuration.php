@@ -128,7 +128,6 @@ class Configuration
     /**
      * Sets the object name
      *
-     * @param string $objectName
      * @return void
      */
     public function setObjectName(string $objectName): void
@@ -359,7 +358,6 @@ class Configuration
     /**
      * Setter function for a single injection property
      *
-     * @param ConfigurationProperty $property
      * @return void
      */
     public function setProperty(ConfigurationProperty $property): void

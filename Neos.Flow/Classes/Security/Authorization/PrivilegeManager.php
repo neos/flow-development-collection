@@ -149,8 +149,6 @@ class PrivilegeManager implements PrivilegeManagerInterface
     }
 
     /**
-     * @param PrivilegePermissionResult $result
-     * @param PrivilegeInterface|null $privilege
      * @return PrivilegePermissionResult
      */
     protected function applyPrivilegeToResult(PrivilegePermissionResult $result, ?PrivilegeInterface $privilege = null): PrivilegePermissionResult
@@ -159,7 +157,6 @@ class PrivilegeManager implements PrivilegeManagerInterface
     }
 
     /**
-     * @param string $privilegeType
      * @return \Closure
      */
     protected function getPrivilegeByTypeReducer(string $privilegeType): \Closure

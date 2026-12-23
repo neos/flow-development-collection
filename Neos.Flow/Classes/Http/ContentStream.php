@@ -54,7 +54,6 @@ class ContentStream implements StreamInterface
     /**
      * Creates an instance representing the given $contents string
      *
-     * @param string $contents
      * @return self
      */
     public static function fromContents(string $contents): self

@@ -139,7 +139,6 @@ class MemcachedBackend extends IndependentAbstractBackend implements TaggableBac
     /**
      * Setter for compression flags bit
      *
-     * @param boolean $useCompression
      * @return void
      * @api
      */
@@ -159,7 +158,6 @@ class MemcachedBackend extends IndependentAbstractBackend implements TaggableBac
     /**
      * Initializes the identifier prefix when setting the cache.
      *
-     * @param FrontendInterface $cache
      * @return void
      */
     public function setCache(FrontendInterface $cache): void
@@ -248,9 +246,6 @@ class MemcachedBackend extends IndependentAbstractBackend implements TaggableBac
     /**
      * Stores an item on the server
      *
-     * @param string $key
-     * @param string $value
-     * @param integer $expiration
      * @return boolean
      */
     protected function setItem(string $key, string $value, int $expiration)
@@ -387,7 +382,6 @@ class MemcachedBackend extends IndependentAbstractBackend implements TaggableBac
     /**
      * Associates the identifier with the given tags
      *
-     * @param string $entryIdentifier
      * @param array<string> $tags
      * @return void
      */
@@ -412,7 +406,6 @@ class MemcachedBackend extends IndependentAbstractBackend implements TaggableBac
     /**
      * Removes association of the identifier with the given tags
      *
-     * @param string $entryIdentifier
      * @return void
      */
     protected function removeIdentifierFromAllTags(string $entryIdentifier)

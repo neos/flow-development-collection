@@ -69,8 +69,6 @@ final class DenormalizingObjectConverter implements TypeConverterInterface
     }
 
     /**
-     * @param string $sourceType
-     * @param string $targetType
      * @return boolean
      */
     public static function canConvertFromSourceType(string $sourceType, string $targetType): bool
@@ -99,7 +97,6 @@ final class DenormalizingObjectConverter implements TypeConverterInterface
     }
 
     /**
-     * @param string $targetType
      * @return boolean
      */
     public static function isDenormalizable(string $targetType): bool
@@ -125,7 +122,6 @@ final class DenormalizingObjectConverter implements TypeConverterInterface
     /**
      * @param string $targetType
      * @param string $propertyName
-     * @param PropertyMappingConfigurationInterface $configuration
      * @return string the type of $propertyName in $targetType
      * @api
      */
@@ -138,7 +134,6 @@ final class DenormalizingObjectConverter implements TypeConverterInterface
      * @param mixed $source
      * @param string $targetType
      * @param array<mixed> $convertedChildProperties
-     * @param PropertyMappingConfigurationInterface|null $configuration
      * @return mixed
      * @throws TypeConverterException thrown in case a developer error occurred
      * @api
@@ -150,7 +145,6 @@ final class DenormalizingObjectConverter implements TypeConverterInterface
 
     /**
      * @param mixed $source
-     * @param string $targetType
      * @return mixed
      * @throws TypeConverterException thrown in case a developer error occurred
      */

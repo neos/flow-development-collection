@@ -130,7 +130,6 @@ class Query implements QueryInterface
     }
 
     /**
-     * @param EntityManagerInterface $entityManager
      * @return void
      */
     public function injectEntityManager(EntityManagerInterface $entityManager)
@@ -151,9 +150,6 @@ class Query implements QueryInterface
         $this->settings = $settings['persistence'];
     }
 
-    /**
-     * @param LoggerInterface $logger
-     */
     public function injectLogger(LoggerInterface $logger): void
     {
         $this->logger = $logger;
@@ -319,7 +315,6 @@ class Query implements QueryInterface
      * Sets the maximum size of the result set to limit. Returns $this to allow
      * for chaining (fluid interface)
      *
-     * @param integer|null $limit
      * @return QueryInterface<T>
      * @api
      */
@@ -344,7 +339,6 @@ class Query implements QueryInterface
     /**
      * Sets the DISTINCT flag for this query.
      *
-     * @param boolean $distinct
      * @return QueryInterface<T>
      * @api
      */
@@ -370,7 +364,6 @@ class Query implements QueryInterface
      * Sets the start offset of the result set to offset. Returns $this to
      * allow for chaining (fluid interface)
      *
-     * @param integer|null $offset
      * @return QueryInterface<T>
      * @api
      */

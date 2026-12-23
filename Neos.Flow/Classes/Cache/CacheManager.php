@@ -100,7 +100,6 @@ class CacheManager
     /**
      * Injects the (system) logger based on PSR-3.
      *
-     * @param LoggerInterface $logger
      * @return void
      */
     public function injectLogger(LoggerInterface $logger)
@@ -109,7 +108,6 @@ class CacheManager
     }
 
     /**
-     * @param CacheFactoryInterface $cacheFactory
      * @return void
      */
     public function injectCacheFactory(CacheFactoryInterface $cacheFactory): void
@@ -118,7 +116,6 @@ class CacheManager
     }
 
     /**
-     * @param ConfigurationManager $configurationManager
      * @return void
      */
     public function injectConfigurationManager(ConfigurationManager $configurationManager): void
@@ -127,7 +124,6 @@ class CacheManager
     }
 
     /**
-     * @param Environment $environment
      * @return void
      */
     public function injectEnvironment(Environment $environment): void
@@ -168,7 +164,6 @@ class CacheManager
      * Registers a cache so it can be retrieved at a later point.
      *
      * @param FrontendInterface $cache The cache frontend to be registered
-     * @param bool $persistent
      * @return void
      * @throws DuplicateIdentifierException if a cache with the given identifier has already been registered.
      * @api
@@ -208,7 +203,6 @@ class CacheManager
     /**
      * Return a SimpleCache frontend for the cache specified by $identifier
      *
-     * @param string $identifier
      * @return CacheInterface
      */
     public function getSimpleCache(string $identifier): CacheInterface
@@ -226,7 +220,6 @@ class CacheManager
     /**
      * Return a SimpleCache frontend for the cache specified by $identifier
      *
-     * @param string $identifier
      * @return CacheItemPoolInterface
      * @throws NoSuchCacheException
      */
@@ -500,7 +493,6 @@ class CacheManager
     /**
      * Instantiates the cache for $identifier.
      *
-     * @param string $identifier
      * @return void
      */
     protected function createCache(string $identifier): void

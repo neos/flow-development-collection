@@ -197,7 +197,6 @@ class SimpleFileBackend extends IndependentAbstractBackend implements PhpCapable
     /**
      * Checks if a cache entry with the specified identifier exists.
      *
-     * @param string $entryIdentifier
      * @return boolean true if such an entry exists, false if not
      * @throws \InvalidArgumentException
      * @api
@@ -290,7 +289,6 @@ class SimpleFileBackend extends IndependentAbstractBackend implements PhpCapable
      * Checks if the given cache entry files are still valid or if their
      * lifetime has exceeded.
      *
-     * @param string $cacheEntryPathAndFilename
      * @return boolean
      * @api
      */
@@ -422,7 +420,6 @@ class SimpleFileBackend extends IndependentAbstractBackend implements PhpCapable
     }
 
     /**
-     * @param string $cacheEntryPathAndFilename
      * @return void
      * @throws Exception
      */
@@ -441,9 +438,6 @@ class SimpleFileBackend extends IndependentAbstractBackend implements PhpCapable
         return $this->baseDirectory;
     }
 
-    /**
-     * @param string $baseDirectory
-     */
     public function setBaseDirectory(string $baseDirectory): void
     {
         $this->baseDirectory = $baseDirectory;
@@ -492,9 +486,6 @@ class SimpleFileBackend extends IndependentAbstractBackend implements PhpCapable
     /**
      * Reads the cache data from the given cache file, using locking.
      *
-     * @param string $cacheEntryPathAndFilename
-     * @param int $offset
-     * @param int|null $maxlen
      * @return string|false The contents of the cache file or false on error
      */
     protected function readCacheFile(string $cacheEntryPathAndFilename, int $offset = 0, ?int $maxlen = null)
@@ -529,8 +520,6 @@ class SimpleFileBackend extends IndependentAbstractBackend implements PhpCapable
     /**
      * Writes the cache data into the given cache file, using locking.
      *
-     * @param string $cacheEntryPathAndFilename
-     * @param string $data
      * @return bool Return value of file_put_contents
      */
     protected function writeCacheFile(string $cacheEntryPathAndFilename, string $data): bool

@@ -65,7 +65,6 @@ class AllowedObjectsListener
      * Doctrine onFlush listener that checks for only allowed objects and reconnects
      * if the database connection was closed.
      *
-     * @param OnFlushEventArgs $args
      * @throws PersistenceException
      */
     public function onFlush(OnFlushEventArgs $args): void

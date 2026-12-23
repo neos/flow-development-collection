@@ -34,7 +34,6 @@ class XliffTranslationProvider implements TranslationProviderInterface
     protected $pluralsReader;
 
     /**
-     * @param I18n\Xliff\Service\XliffFileProvider $fileProvider
      * @return void
      */
     public function injectFileProvider(I18n\Xliff\Service\XliffFileProvider $fileProvider)
@@ -43,7 +42,6 @@ class XliffTranslationProvider implements TranslationProviderInterface
     }
 
     /**
-     * @param I18n\Cldr\Reader\PluralsReader $pluralsReader
      * @return void
      */
     public function injectPluralsReader(I18n\Cldr\Reader\PluralsReader $pluralsReader)

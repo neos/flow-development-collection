@@ -102,7 +102,6 @@ class ProxyClass
     /**
      * Injects the Reflection Service
      *
-     * @param ReflectionService $reflectionService
      * @return void
      */
     public function injectReflectionService(ReflectionService $reflectionService): void
@@ -168,8 +167,6 @@ class ProxyClass
      *
      * @param string $name Name of the property
      * @param string|null $initialValueCode PHP code of the initial value assignment
-     * @param string $visibility
-     * @param string $docComment
      * @return void
      */
     public function addProperty(string $name, string|null $initialValueCode, string $visibility = 'private', string $docComment = ''): void

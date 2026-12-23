@@ -605,7 +605,6 @@ class Context
     }
 
     /**
-     * @param Account $account
      * @return array<string,Role>
      */
     protected function collectRolesAndParentRolesFromAccount(Account $account): array
@@ -620,7 +619,6 @@ class Context
     }
 
     /**
-     * @param Role $role
      * @return array<string,Role>
      */
     protected function collectParentRoles(Role $role): array
@@ -659,7 +657,6 @@ class Context
      * - If no RequestPattern is configured for this token, it is active
      * - Otherwise it is active only if at least one configured RequestPattern per type matches the request
      *
-     * @param TokenInterface $token
      * @return bool true if the given token is active, otherwise false
      */
     protected function isTokenActive(TokenInterface $token)
@@ -704,7 +701,6 @@ class Context
     /**
      * Tries to find a token matchting the given manager token in the session tokens, will return that or the manager token.
      *
-     * @param TokenInterface $managerToken
      * @param TokenInterface[] $sessionTokens
      * @return TokenInterface
      * @throws \Neos\Flow\Session\Exception\SessionNotStartedException
@@ -843,7 +839,6 @@ class Context
     /**
      * returns the tag to use for sessions belonging to the given $account
      *
-     * @param Account $account
      * @return string
      */
     public function getSessionTagForAccount(Account $account): string
@@ -854,8 +849,6 @@ class Context
     /**
      * destroys all sessions belonging to the given $account
      *
-     * @param Account $account
-     * @param string $reason
      * @return void
      */
     public function destroySessionsForAccount(Account $account, string $reason = ''): void

@@ -81,8 +81,6 @@ class HtmlentitiesDecodeViewHelper extends AbstractViewHelper
      * Applies html_entity_decode() on the specified value.
      *
      * @param array<string,mixed> $arguments
-     * @param \Closure $renderChildrenClosure
-     * @param RenderingContextInterface $renderingContext
      * @return string|mixed
      */
     public static function renderStatic(array $arguments, \Closure $renderChildrenClosure, RenderingContextInterface $renderingContext)

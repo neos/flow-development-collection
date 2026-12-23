@@ -39,7 +39,6 @@ abstract class Files
     /**
      * Makes sure path has a trailing slash
      *
-     * @param string $path
      * @return string
      * @api
      */
@@ -93,10 +92,7 @@ abstract class Files
     }
 
     /**
-     * @param string $path
      * @param string $suffix
-     * @param boolean $returnRealPath
-     * @param boolean $returnDotFiles
      * @return \Generator
      * @throws FilesException
      */
@@ -290,10 +286,6 @@ abstract class Files
      * If $copyDotFiles is true, this will copy files whose name begin with
      * a dot. It defaults to false.
      *
-     * @param string $sourceDirectory
-     * @param string $targetDirectory
-     * @param boolean $keepExistingFiles
-     * @param boolean $copyDotFiles
      * @return void
      * @throws FilesException
      * @api

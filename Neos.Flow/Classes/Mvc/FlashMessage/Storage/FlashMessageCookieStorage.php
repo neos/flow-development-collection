@@ -64,7 +64,6 @@ class FlashMessageCookieStorage implements FlashMessageStorageInterface
     }
 
     /**
-     * @param HttpRequestInterface $request
      * @return FlashMessageContainer|null
      */
     private function restoreFlashMessageContainerFromCookie(HttpRequestInterface $request): ?FlashMessageContainer
@@ -104,7 +103,6 @@ class FlashMessageCookieStorage implements FlashMessageStorageInterface
     }
 
     /**
-     * @param Message $message
      * @return array<string,mixed>
      */
     private function serializeMessage(Message $message): array

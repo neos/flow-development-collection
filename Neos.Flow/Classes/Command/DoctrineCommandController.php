@@ -79,9 +79,6 @@ class DoctrineCommandController extends CommandController
         $this->settings = $settings['persistence'];
     }
 
-    /**
-     * @param LoggerInterface $logger
-     */
     public function injectLogger(LoggerInterface $logger): void
     {
         $this->logger = $logger;
@@ -557,7 +554,6 @@ class DoctrineCommandController extends CommandController
     /**
      * Migrates a numeric version like "12345678901234" to a fully qualified version "Neos\Flow\Persistence\Doctrine\Migrations\Version12345678901234"
      *
-     * @param string $version
      * @return string To fully qualified version including PHP namespace
      */
     private function normalizeVersion(string $version): string

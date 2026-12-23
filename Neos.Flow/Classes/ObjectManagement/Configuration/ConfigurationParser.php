@@ -80,7 +80,6 @@ readonly class ConfigurationParser
     }
 
     /**
-     * @param Configuration $objectConfiguration
      * @param array<string, mixed> $optionValue
      * @return Configuration
      * @throws ClassLoadingForReflectionFailedException
@@ -108,7 +107,6 @@ readonly class ConfigurationParser
     }
 
     /**
-     * @param Configuration $objectConfiguration
      * @param array<string, mixed> $rawConfigurationOptions
      * @param array<string, mixed> $optionValue
      * @return Configuration

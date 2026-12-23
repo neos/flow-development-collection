@@ -37,7 +37,6 @@ class BearerToken extends AbstractToken implements SessionlessTokenInterface
     protected $credentials = ['bearer' => ''];
 
     /**
-     * @param ActionRequest $actionRequest
      * @throws AuthenticationRequiredException
      * @throws InvalidAuthenticationStatusException
      */

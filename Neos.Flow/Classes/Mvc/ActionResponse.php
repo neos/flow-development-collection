@@ -137,7 +137,6 @@ final class ActionResponse
     /**
      * Set content mime type for this response.
      *
-     * @param string $contentType
      * @return void
      * @deprecated please use {@see ResponseInterface::withHeader()} with "Content-Type" instead.
      */
@@ -149,8 +148,6 @@ final class ActionResponse
     /**
      * Set a redirect URI and according status for this response.
      *
-     * @param UriInterface $uri
-     * @param int $statusCode
      * @return void
      * @deprecated please use {@see ResponseInterface::withStatus()} and {@see ResponseInterface::withHeader()} with "Header" instead.
      */
@@ -164,7 +161,6 @@ final class ActionResponse
      * Set the status code for this response as HTTP status code.
      * Other codes than HTTP status may end in unpredictable results.
      *
-     * @param int $statusCode
      * @return void
      * @deprecated please use {@see ResponseInterface::withStatus()} instead.
      */
@@ -298,8 +294,6 @@ final class ActionResponse
     /**
      * Unsafe. Please avoid the use of this escape hatch as the behaviour is partly unspecified
      * https://github.com/neos/flow-development-collection/issues/2492
-     *
-     * @param ResponseInterface $response
      */
     public function replaceHttpResponse(ResponseInterface $response): void
     {
@@ -307,7 +301,6 @@ final class ActionResponse
     }
 
     /**
-     * @param ActionResponse $actionResponse
      * @return ActionResponse
      */
     public function mergeIntoParentResponse(ActionResponse $actionResponse): ActionResponse

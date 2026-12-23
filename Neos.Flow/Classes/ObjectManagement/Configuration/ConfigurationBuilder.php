@@ -42,9 +42,6 @@ readonly class ConfigurationBuilder
     use ObjectNameNormalization;
 
     /**
-     * @param ReflectionService $reflectionService
-     * @param ConfigurationParser $configurationParser
-     * @param LoggerInterface $logger
      * @param array<string> $excludeClassesFromConstructorAutowiring An array of object names for which constructor injection autowiring should be disabled
      * Note that the object names are regular expressions.
      */

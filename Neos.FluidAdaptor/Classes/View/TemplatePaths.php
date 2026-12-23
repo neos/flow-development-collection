@@ -72,7 +72,6 @@ class TemplatePaths extends \TYPO3Fluid\Fluid\View\TemplatePaths
     }
 
     /**
-     * @param PackageManager $packageManager
      * @return void
      */
     public function injectPackageManager(PackageManager $packageManager)
@@ -89,7 +88,6 @@ class TemplatePaths extends \TYPO3Fluid\Fluid\View\TemplatePaths
     }
 
     /**
-     * @param string $templateRootPathPattern
      * @return void
      */
     public function setTemplateRootPathPattern(string $templateRootPathPattern)
@@ -98,7 +96,6 @@ class TemplatePaths extends \TYPO3Fluid\Fluid\View\TemplatePaths
     }
 
     /**
-     * @param string $layoutRootPathPattern
      * @return void
      */
     public function setLayoutRootPathPattern(string $layoutRootPathPattern)
@@ -107,7 +104,6 @@ class TemplatePaths extends \TYPO3Fluid\Fluid\View\TemplatePaths
     }
 
     /**
-     * @param string $partialRootPathPattern
      * @return void
      */
     public function setPartialRootPathPattern(string $partialRootPathPattern)
@@ -456,9 +452,6 @@ class TemplatePaths extends \TYPO3Fluid\Fluid\View\TemplatePaths
 
     /**
      * @param array<string> $paths
-     * @param string $controllerName
-     * @param string $subPackageKey
-     * @param bool $bubbleControllerAndSubpackage
      * @return array<string>
      */
     protected function expandSubPackageAndController(array $paths, string $controllerName, string $subPackageKey = '', bool $bubbleControllerAndSubpackage = false): array
@@ -489,7 +482,6 @@ class TemplatePaths extends \TYPO3Fluid\Fluid\View\TemplatePaths
      * replacing occurrences of $search.
      *
      * @param array<string> $patterns
-     * @param string $search
      * @param array<string> $replacements
      * @return array<int,string>
      */

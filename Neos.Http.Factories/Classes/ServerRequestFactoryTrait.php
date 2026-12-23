@@ -36,11 +36,6 @@ trait ServerRequestFactoryTrait
 
     /**
      * ServerRequestFactory constructor.
-     *
-     * @param UriFactoryInterface $uriFactory
-     * @param string $defaultUserAgent
-     * @param string $scriptPath
-     * @param string $defaultHttpVersion
      */
     public function __construct(
         UriFactoryInterface $uriFactory,

@@ -194,7 +194,6 @@ class Service
     /**
      * Build a chain of locale objects according to the fallback rule and
      * the available locales.
-     * @param Locale $locale
      * @return array<string,Locale>
      */
     public function getLocaleChain(Locale $locale)

@@ -149,7 +149,6 @@ class Bootstrap
      * All registered request handlers will be queried if they can handle a request
      * when the bootstrap's run() method is called.
      *
-     * @param RequestHandlerInterface $requestHandler
      * @return void
      * @api
      */
@@ -190,7 +189,6 @@ class Bootstrap
      * test case can then set the active request handler to one which simulates, for
      * example, an HTTP request.
      *
-     * @param RequestHandlerInterface $requestHandler
      * @return void
      */
     public function setActiveRequestHandler(RequestHandlerInterface $requestHandler)
@@ -258,7 +256,6 @@ class Bootstrap
      * Builds a boot sequence with the minimum modules necessary for both, compiletime
      * and runtime.
      *
-     * @param string $identifier
      * @return Sequence
      * @api
      */
@@ -454,7 +451,6 @@ class Bootstrap
     /**
      * Emits a signal that the bootstrap finished and is shutting down.
      *
-     * @param string $runLevel
      * @return void
      * @Flow\Signal
      */
@@ -630,7 +626,6 @@ class Bootstrap
      * - $_SERVER[$variableName] (this is an alternative to set FLOW_* environment variables if passing environment variables is not possible)
      * - $_SERVER[REDIRECT_ . $variableName] (again for php cgi environments)
      *
-     * @param string $variableName
      * @return string|null NULL if this variable was not set at all.
      */
     public static function getEnvironmentConfigurationSetting(string $variableName)

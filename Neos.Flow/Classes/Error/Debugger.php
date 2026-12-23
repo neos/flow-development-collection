@@ -121,9 +121,6 @@ class Debugger
      * Renders a dump of the given variable
      *
      * @param mixed $variable
-     * @param integer $level
-     * @param boolean $plaintext
-     * @param boolean $ansiColors
      * @return string
      */
     public static function renderDump($variable, int $level, bool $plaintext = false, bool $ansiColors = false): string
@@ -159,9 +156,6 @@ class Debugger
      * Renders a dump of the given array
      *
      * @param iterable<mixed> $array
-     * @param integer $level
-     * @param boolean $plaintext
-     * @param boolean $ansiColors
      * @return string
      */
     protected static function renderArrayDump(iterable $array, int $level, bool $plaintext = false, bool $ansiColors = false): string
@@ -185,10 +179,6 @@ class Debugger
      * Renders a dump of the given object
      *
      * @param object $object
-     * @param integer $level
-     * @param boolean $renderProperties
-     * @param boolean $plaintext
-     * @param boolean $ansiColors
      * @return string
      */
     protected static function renderObjectDump($object, int $level, bool $renderProperties = true, bool $plaintext = false, bool $ansiColors = false): string
@@ -322,7 +312,6 @@ class Debugger
      *
      * @param array<int,array<string,mixed>> $trace The trace
      * @param boolean $includeCode Include code snippet
-     * @param boolean $plaintext
      * @return string Backtrace information
      */
     public static function getBacktraceCode(array $trace, bool $includeCode = true, bool $plaintext = false): string
@@ -394,7 +383,6 @@ class Debugger
 
     /**
      * @param array<int,array<string,mixed>> $trace
-     * @param bool $includeCode
      * @return string
      */
     protected static function getBacktraceCodePlaintext(array $trace, bool $includeCode = true): string
@@ -462,7 +450,6 @@ class Debugger
      *
      * @param string $filePathAndName Absolute path and filename of the PHP file
      * @param integer $lineNumber Line number defining the center of the code snippet
-     * @param boolean $plaintext
      * @return string The code snippet
      */
     public static function getCodeSnippet(string $filePathAndName, int $lineNumber, bool $plaintext = false): string
@@ -557,7 +544,6 @@ class Debugger
     }
 
     /**
-     * @param string $file
      * @return array{short: string, proxy: string}
      */
     public static function findProxyAndShortFilePath(string $file): array

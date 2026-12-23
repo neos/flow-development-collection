@@ -32,7 +32,6 @@ class PackageCommandController extends CommandController
     protected $packageManager;
 
     /**
-     * @param PackageManager $packageManager
      * @return void
      */
     public function injectPackageManager(PackageManager $packageManager)

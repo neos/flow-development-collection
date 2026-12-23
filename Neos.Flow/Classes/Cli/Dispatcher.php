@@ -24,8 +24,6 @@ class Dispatcher
     /**
      * Try processing the request until it is successfully marked "dispatched"
      *
-     * @param Request $request
-     * @param Response $response
      * @return Response
      * @throws InfiniteLoopException
      * @throws InvalidCommandControllerException
@@ -54,9 +52,6 @@ class Dispatcher
     /**
      * This signal is emitted directly before the request is been dispatched to a controller.
      *
-     * @param Request $request
-     * @param Response $response
-     * @param CommandControllerInterface $controller
      * @return void
      * @Flow\Signal
      */
@@ -68,9 +63,6 @@ class Dispatcher
      * This signal is emitted directly after the request has been dispatched to a controller and the controller
      * returned control back to the dispatcher.
      *
-     * @param Request $request
-     * @param Response $response
-     * @param CommandControllerInterface $controller
      * @return void
      * @Flow\Signal
      */

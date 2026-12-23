@@ -64,9 +64,6 @@ class StaticResourceHelper implements ProtectedContextAwareInterface
     /**
      * Get a resource://.. url for the given arguments and apply localization if needed
      *
-     * @param string $packageKey
-     * @param string $pathAndFilename
-     * @param bool $localize
      * @return string
      */
     protected function getLocalizedResourcePath(string $packageKey, string $pathAndFilename, bool $localize = false): string

@@ -54,11 +54,7 @@ class PrivilegeTarget
     protected $label;
 
     /**
-     * @param string $identifier
-     * @param string $privilegeClassName
-     * @param string $matcher
      * @param Parameter\PrivilegeParameterDefinition[] $parameterDefinitions
-     * @param string $label
      */
     public function __construct(string $identifier, string $privilegeClassName, string $matcher, array $parameterDefinitions = [], string $label = '')
     {
@@ -72,7 +68,6 @@ class PrivilegeTarget
     /**
      * This object is created very early so we can't rely on AOP for the property injection
      *
-     * @param ObjectManagerInterface $objectManager
      * @return void
      */
     public function injectObjectManager(ObjectManagerInterface $objectManager): void
@@ -161,7 +156,6 @@ class PrivilegeTarget
     }
 
     /**
-     * @param PrivilegeParameterDefinition $parameterDefinition
      * @param array<string,mixed> $parameters
      * @return PrivilegeParameterInterface
      * @throws SecurityException

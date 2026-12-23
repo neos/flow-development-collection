@@ -68,7 +68,6 @@ class Result
      * Injects the parent result and propagates the
      * cached error states upwards
      *
-     * @param Result $parent
      * @return void
      */
     public function setParent(Result $parent)
@@ -90,7 +89,6 @@ class Result
     /**
      * Add an error to the current Result object
      *
-     * @param Error $error
      * @return void
      * @api
      */
@@ -103,7 +101,6 @@ class Result
     /**
      * Add a warning to the current Result object
      *
-     * @param Warning $warning
      * @return void
      * @api
      */
@@ -116,7 +113,6 @@ class Result
     /**
      * Add a notice to the current Result object
      *
-     * @param Notice $notice
      * @return void
      * @api
      */
@@ -415,7 +411,6 @@ class Result
      * Flatten a tree of Result objects, based on a certain property.
      *
      * @template T of Message
-     * @param string $propertyName
      * @param array<mixed> $result The current result to be flattened
      * @param array<string> $level The property path in the format array('level1', 'level2', ...) for recursion
      * @param ?class-string<T> $messageTypeFilter $messageTypeFilter If specified only messages implementing the given class name are taken into account
@@ -451,7 +446,6 @@ class Result
     /**
      * Merge the given Result object into this one.
      *
-     * @param Result $otherResult
      * @return void
      * @api
      */
@@ -480,9 +474,6 @@ class Result
     /**
      * Merge a single property from the other result object.
      *
-     * @param Result $otherResult
-     * @param string $getterName
-     * @param string $adderName
      * @return void
      */
     protected function mergeProperty(Result $otherResult, string $getterName, string $adderName)

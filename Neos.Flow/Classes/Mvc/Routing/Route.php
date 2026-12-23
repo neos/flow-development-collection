@@ -266,7 +266,6 @@ class Route
     /**
      * Sets the URI pattern this route should match with
      *
-     * @param string $uriPattern
      * @return void
      * @throws \InvalidArgumentException
      */
@@ -384,8 +383,6 @@ class Route
 
     /**
      * Tags for cache items
-     *
-     * @param RouteTags|null $tags
      */
     public function setCacheTags(?RouteTags $tags): void
     {
@@ -394,8 +391,6 @@ class Route
 
     /**
      * Lifetime for cache items
-     *
-     * @param RouteLifetime|null $lifetime
      */
     public function setCacheLifetime(?RouteLifetime $lifetime): void
     {

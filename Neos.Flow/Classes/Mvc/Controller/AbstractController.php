@@ -119,8 +119,6 @@ abstract class AbstractController implements ControllerInterface
      *
      * This method should be called by the concrete processRequest() method.
      *
-     * @param ActionRequest $request
-     * @param ActionResponse $response
      * @return void
      */
     protected function initializeController(ActionRequest $request, ActionResponse $response)
@@ -382,7 +380,6 @@ abstract class AbstractController implements ControllerInterface
     /**
      * Maps arguments delivered by the request object to the local controller arguments.
      *
-     * @param ActionRequest $request
      * @return void
      * @throws RequiredArgumentMissingException
      * @throws NoSuchArgumentException

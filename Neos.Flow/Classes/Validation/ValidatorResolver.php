@@ -396,7 +396,6 @@ class ValidatorResolver
      * If multiple validators have the same priority, which one will be added is not deterministic.
      *
      * @param string $targetClassName
-     * @param ConjunctionValidator $conjunctionValidator
      * @return void
      * @throws Exception\InvalidValidationConfigurationException
      * @throws Exception\NoSuchValidatorException

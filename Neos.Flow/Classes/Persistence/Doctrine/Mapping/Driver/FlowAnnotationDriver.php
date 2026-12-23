@@ -78,7 +78,6 @@ class FlowAnnotationDriver implements DoctrineMappingDriverInterface, PointcutFi
     protected $tableNameLengthLimit;
 
     /**
-     * @param ReflectionService $reflectionService
      * @return void
      */
     public function injectReflectionService(ReflectionService $reflectionService): void
@@ -88,7 +87,6 @@ class FlowAnnotationDriver implements DoctrineMappingDriverInterface, PointcutFi
     }
 
     /**
-     * @param EntityManagerInterface $entityManager
      * @return void
      */
     public function setEntityManager(EntityManagerInterface $entityManager): void
@@ -522,7 +520,6 @@ class FlowAnnotationDriver implements DoctrineMappingDriverInterface, PointcutFi
      *
      * @param array<mixed> $joinColumns
      * @param array<mixed> $mapping
-     * @param \ReflectionProperty $property
      * @param int $direction regular or inverse mapping (use is to be coded)
      * @return array<mixed>
      */
@@ -850,9 +847,6 @@ class FlowAnnotationDriver implements DoctrineMappingDriverInterface, PointcutFi
     /**
      * Evaluate JoinTable annotations and fill missing bits as needed.
      *
-     * @param ORM\JoinTable $joinTableAnnotation
-     * @param \ReflectionProperty $property
-     * @param string $className
      * @param array<mixed> $mapping
      * @return array{name: string, schema: ?string, joinColumns: array<int,mixed>, inverseJoinColumns: array<int,mixed>}
      */
@@ -902,7 +896,6 @@ class FlowAnnotationDriver implements DoctrineMappingDriverInterface, PointcutFi
      *
      * If no annotations are found, a default is returned.
      *
-     * @param \ReflectionProperty $property
      * @return array<int,array<mixed>>
      */
     protected function evaluateJoinColumnAnnotations(\ReflectionProperty $property): array
@@ -1047,7 +1040,6 @@ class FlowAnnotationDriver implements DoctrineMappingDriverInterface, PointcutFi
     /**
      * Returns an array of callbacks for lifecycle annotations on the given method.
      *
-     * @param \ReflectionMethod $method
      * @return array<int,array<int,mixed>>
      */
     protected function getMethodCallbacks(\ReflectionMethod $method): array
@@ -1150,7 +1142,6 @@ class FlowAnnotationDriver implements DoctrineMappingDriverInterface, PointcutFi
     /**
      * Parse the given JoinColumn into an array
      *
-     * @param ORM\JoinColumn $joinColumnAnnotation
      * @param string $propertyName
      * @return array{name: ?string, unique: bool, nullable: bool, onDelete: mixed, columnDefinition: ?string, referencedColumnName: string}
      */
@@ -1169,7 +1160,6 @@ class FlowAnnotationDriver implements DoctrineMappingDriverInterface, PointcutFi
     /**
      * Parse the given Column into an array
      *
-     * @param ORM\Column $columnAnnotation
      * @param array<string,mixed> $mapping
      * @param string $fieldName
      * @return array<string,mixed>
@@ -1273,7 +1263,6 @@ class FlowAnnotationDriver implements DoctrineMappingDriverInterface, PointcutFi
     /**
      * This method is used to optimize the matching process.
      *
-     * @param ClassNameIndex $classNameIndex
      * @return ClassNameIndex
      */
     public function reduceTargetClassNames(ClassNameIndex $classNameIndex): ClassNameIndex

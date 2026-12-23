@@ -314,7 +314,6 @@ class RoutingCommandController extends CommandController
     }
 
     /**
-     * @param string|null $json
      * @return RouteParameters
      * @throws StopCommandException
      */
@@ -338,7 +337,6 @@ class RoutingCommandController extends CommandController
     /**
      * Parses the given JSON string as array
      *
-     * @param string|null $json
      * @return array<string, mixed>
      * @throws StopCommandException
      */
@@ -363,7 +361,6 @@ class RoutingCommandController extends CommandController
      * Outputs a (potentially multi-dimensional) array to the console
      *
      * @param array<string|int, mixed> $array
-     * @param int $indention
      */
     private function outputArray(array $array, int $indention): void
     {
@@ -385,10 +382,6 @@ class RoutingCommandController extends CommandController
      * Outputs the controller object name that corresponds to the given package, subpackage and controller to the console
      *
      * If the corresponding class is not known to the ObjectManager, an error message is added
-     *
-     * @param string $package
-     * @param string|null $subpackage
-     * @param string|null $controller
      */
     private function outputControllerObjectName(string $package, ?string $subpackage, ?string $controller): void
     {
@@ -404,8 +397,6 @@ class RoutingCommandController extends CommandController
 
     /**
      * Outputs route tags to the console, if there are any
-     *
-     * @param RouteTags|null $routeTags
      */
     private function outputRouteTags(?RouteTags $routeTags): void
     {

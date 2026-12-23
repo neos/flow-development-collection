@@ -70,7 +70,6 @@ abstract class AbstractBackend implements BackendInterface
 
     /**
      * @param array<mixed> $properties
-     * @param boolean $throwExceptionIfPropertyNotSettable
      * @return void
      * @throws \InvalidArgumentException
      */
@@ -89,7 +88,6 @@ abstract class AbstractBackend implements BackendInterface
     }
 
     /**
-     * @param string $propertyName
      * @param mixed $propertyValue
      * @return boolean
      */

@@ -89,7 +89,6 @@ class Utility
      * Evaluate an Eel expression.
      *
      * @param string $expression
-     * @param EelEvaluatorInterface $eelEvaluator
      * @param array<mixed> $contextVariables
      * @param array<mixed> $defaultContextConfiguration
      * @return mixed

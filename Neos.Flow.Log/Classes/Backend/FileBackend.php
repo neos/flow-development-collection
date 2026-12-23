@@ -121,7 +121,6 @@ class FileBackend extends AbstractBackend
      * If enabled, a hint about where the log message was created is added to the
      * log file.
      *
-     * @param boolean $flag
      * @return void
      * @api
      */

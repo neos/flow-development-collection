@@ -65,7 +65,6 @@ class CldrRepository
     protected $models = [];
 
     /**
-     * @param I18n\Service $localizationService
      * @return void
      */
     public function injectLocalizationService(I18n\Service $localizationService)

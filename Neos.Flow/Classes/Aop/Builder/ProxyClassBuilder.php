@@ -537,7 +537,6 @@ class ProxyClassBuilder
      * Adds code to build the methods and advices array in case the parent class has some.
      *
      * @param class-string $className
-     * @param ClassNameIndex $treatedSubClasses
      * @return ClassNameIndex
      * @throws \ReflectionException
      * @throws CannotBuildObjectException

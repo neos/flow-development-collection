@@ -36,7 +36,6 @@ interface PersistenceManagerInterface
      * allowObject() will be persisted. If other objects are in the queue, an exception will be
      * raised.
      *
-     * @param boolean $onlyAllowedObjects
      * @return void
      * @api
      */

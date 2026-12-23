@@ -119,7 +119,6 @@ class Environment
      * avoid ambiguity, and look like: Data/Temporary/Production/SubContextLive
      *
      * @param string $temporaryDirectoryBase Full path to the base for the temporary directory
-     * @param ApplicationContext $context
      * @return string The full path to the temporary directory, with trailing slash
      * @throws FilesException
      */

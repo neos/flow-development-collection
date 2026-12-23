@@ -126,7 +126,6 @@ class YamlSource
     /**
      * Loads the file with the given path and merge it's contents into the configuration array.
      *
-     * @param string $pathAndFilename
      * @param array<mixed> $configuration
      * @return array<mixed>
      * @throws ParseErrorException
@@ -187,7 +186,6 @@ class YamlSource
      * Read the header part from the given file. That means, every line
      * until the first non comment line is found.
      *
-     * @param string $pathAndFilename
      * @return string The header of the given YAML file
      */
     protected function getHeaderFromFile(string $pathAndFilename): string

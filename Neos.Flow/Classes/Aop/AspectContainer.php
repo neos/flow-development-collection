@@ -159,7 +159,6 @@ class AspectContainer
     /**
      * Adds an introduction declaration to this aspect container
      *
-     * @param InterfaceIntroduction $introduction
      * @return void
      */
     public function addInterfaceIntroduction(InterfaceIntroduction $introduction): void
@@ -170,7 +169,6 @@ class AspectContainer
     /**
      * Adds an introduction declaration to this aspect container
      *
-     * @param PropertyIntroduction $introduction
      * @return void
      */
     public function addPropertyIntroduction(PropertyIntroduction $introduction): void
@@ -181,7 +179,6 @@ class AspectContainer
     /**
      * Adds an introduction declaration to this aspect container
      *
-     * @param TraitIntroduction $introduction
      * @return void
      */
     public function addTraitIntroduction(TraitIntroduction $introduction): void
@@ -203,7 +200,6 @@ class AspectContainer
     /**
      * This method is used to optimize the matching process.
      *
-     * @param Builder\ClassNameIndex $classNameIndex
      * @return Builder\ClassNameIndex
      */
     public function reduceTargetClassNames(Builder\ClassNameIndex $classNameIndex): Builder\ClassNameIndex

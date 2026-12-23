@@ -231,7 +231,6 @@ class PropertyConditionGenerator implements SqlGeneratorInterface
     }
 
     /**
-     * @param DoctrineSqlFilter $sqlFilter
      * @param ORMClassMetadata<object> $targetEntity
      * @param string $targetTableAlias
      * @return string
@@ -264,11 +263,7 @@ class PropertyConditionGenerator implements SqlGeneratorInterface
     }
 
     /**
-     * @param DoctrineSqlFilter $sqlFilter
-     * @param QuoteStrategy $quoteStrategy
      * @param ORMClassMetadata<object> $targetEntity
-     * @param string $targetTableAlias
-     * @param string $targetEntityPropertyName
      * @return string
      * @throws InvalidQueryRewritingConstraintException
      * @throws \Exception
@@ -330,8 +325,6 @@ class PropertyConditionGenerator implements SqlGeneratorInterface
     }
 
     /**
-     * @param DoctrineSqlFilter $sqlFilter
-     * @param QuoteStrategy $quoteStrategy
      * @param ORMClassMetadata<object> $targetEntity
      * @param string $targetTableAlias
      * @param string $targetEntityPropertyName
@@ -355,8 +348,6 @@ class PropertyConditionGenerator implements SqlGeneratorInterface
     }
 
     /**
-     * @param DoctrineSqlFilter $sqlFilter
-     * @param QuoteStrategy $quoteStrategy
      * @param ORMClassMetadata<object> $targetEntity
      * @param string $targetTableAlias
      * @param string $targetEntityPropertyName
@@ -402,8 +393,6 @@ class PropertyConditionGenerator implements SqlGeneratorInterface
     }
 
     /**
-     * @param DoctrineSqlFilter $sqlFilter
-     * @param QuoteStrategy $quoteStrategy
      * @param ORMClassMetadata<object> $targetEntity
      * @param string $targetTableAlias
      * @param string $targetEntityPropertyName
@@ -472,7 +461,6 @@ class PropertyConditionGenerator implements SqlGeneratorInterface
     }
 
     /**
-     * @param DoctrineSqlFilter $sqlFilter
      * @param string $propertyPointer
      * @param string $operandDefinition
      * @return string
@@ -564,7 +552,6 @@ class PropertyConditionGenerator implements SqlGeneratorInterface
     }
 
     /**
-     * @param DoctrineSqlFilter $sqlFilter
      * @param mixed $name
      * @param mixed $value
      * @param string|int|null $type

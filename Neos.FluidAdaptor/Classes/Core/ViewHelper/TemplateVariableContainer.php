@@ -89,7 +89,6 @@ class TemplateVariableContainer extends StandardVariableProvider
     }
 
     /**
-     * @param string $propertyPath
      * @return string
      */
     protected function resolveSubVariableReferences(string $propertyPath): string

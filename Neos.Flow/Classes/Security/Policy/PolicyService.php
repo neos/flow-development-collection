@@ -80,7 +80,6 @@ class PolicyService
     /**
      * This object is created very early so we can't rely on AOP for the property injection
      *
-     * @param ObjectManagerInterface $objectManager
      * @return void
      */
     public function injectObjectManager(ObjectManagerInterface $objectManager): void

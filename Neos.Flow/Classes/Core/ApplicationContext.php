@@ -63,7 +63,6 @@ class ApplicationContext implements \Stringable
     /**
      * Initialize the context object.
      *
-     * @param string $contextString
      * @throws FlowException if the parent context is none of "Development", "Production" or "Testing"
      */
     public function __construct(string $contextString)

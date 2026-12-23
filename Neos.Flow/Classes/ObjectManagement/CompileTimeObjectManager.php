@@ -89,7 +89,6 @@ class CompileTimeObjectManager extends ObjectManager
     protected array $cachedClassNamesByScope = [];
 
     /**
-     * @param ReflectionService $reflectionService
      * @return void
      */
     public function injectReflectionService(ReflectionService $reflectionService): void
@@ -98,7 +97,6 @@ class CompileTimeObjectManager extends ObjectManager
     }
 
     /**
-     * @param ConfigurationManager $configurationManager
      * @return void
      */
     public function injectConfigurationManager(ConfigurationManager $configurationManager): void
@@ -109,7 +107,6 @@ class CompileTimeObjectManager extends ObjectManager
     /**
      * Injects the configuration cache of the Object Framework
      *
-     * @param VariableFrontend $configurationCache
      * @return void
      */
     public function injectConfigurationCache(VariableFrontend $configurationCache): void

@@ -29,9 +29,6 @@ class RuntimeSequenceHttpRequestHandler extends RuntimeSequenceInvokingRequestHa
 {
     private ServerRequestInterface|null $httpRequest = null;
 
-    /**
-     * @param ServerRequestInterface $request
-     */
     public function setHttpRequest(ServerRequestInterface $request): void
     {
         $this->httpRequest = $request;

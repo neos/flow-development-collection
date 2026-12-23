@@ -77,7 +77,6 @@ class ApcuBackend extends IndependentAbstractBackend implements TaggableBackendI
     /**
      * Initializes the identifier prefix when setting the cache.
      *
-     * @param FrontendInterface $cache
      * @return void
      */
     public function setCache(FrontendInterface $cache): void
@@ -267,7 +266,6 @@ class ApcuBackend extends IndependentAbstractBackend implements TaggableBackendI
     /**
      * Associates the identifier with the given tags
      *
-     * @param string $entryIdentifier
      * @param array<string> $tags
      * @return void
      */
@@ -292,7 +290,6 @@ class ApcuBackend extends IndependentAbstractBackend implements TaggableBackendI
     /**
      * Removes association of the identifier with the given tags
      *
-     * @param string $entryIdentifier
      * @return void
      */
     protected function removeIdentifierFromAllTags(string $entryIdentifier)

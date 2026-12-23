@@ -94,7 +94,6 @@ class PointcutExpressionParser
     protected $sourceHint = '';
 
     /**
-     * @param ProxyClassBuilder $proxyClassBuilder
      * @return void
      */
     public function injectProxyClassBuilder(ProxyClassBuilder $proxyClassBuilder): void
@@ -103,7 +102,6 @@ class PointcutExpressionParser
     }
 
     /**
-     * @param ReflectionService $reflectionService
      * @return void
      */
     public function injectReflectionService(ReflectionService $reflectionService): void
@@ -112,7 +110,6 @@ class PointcutExpressionParser
     }
 
     /**
-     * @param ObjectManagerInterface $objectManager
      * @return void
      */
     public function injectObjectManager(ObjectManagerInterface $objectManager)
@@ -244,7 +241,6 @@ class PointcutExpressionParser
      * Parse an annotation pattern and adjust $annotationPattern and $annotationPropertyConstraints as
      * needed.
      *
-     * @param string $annotationPattern
      * @param array<mixed> $annotationPropertyConstraints
      *
      * @return void
@@ -312,7 +308,6 @@ class PointcutExpressionParser
     /**
      * Adds a class type filter to the pointcut filter composite
      *
-     * @param string $operator
      * @param string $signaturePattern The pattern expression defining the class type
      * @param PointcutFilterComposite $pointcutFilterComposite An instance of the pointcut filter composite. The result (ie. the class type filter) will be added to this composite object.
      * @todo this is only ever called from tests, do we even need this?

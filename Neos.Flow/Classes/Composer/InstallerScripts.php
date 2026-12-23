@@ -30,7 +30,6 @@ class InstallerScripts
      * Make sure required paths and files are available outside of Package
      * Run on every Composer install or update - must be configured in root manifest
      *
-     * @param Event $event
      * @return void
      * @throws Exception\InvalidConfigurationException
      * @throws \Neos\Flow\Package\Exception
@@ -71,7 +70,6 @@ class InstallerScripts
     /**
      * Calls actions and install scripts provided by installed packages.
      *
-     * @param PackageEvent $event
      * @return void
      * @throws Exception\InvalidConfigurationException
      * @throws Exception\UnexpectedOperationException
@@ -130,8 +128,6 @@ class InstallerScripts
     /**
      * Calls a static method from it's string representation
      *
-     * @param string $staticMethodReference
-     * @param PackageEvent $event
      * @return void
      * @throws Exception\InvalidConfigurationException
      */

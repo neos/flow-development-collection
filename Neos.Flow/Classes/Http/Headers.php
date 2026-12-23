@@ -139,7 +139,6 @@ class Headers implements \Iterator, \Stringable
     /**
      * Get raw header values
      *
-     * @param string $name
      * @return string[]
      */
     public function getRaw(string $name): array
@@ -249,7 +248,6 @@ class Headers implements \Iterator, \Stringable
     /**
      * Sets a cookie
      *
-     * @param Cookie $cookie
      * @return void
      * @api
      */

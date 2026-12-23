@@ -95,7 +95,6 @@ final class UriHelper
     }
 
     /**
-     * @param string $scheme
      * @return int|null
      */
     public static function getDefaultPortForScheme(string $scheme): ?int

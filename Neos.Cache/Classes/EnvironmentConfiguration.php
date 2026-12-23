@@ -45,10 +45,6 @@ class EnvironmentConfiguration
 
     /**
      * EnvironmentConfiguration constructor.
-     *
-     * @param string $applicationIdentifier
-     * @param string $fileCacheBasePath
-     * @param integer $maximumPathLength
      */
     public function __construct(string $applicationIdentifier, string $fileCacheBasePath, int $maximumPathLength = PHP_MAXPATHLEN)
     {

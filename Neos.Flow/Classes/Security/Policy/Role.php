@@ -128,7 +128,6 @@ class Role implements \Stringable
     }
 
     /**
-     * @param bool $abstract
      * @return void
      */
     public function setAbstract(bool $abstract): void
@@ -188,7 +187,6 @@ class Role implements \Stringable
     /**
      * Add a (direct) parent role to this role.
      *
-     * @param Role $parentRole
      * @return void
      */
     public function addParentRole(Role $parentRole): void
@@ -202,7 +200,6 @@ class Role implements \Stringable
     /**
      * Returns true if the given role is a directly assigned parent of this role.
      *
-     * @param Role $role
      * @return bool
      */
     public function hasParentRole(Role $role): bool
@@ -247,7 +244,6 @@ class Role implements \Stringable
     }
 
     /**
-     * @param string $privilegeTargetIdentifier
      * @param array<PrivilegeParameterInterface> $privilegeParameters
      * @return PrivilegeInterface|null the matching privilege or NULL if no privilege exists for the given constraints
      */
@@ -268,7 +264,6 @@ class Role implements \Stringable
     /**
      * Add a privilege to this role.
      *
-     * @param PrivilegeInterface $privilege
      * @return void
      */
     public function addPrivilege(PrivilegeInterface $privilege): void

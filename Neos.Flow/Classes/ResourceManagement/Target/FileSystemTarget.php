@@ -126,7 +126,6 @@ class FileSystemTarget implements TargetInterface
     /**
      * Injects the (system) logger based on PSR-3.
      *
-     * @param LoggerInterface $logger
      * @return void
      */
     public function injectLogger(LoggerInterface $logger)
@@ -189,7 +188,6 @@ class FileSystemTarget implements TargetInterface
      * Checks if the PackageStorage has been previously initialized with symlinks
      * and clears them. Otherwise the original sources would be overwritten.
      *
-     * @param StorageInterface $storage
      * @return void
      */
     protected function checkAndRemovePackageSymlinks(StorageInterface $storage)
@@ -253,8 +251,6 @@ class FileSystemTarget implements TargetInterface
     /**
      * Handle missing data notification
      *
-     * @param ResourceMetaDataInterface $resource
-     * @param CollectionInterface $collection
      * @return void
      */
     protected function handleMissingData(ResourceMetaDataInterface $resource, CollectionInterface $collection)

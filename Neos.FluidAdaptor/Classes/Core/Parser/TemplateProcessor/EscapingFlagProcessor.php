@@ -29,7 +29,6 @@ class EscapingFlagProcessor implements TemplateProcessorInterface
     public static string $SCAN_PATTERN_ESCAPINGMODIFIER = '/{escapingEnabled\s*=\s*(?P<enabled>true|false)\s*}/i';
 
     /**
-     * @param RenderingContextInterface $renderingContext
      * @return void
      */
     public function setRenderingContext(RenderingContextInterface $renderingContext)

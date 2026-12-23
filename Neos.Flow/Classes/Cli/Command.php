@@ -80,9 +80,6 @@ class Command
         $this->reflectionService = $reflectionService;
     }
 
-    /**
-     * @param ObjectManagerInterface $objectManager
-     */
     public function injectObjectManager(ObjectManagerInterface $objectManager): void
     {
         $this->objectManager = $objectManager;

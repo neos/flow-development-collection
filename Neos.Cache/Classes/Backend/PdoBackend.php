@@ -139,7 +139,6 @@ class PdoBackend extends IndependentAbstractBackend implements TaggableBackendIn
     /**
      * Sets the name of the "cache" table
      *
-     * @param string $cacheTableName
      * @return void
      * @api
      */
@@ -151,7 +150,6 @@ class PdoBackend extends IndependentAbstractBackend implements TaggableBackendIn
     /**
      * Sets the name of the "tags" table
      *
-     * @param string $tagsTableName
      * @return void
      * @api
      */
@@ -718,7 +716,6 @@ class PdoBackend extends IndependentAbstractBackend implements TaggableBackendIn
     /**
      * Returns true if the given $tableName exists, otherwise false
      *
-     * @param string $tableName
      * @return bool
      */
     private function tableExists(string $tableName): bool

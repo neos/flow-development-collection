@@ -102,7 +102,6 @@ final class UriConstraints
      * Merge two instances of UriConstraints
      * Constraints of the given $uriConstraints instance will overrule similar constraints of this instance
      *
-     * @param UriConstraints $uriConstraints
      * @return UriConstraints
      */
     public function merge(UriConstraints $uriConstraints): self
@@ -200,7 +199,6 @@ final class UriConstraints
     /**
      * Create a new instance with the query string constraint added
      *
-     * @param string $queryString
      * @return UriConstraints
      */
     public function withQueryString(string $queryString): self
@@ -232,7 +230,6 @@ final class UriConstraints
     /**
      * Create a new instance with the fragment constraint added
      *
-     * @param string $fragment
      * @return UriConstraints
      */
     public function withFragment(string $fragment): self
@@ -439,8 +436,6 @@ final class UriConstraints
     /**
      * Whether the given $string starts with the specified $prefix
      *
-     * @param string $string
-     * @param string $prefix
      * @return bool
      */
     private function stringStartsWith(string $string, string $prefix): bool
@@ -451,8 +446,6 @@ final class UriConstraints
     /**
      * Whether the given $string ends with the specified $suffix
      *
-     * @param string $string
-     * @param string $suffix
      * @return bool
      */
     private function stringEndsWith(string $string, string $suffix): bool

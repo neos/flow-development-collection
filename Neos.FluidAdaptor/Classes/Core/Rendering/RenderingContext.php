@@ -100,7 +100,6 @@ class RenderingContext extends FluidRenderingContext implements FlowAwareRenderi
     }
 
     /**
-     * @param ObjectManagerInterface $objectManager
      * @return void
      */
     public function injectObjectManager(ObjectManagerInterface $objectManager)

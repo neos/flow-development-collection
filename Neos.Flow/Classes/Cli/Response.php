@@ -60,7 +60,6 @@ class Response
     /**
      * Sets the numerical exit code which should be returned when exiting this application.
      *
-     * @param integer $exitCode
      * @return void
      * @api
      */

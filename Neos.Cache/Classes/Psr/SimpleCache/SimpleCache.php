@@ -92,7 +92,6 @@ class SimpleCache implements CacheInterface
      * Finds and returns a variable value from the cache.
      *
      * @param string $key Identifier of the cache entry to fetch
-     * @param mixed $default
      * @return mixed The value or the defaultValue if entry was not found
      * @throws Exception
      * @throws InvalidArgumentException
@@ -113,7 +112,6 @@ class SimpleCache implements CacheInterface
     }
 
     /**
-     * @param string $key
      * @return bool
      * @throws Exception
      * @throws InvalidArgumentException
@@ -139,7 +137,6 @@ class SimpleCache implements CacheInterface
 
     /**
      * @param iterable<string> $keys
-     * @param mixed $default
      * @return iterable<string, mixed>
      * @throws InvalidArgumentException
      * @throws Exception
@@ -155,7 +152,6 @@ class SimpleCache implements CacheInterface
 
     /**
      * @param iterable<string> $values
-     * @param null|int|\DateInterval $ttl
      * @return bool
      * @throws Exception
      * @throws InvalidArgumentException
@@ -191,7 +187,6 @@ class SimpleCache implements CacheInterface
     }
 
     /**
-     * @param string $key
      * @return bool
      * @throws InvalidArgumentException
      */
@@ -202,7 +197,6 @@ class SimpleCache implements CacheInterface
     }
 
     /**
-     * @param string $key
      * @return bool
      */
     protected function isValidEntryIdentifier(string $key): bool
@@ -223,7 +217,6 @@ class SimpleCache implements CacheInterface
     }
 
     /**
-     * @param \DateInterval $ttl
      * @return int
      */
     protected function calculateLifetimeFromDateInterval(\DateInterval $ttl): int

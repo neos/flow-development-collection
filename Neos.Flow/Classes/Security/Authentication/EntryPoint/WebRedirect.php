@@ -77,7 +77,6 @@ class WebRedirect extends AbstractEntryPoint
 
     /**
      * @param array<string,mixed> $routeValues
-     * @param ServerRequestInterface $request
      * @return string
      * @throws \Neos\Flow\Mvc\Routing\Exception\MissingActionNameException
      */

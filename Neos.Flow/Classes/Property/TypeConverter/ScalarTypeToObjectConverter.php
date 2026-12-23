@@ -83,7 +83,6 @@ class ScalarTypeToObjectConverter extends AbstractTypeConverter
      * @param string|float|integer|bool $source
      * @param string $targetType
      * @param array<string,mixed> $convertedChildProperties
-     * @param PropertyMappingConfigurationInterface|null $configuration
      * @return object
      */
     public function convertFrom($source, $targetType, array $convertedChildProperties = [], ?PropertyMappingConfigurationInterface $configuration = null)

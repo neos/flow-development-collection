@@ -66,7 +66,6 @@ abstract class AbstractTagBasedViewHelper extends AbstractViewHelper
     }
 
     /**
-     * @param TagBuilder $tag
      * @return void
      */
     public function injectTagBuilder(TagBuilder $tag)

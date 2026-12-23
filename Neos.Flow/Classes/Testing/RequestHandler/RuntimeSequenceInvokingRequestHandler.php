@@ -29,8 +29,6 @@ class RuntimeSequenceInvokingRequestHandler implements RequestHandlerInterface
 
     /**
      * Constructor
-     *
-     * @param \Neos\Flow\Core\Bootstrap $bootstrap
      */
     public function __construct(Bootstrap $bootstrap)
     {

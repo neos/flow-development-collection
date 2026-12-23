@@ -24,7 +24,6 @@ abstract class MediaTypeHelper
      * Get accepted media types for the given request.
      * If no "Accept" header was found all media types are acceptable.
      *
-     * @param RequestInterface $request
      * @return array<mixed>
      */
     public static function determineAcceptedMediaTypes(RequestInterface $request): array

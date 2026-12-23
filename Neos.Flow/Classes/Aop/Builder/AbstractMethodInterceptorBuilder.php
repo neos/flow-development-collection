@@ -43,7 +43,6 @@ abstract class AbstractMethodInterceptorBuilder
     }
 
     /**
-     * @param Compiler $compiler
      * @return void
      */
     public function injectCompiler(Compiler $compiler): void

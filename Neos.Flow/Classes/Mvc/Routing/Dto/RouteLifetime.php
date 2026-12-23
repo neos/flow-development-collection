@@ -89,7 +89,6 @@ final class RouteLifetime
      * Merges two instances of this class combining results by using the lowest lifetime
      * while respecting the special meaning of 0 = infinite and null = undefined
      *
-     * @param RouteLifetime $lifetime
      * @return RouteLifetime
      */
     public function merge(RouteLifetime $lifetime): self

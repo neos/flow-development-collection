@@ -240,7 +240,6 @@ return ' . var_export($this->storedProxyClasses, true) . ';';
     /**
      * Removes the first opening php tag ("<?php") from the given $classCode if there is any
      *
-     * @param string $classCode
      * @return string the original class code without opening php tag
      */
     protected function stripOpeningPhpTag(string $classCode): string
@@ -327,7 +326,6 @@ return ' . var_export($this->storedProxyClasses, true) . ';';
     /**
      * Render the source (string) form of an Annotation instance.
      *
-     * @param object $annotation
      * @return string
      */
     public static function renderAnnotation(object $annotation): string
@@ -397,8 +395,6 @@ return ' . var_export($this->storedProxyClasses, true) . ';';
     /**
      * Appends ORIGINAL_CLASSNAME_SUFFIX to the original class name
      *
-     * @param string $classCode
-     * @param string $pathAndFilename
      * @return string
      * @throws Exception
      */

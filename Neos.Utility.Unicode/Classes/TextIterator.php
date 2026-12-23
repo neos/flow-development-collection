@@ -86,7 +86,6 @@ class TextIterator implements \Iterator
     /**
      * Constructs the TextIterator
      *
-     * @param string $subject
      * @param integer $iteratorType The type of iterator
      * @throws Exception
      */

@@ -35,9 +35,6 @@ class PhpAnalyzer
      */
     protected $phpCode;
 
-    /**
-     * @param string $phpCode
-     */
     public function __construct(string $phpCode)
     {
         $this->phpCode = $phpCode;

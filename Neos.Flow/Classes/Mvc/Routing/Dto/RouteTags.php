@@ -81,7 +81,6 @@ final class RouteTags
     /**
      * Merges two instances of this class combining and unifying all tags
      *
-     * @param RouteTags $tags
      * @return RouteTags
      */
     public function merge(RouteTags $tags): self
@@ -94,7 +93,6 @@ final class RouteTags
      * Creates a new instance with the given $tag added
      * If the $tag has been added already, this instance is returned
      *
-     * @param string $tag
      * @return RouteTags
      */
     public function withTag(string $tag): self
@@ -128,7 +126,6 @@ final class RouteTags
     /**
      * Whether a given $tag is contained in the collection of this instance
      *
-     * @param string $tag
      * @return bool
      */
     public function has(string $tag)

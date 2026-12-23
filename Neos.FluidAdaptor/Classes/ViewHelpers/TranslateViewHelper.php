@@ -146,7 +146,6 @@ class TranslateViewHelper extends ViewHelper\AbstractViewHelper
     }
 
     /**
-     * @param Translator $translator
      * @return void
      */
     public function injectTranslator(Translator $translator)

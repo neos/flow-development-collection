@@ -89,7 +89,6 @@ abstract class TypeHandling
     /**
      * Returns true if the $type is a literal.
      *
-     * @param string $type
      * @return boolean
      */
     public static function isLiteral(string $type): bool
@@ -100,7 +99,6 @@ abstract class TypeHandling
     /**
      * Returns true if the $type is a simple type.
      *
-     * @param string $type
      * @return boolean
      */
     public static function isSimpleType(string $type): bool
@@ -137,7 +135,6 @@ abstract class TypeHandling
     /**
      * Returns true if the $type is a union type.
      *
-     * @param string $type
      * @return boolean
      */
     public static function isUnionType(string $type): bool
@@ -148,7 +145,6 @@ abstract class TypeHandling
     /**
      * Returns true if the $type is an intersection type.
      *
-     * @param string $type
      * @return boolean
      */
     public static function isIntersectionType(string $type): bool
@@ -160,7 +156,6 @@ abstract class TypeHandling
      * Parses a composite type like "\Foo\Collection<\Bar\Entity>" into "\Foo\Collection"
      * Note: If the given type does not specify an element type it is not changed
      *
-     * @param string $type
      * @return string The original type without its element type (if any)
      */
     public static function truncateElementType(string $type): string

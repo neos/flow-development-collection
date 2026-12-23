@@ -134,7 +134,6 @@ class ActionRequest
     }
 
     /**
-     * @param HttpRequestInterface $request
      * @return ActionRequest
      */
     public static function fromHttpRequest(HttpRequestInterface $request): ActionRequest

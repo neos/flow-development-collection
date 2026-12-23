@@ -42,7 +42,6 @@ class PsrLoggerFactory implements PsrLoggerFactoryInterface
      * Get the logger configured with given identifier.
      * This implementation treats the logger as singleton.
      *
-     * @param string $identifier
      * @return \Psr\Log\LoggerInterface
      * @throws \Exception
      */
@@ -103,7 +102,6 @@ class PsrLoggerFactory implements PsrLoggerFactoryInterface
     /**
      * Instantiate a backend based on configuration.
      *
-     * @param string $class
      * @param array<mixed> $options
      * @return BackendInterface
      * @throws \Exception

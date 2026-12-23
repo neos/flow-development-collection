@@ -76,7 +76,6 @@ class ClassNameIndex
      * Returns a new index object with all class names contained in this and
      * the given index
      *
-     * @param ClassNameIndex $classNameIndex
      * @return ClassNameIndex A new index object
      */
     public function intersect(ClassNameIndex $classNameIndex): ClassNameIndex
@@ -88,7 +87,6 @@ class ClassNameIndex
      * Sets this index to all class names which are present currently and
      * contained in the given index
      *
-     * @param ClassNameIndex $classNameIndex
      * @return void
      */
     public function applyIntersect(ClassNameIndex $classNameIndex): void
@@ -100,7 +98,6 @@ class ClassNameIndex
      * Returns a new index object containing all class names of
      * this index and the given one
      *
-     * @param ClassNameIndex $classNameIndex
      * @return ClassNameIndex A new index object
      */
     public function union(ClassNameIndex $classNameIndex): ClassNameIndex
@@ -114,7 +111,6 @@ class ClassNameIndex
      * Sets this index to all class names which are either already present or are
      * contained in the given index
      *
-     * @param ClassNameIndex $classNameIndex
      * @return void
      */
     public function applyUnion(ClassNameIndex $classNameIndex): void

@@ -101,7 +101,6 @@ class FileMonitor
      * Helper method to create a FileMonitor instance during boot sequence as injections have to be done manually.
      *
      * @param string $identifier
-     * @param Bootstrap $bootstrap
      * @return FileMonitor
      */
     public static function createFileMonitorAtBoot($identifier, Bootstrap $bootstrap)
@@ -153,7 +152,6 @@ class FileMonitor
     /**
      * Injects the (system) logger based on PSR-3.
      *
-     * @param LoggerInterface $logger
      * @return void
      */
     public function injectLogger(LoggerInterface $logger)
@@ -164,7 +162,6 @@ class FileMonitor
     /**
      * Injects the Flow_Monitor cache
      *
-     * @param StringFrontend $cache
      * @return void
      */
     public function injectCache(StringFrontend $cache)

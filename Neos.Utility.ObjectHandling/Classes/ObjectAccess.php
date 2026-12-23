@@ -168,9 +168,7 @@ abstract class ObjectAccess
     }
 
     /**
-     * @param string $cacheIdentifier
      * @param mixed $subject
-     * @param string $propertyName
      * @return void
      */
     protected static function initializePropertyGetterCache(string $cacheIdentifier, $subject, string $propertyName)
@@ -204,7 +202,6 @@ abstract class ObjectAccess
      * For arrays the keys are checked likewise.
      *
      * @param mixed $subject An object or array
-     * @param string $propertyPath
      * @return mixed Value of the property
      */
     public static function getPropertyPath($subject, string $propertyPath)

@@ -316,7 +316,6 @@ class IdentityRoutePart extends DynamicRoutePart
      * Transforms the given string into a URI compatible format without special characters.
      * In the long term this should be done with proper transliteration
      *
-     * @param string $value
      * @return string
      * @todo use transliteration of the I18n sub package
      */

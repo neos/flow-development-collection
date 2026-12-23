@@ -41,7 +41,6 @@ interface BackendInterface
      * in order to share cache entries with other applications. This method allows
      * for retrieving it.
      *
-     * @param string $entryIdentifier
      * @return string
      */
     public function getPrefixedIdentifier(string $entryIdentifier): string;

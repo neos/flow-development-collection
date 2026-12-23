@@ -199,7 +199,6 @@ class FileBackend extends SimpleFileBackend implements PhpCapableBackendInterfac
     /**
      * Checks if a cache entry with the specified identifier exists.
      *
-     * @param string $entryIdentifier
      * @return boolean true if such an entry exists, false if not
      * @throws \InvalidArgumentException
      * @api
@@ -339,8 +338,6 @@ class FileBackend extends SimpleFileBackend implements PhpCapableBackendInterfac
      * Checks if the given cache entry files are still valid or if their
      * lifetime has exceeded.
      *
-     * @param string $cacheEntryPathAndFilename
-     * @param boolean $acquireLock
      * @return boolean
      * @api
      */
@@ -427,8 +424,6 @@ class FileBackend extends SimpleFileBackend implements PhpCapableBackendInterfac
     /**
      * Internal get method, allows to nest locks by using the $acquireLock flag
      *
-     * @param string $entryIdentifier
-     * @param boolean $acquireLock
      * @return bool|string
      * @throws \InvalidArgumentException
      */
@@ -461,7 +456,6 @@ class FileBackend extends SimpleFileBackend implements PhpCapableBackendInterfac
     /**
      * Internal get method in case the cache is frozen, this will not check expiry times!
      *
-     * @param string $entryIdentifier
      * @return bool|string
      * @throws \InvalidArgumentException
      */

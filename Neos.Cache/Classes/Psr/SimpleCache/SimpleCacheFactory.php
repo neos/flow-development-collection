@@ -35,8 +35,6 @@ class SimpleCacheFactory
 
     /**
      * Constructs this cache factory
-     *
-     * @param EnvironmentConfiguration $environmentConfiguration
      */
     public function __construct(EnvironmentConfiguration $environmentConfiguration)
     {

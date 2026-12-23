@@ -152,7 +152,6 @@ interface QueryInterface
      * Sets the maximum size of the result set to limit. Returns $this to allow
      * for chaining (fluid interface).
      *
-     * @param integer|null $limit
      * @return QueryInterface<T>
      * @api
      */
@@ -169,7 +168,6 @@ interface QueryInterface
     /**
      * Sets the DISTINCT flag for this query.
      *
-     * @param boolean $distinct
      * @return QueryInterface<T>
      * @api
      */
@@ -187,7 +185,6 @@ interface QueryInterface
      * Sets the start offset of the result set to offset. Returns $this to
      * allow for chaining (fluid interface).
      *
-     * @param integer|null $offset
      * @return QueryInterface<T>
      * @api
      */

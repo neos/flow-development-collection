@@ -246,8 +246,6 @@ class ResourceRepository extends Repository
     /**
      * Counts all resources with the same SHA1 hash and collection
      *
-     * @param string $sha1Hash
-     * @param string $collectionName
      *
      * @return int
      */

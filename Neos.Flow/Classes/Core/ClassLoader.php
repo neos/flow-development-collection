@@ -164,7 +164,6 @@ class ClassLoader
      *
      * @param array<mixed> $possiblePaths
      * @param array<string> $namespaceParts
-     * @param integer $packageNamespacePartCount
      * @return boolean
      */
     protected function loadClassFromPossiblePaths(array $possiblePaths, array $namespaceParts, int $packageNamespacePartCount): bool
@@ -316,7 +315,6 @@ class ClassLoader
      * Sets the flag which enables or disables autoloading support for functional
      * test files.
      *
-     * @param boolean $flag
      * @return void
      */
     public function setConsiderTestsNamespace(bool $flag)
@@ -327,7 +325,6 @@ class ClassLoader
     /**
      * Is the given mapping type predictable in terms of path to class name
      *
-     * @param string $mappingType
      * @return boolean
      */
     public static function isAutoloadTypeWithPredictableClassPath(string $mappingType): bool

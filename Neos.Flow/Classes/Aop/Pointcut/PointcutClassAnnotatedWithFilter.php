@@ -70,7 +70,6 @@ class PointcutClassAnnotatedWithFilter implements PointcutFilterInterface
     /**
      * Injects the (system) logger based on PSR-3.
      *
-     * @param LoggerInterface $logger
      * @return void
      */
     public function injectLogger(LoggerInterface $logger)
@@ -137,7 +136,6 @@ class PointcutClassAnnotatedWithFilter implements PointcutFilterInterface
     /**
      * This method is used to optimize the matching process.
      *
-     * @param ClassNameIndex $classNameIndex
      * @return ClassNameIndex
      */
     public function reduceTargetClassNames(ClassNameIndex $classNameIndex): ClassNameIndex

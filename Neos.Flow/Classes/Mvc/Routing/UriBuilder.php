@@ -92,7 +92,6 @@ class UriBuilder
     /**
      * Sets the current request and resets the UriBuilder
      *
-     * @param ActionRequest $request
      * @return void
      * @api
      * @see reset()
@@ -332,7 +331,6 @@ class UriBuilder
      * )
      *
      * @param array<mixed> $arguments arguments
-     * @param ActionRequest $currentRequest
      * @return array<mixed> arguments with namespace
      */
     protected function addNamespaceToArguments(array $arguments, ActionRequest $currentRequest)
@@ -470,7 +468,6 @@ class UriBuilder
      * Get the path of the argument namespaces of all parent requests.
      * Example: mainrequest.subrequest.subsubrequest
      *
-     * @param ActionRequest $request
      * @return string
      */
     protected function getRequestNamespacePath(ActionRequest $request): string

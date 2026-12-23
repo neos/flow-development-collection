@@ -32,10 +32,6 @@ class PrivilegePermissionResult
 
     /**
      * PrivilegePermissionResult constructor.
-     *
-     * @param int $denies
-     * @param int $grants
-     * @param int $abstains
      */
     public function __construct(int $denies = 0, int $grants = 0, int $abstains = 0)
     {

@@ -139,7 +139,6 @@ class ConsoleOutput
      *
      * @param array<mixed> $rows
      * @param ?array<mixed> $headers
-     * @param ?string $headerTitle
      */
     public function outputTable(array $rows, ?array $headers = null, ?string $headerTitle = null): void
     {
@@ -334,9 +333,6 @@ class ConsoleOutput
         $this->getProgressBar()->finish();
     }
 
-    /**
-     * @param OutputInterface $output
-     */
     public function setOutput(OutputInterface $output): void
     {
         $this->output = $output;
@@ -350,9 +346,6 @@ class ConsoleOutput
         return $this->output;
     }
 
-    /**
-     * @param InputInterface $input
-     */
     public function setInput(InputInterface $input): void
     {
         $this->input = $input;

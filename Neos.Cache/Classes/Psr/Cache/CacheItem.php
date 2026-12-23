@@ -47,8 +47,6 @@ class CacheItem implements CacheItemInterface
     /**
      * Construct item.
      *
-     * @param string $key
-     * @param bool $hit
      * @param mixed $value
      */
     public function __construct(string $key, bool $hit, $value = null)
@@ -86,7 +84,6 @@ class CacheItem implements CacheItemInterface
     }
 
     /**
-     * @param mixed $value
      * @return static
      */
     public function set(mixed $value): static
@@ -96,7 +93,6 @@ class CacheItem implements CacheItemInterface
     }
 
     /**
-     * @param ?\DateTimeInterface $expiration
      * @return static
      */
     public function expiresAt(?\DateTimeInterface $expiration): static
@@ -110,7 +106,6 @@ class CacheItem implements CacheItemInterface
     }
 
     /**
-     * @param \DateInterval|int|null $time
      * @return static
      */
     public function expiresAfter(int|\DateInterval|null $time): static

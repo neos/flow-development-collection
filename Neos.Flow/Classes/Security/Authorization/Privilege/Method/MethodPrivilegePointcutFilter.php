@@ -57,7 +57,6 @@ class MethodPrivilegePointcutFilter implements PointcutFilterInterface
     /**
      * This object is created very early so we can't rely on AOP for the property injection
      *
-     * @param ObjectManagerInterface $objectManager
      * @return void
      * @throws \Neos\Cache\Exception\NoSuchCacheException
      */
@@ -142,7 +141,6 @@ class MethodPrivilegePointcutFilter implements PointcutFilterInterface
     /**
      * This method is used to optimize the matching process.
      *
-     * @param ClassNameIndex $classNameIndex
      * @return ClassNameIndex
      */
     public function reduceTargetClassNames(ClassNameIndex $classNameIndex): ClassNameIndex
