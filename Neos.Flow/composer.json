@@ -47,7 +47,7 @@
         "doctrine/migrations": "^3.0",
         "doctrine/dbal": "^2.13",
         "doctrine/common": "^3.0.3",
-        "doctrine/annotations": "^1.12",
+        "doctrine/annotations": "^1.12 || ^2.0",
 
         "symfony/yaml": "^5.1||^6.0",
         "symfony/dom-crawler": "^5.1||^6.0",
