@@ -100,14 +100,23 @@ class Scripts
     }
 
     /**
+     * TODO: Remove with Neos 9.3, when it only supports doctrine/annotations 2.x
+     *
      * Register the class loader into the Doctrine AnnotationRegistry so
      * the DocParser is able to load annotation classes from packages.
+     *
+     * This is only needed for doctrine/annotations 1.x, version 2 relies
+     * on regular autoloading and has no registerLoader() method anymore.
      *
      * @param Bootstrap $bootstrap
      * @return void
      */
     public static function registerClassLoaderInAnnotationRegistry(Bootstrap $bootstrap)
     {
+        if (!method_exists(AnnotationRegistry::class, 'registerLoader')) {
+            return;
+        }
+
         AnnotationRegistry::registerLoader([$bootstrap->getEarlyInstance(\Composer\Autoload\ClassLoader::class), 'loadClass']);
         if (self::useClassLoader($bootstrap)) {
             AnnotationRegistry::registerLoader([$bootstrap->getEarlyInstance(ClassLoader::class), 'loadClass']);
