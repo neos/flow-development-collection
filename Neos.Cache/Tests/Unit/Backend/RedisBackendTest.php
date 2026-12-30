@@ -95,17 +95,80 @@ class RedisBackendTest extends BaseTestCase
             ->willReturn($this->redis);
 
         $this->redis->expects(self::once())
-            ->method('keys')
-            ->willReturn(['entry_1', 'entry_2']);
+            ->method('scan')
+            ->willReturnCallback(static function (&$cursor) {
+                $cursor = 0;
+                return ['d41d8cd98f00b204e9800998ecf8427e:Foo_Cache:entry:entry_1', 'd41d8cd98f00b204e9800998ecf8427e:Foo_Cache:entry:entry_2'];
+            });
 
         $this->redis->expects(self::exactly(2))
-            ->method('persist');
+            ->method('persist')
+            ->withConsecutive(
+                ['d41d8cd98f00b204e9800998ecf8427e:Foo_Cache:entry:entry_1'],
+                ['d41d8cd98f00b204e9800998ecf8427e:Foo_Cache:entry:entry_2']
+            );
 
         $this->redis->expects(self::once())
             ->method('set')
             ->with('d41d8cd98f00b204e9800998ecf8427e:Foo_Cache:frozen', true);
 
         $this->backend->freeze();
+    }
+
+    /**
+     * @test
+     */
+    public function freezeScansEntriesBeforeStartingTransaction(): void
+    {
+        $calls = [];
+        $this->redis->method('scan')
+            ->willReturnCallback(static function (&$cursor) use (&$calls) {
+                $calls[] = 'scan';
+                $cursor = 0;
+                return ['d41d8cd98f00b204e9800998ecf8427e:Foo_Cache:entry:entry_1'];
+            });
+        $this->redis->method('multi')
+            ->willReturnCallback(function () use (&$calls) {
+                $calls[] = 'multi';
+                return $this->redis;
+            });
+        $this->redis->method('exec')
+            ->willReturn($this->redis);
+
+        $this->backend->freeze();
+
+        self::assertSame(['scan', 'multi'], $calls);
+    }
+
+    /**
+     * @test
+     */
+    public function iteratingUsesScanUntilCursorIsZeroAndCanBeRewound(): void
+    {
+        $prefix = 'd41d8cd98f00b204e9800998ecf8427e:Foo_Cache:entry:';
+        $this->redis->method('scan')
+            ->willReturnCallback(static function (&$cursor) use ($prefix) {
+                if ($cursor === null) {
+                    $cursor = 42;
+                    return [$prefix . 'entry_1'];
+                }
+                $cursor = 0;
+                return [$prefix . 'entry_2'];
+            });
+        $this->redis->method('exists')->willReturn(true);
+        $this->redis->method('get')->willReturnArgument(0);
+
+        $firstRun = [];
+        foreach ($this->backend as $identifier => $data) {
+            $firstRun[] = $identifier;
+        }
+        $secondRun = [];
+        foreach ($this->backend as $identifier => $data) {
+            $secondRun[] = $identifier;
+        }
+
+        self::assertSame(['entry_1', 'entry_2'], $firstRun);
+        self::assertSame($firstRun, $secondRun);
     }
 
     /**
