@@ -78,6 +78,8 @@ class RedisBackend extends IndependentAbstractBackend implements TaggableBackend
 
     protected int $compressionLevel = 0;
 
+    protected bool $persistentConnection = false;
+
     /**
      * Redis allows a maximum of 1024 * 1024 parameters, but we use a lower limit to prevent long blocking calls.
      */
@@ -492,6 +494,16 @@ class RedisBackend extends IndependentAbstractBackend implements TaggableBackend
     }
 
     /**
+     * Sets whether a persistent connection (pconnect) to the Redis server should be used
+     *
+     * @api
+     */
+    public function setPersistentConnection(bool $persistentConnection): void
+    {
+        $this->persistentConnection = $persistentConnection;
+    }
+
+    /**
      * Sets the Maximum number of items for batch operations
      *
      * @api
@@ -536,7 +548,16 @@ class RedisBackend extends IndependentAbstractBackend implements TaggableBackend
         try {
             $connected = false;
             // keep the assignment above! the connect calls below leaves the variable undefined, if an error occurs.
-            if (str_starts_with($this->hostname, '/')) {
+            if ($this->persistentConnection) {
+                // persistent connections are shared within the PHP process and keep their selected database,
+                // so use a separate connection per database
+                $persistentId = 'neos_cache_db' . $this->database;
+                if (str_starts_with($this->hostname, '/')) {
+                    $connected = $redis->pconnect($this->hostname, 0, 0, $persistentId);
+                } else {
+                    $connected = $redis->pconnect($this->hostname, $this->port, 0, $persistentId);
+                }
+            } elseif (str_starts_with($this->hostname, '/')) {
                 // if the "hostname" starts with a slash, assume it's a socket and omit port.
                 $connected = $redis->connect($this->hostname);
             } else {
