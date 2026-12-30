@@ -195,6 +195,18 @@ class CommandController implements CommandControllerInterface
             }
             $argument->setValue($argumentValue);
         }
+
+        $validationResults = $this->arguments->getValidationResults();
+        if ($validationResults->hasErrors()) {
+            $errorMessages = [];
+            foreach ($validationResults->getFlattenedErrors() as $argumentPath => $errors) {
+                foreach ($errors as $error) {
+                    $errorMessages[] = sprintf('Argument "%s": %s', $argumentPath, $error->render());
+                }
+            }
+            $exception = new CommandException(implode(PHP_EOL, $errorMessages), 1798617868);
+            $this->forward('error', HelpCommandController::class, ['exception' => $exception]);
+        }
     }
 
     /**

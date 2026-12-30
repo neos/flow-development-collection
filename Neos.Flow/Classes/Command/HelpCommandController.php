@@ -20,6 +20,7 @@ use Neos\Flow\Mvc\Exception\AmbiguousCommandIdentifierException;
 use Neos\Flow\Mvc\Exception\CommandException;
 use Neos\Flow\Package\PackageManager;
 use Neos\Flow\Mvc\Exception\StopActionException;
+use Symfony\Component\Console\Formatter\OutputFormatter;
 
 /**
  * A Command Controller which provides help for available commands
@@ -254,7 +255,7 @@ class HelpCommandController extends CommandController
      */
     public function errorCommand(CommandException $exception)
     {
-        $this->outputLine('<error>%s</error>', [$exception->getMessage()]);
+        $this->outputLine('<error>%s</error>', [OutputFormatter::escape($exception->getMessage())]);
         if ($exception instanceof AmbiguousCommandIdentifierException) {
             $this->outputLine('Please specify the complete command identifier. Matched commands:');
             $this->displayShortHelpForCommands($exception->getMatchingCommands());
