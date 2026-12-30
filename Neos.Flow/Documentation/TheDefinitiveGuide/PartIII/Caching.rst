@@ -586,6 +586,14 @@ Options
 |                  | calls to Redis to be processed  |           |           |           |
 |                  | between each batch.             |           |           |           |
 +------------------+---------------------------------+-----------+-----------+-----------+
+| persistent\      | Use a persistent connection     | No        | boolean   | false     |
+| Connection       | (``pconnect``) which is reused  |           |           |           |
+|                  | across requests handled by the  |           |           |           |
+|                  | same PHP process instead of     |           |           |           |
+|                  | opening a new connection per    |           |           |           |
+|                  | request. A separate connection  |           |           |           |
+|                  | is kept per database.           |           |           |           |
++------------------+---------------------------------+-----------+-----------+-----------+
 
 Neos\\Cache\\Backend\\MemcachedBackend
 --------------------------------------

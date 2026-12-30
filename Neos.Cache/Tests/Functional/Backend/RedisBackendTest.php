@@ -93,6 +93,21 @@ class RedisBackendTest extends BaseTestCase
     /**
      * @test
      */
+    public function persistentConnectionCanBeUsed()
+    {
+        $backend = new RedisBackend(
+            new EnvironmentConfiguration('Redis a wonderful color Testing', '/some/path', PHP_MAXPATHLEN),
+            ['hostname' => '127.0.0.1', 'database' => 0, 'persistentConnection' => true]
+        );
+        $backend->setCache($this->cache);
+
+        $backend->set('some_entry', 'foo');
+        self::assertEquals('foo', $this->backend->get('some_entry'));
+    }
+
+    /**
+     * @test
+     */
     public function setAddsTags()
     {
         $this->backend->set('some_entry', 'foo', ['tag1', 'tag2']);

@@ -57,6 +57,11 @@ class RedisBackend extends IndependentAbstractBackend implements TaggableBackend
     public const MIN_REDIS_VERSION = '6.0.0';
 
     /**
+     * Number of keys Redis should inspect per SCAN call when iterating over entries
+     */
+    private const SCAN_COUNT = 1000;
+
+    /**
      * @var \Redis
      */
     protected $redis;
@@ -73,13 +78,15 @@ class RedisBackend extends IndependentAbstractBackend implements TaggableBackend
 
     protected int $compressionLevel = 0;
 
+    protected bool $persistentConnection = false;
+
     /**
      * Redis allows a maximum of 1024 * 1024 parameters, but we use a lower limit to prevent long blocking calls.
      */
     protected int $batchSize = 100000;
 
     /**
-     * @var \ArrayIterator|null
+     * @var \Iterator<string>|null
      */
     private $entryIterator;
 
@@ -400,6 +407,8 @@ class RedisBackend extends IndependentAbstractBackend implements TaggableBackend
      */
     public function rewind(): void
     {
+        // the entry iterator is a generator which cannot be rewound once started, so start a new SCAN
+        $this->entryIterator = null;
         $this->getEntryIterator()->rewind();
     }
 
@@ -420,9 +429,10 @@ class RedisBackend extends IndependentAbstractBackend implements TaggableBackend
             throw new \RuntimeException(sprintf('Cannot add or modify cache entry because the backend of cache "%s" is frozen.', $this->cacheIdentifier), 1323344192);
         }
         do {
-            $iterator = $this->getEntryIterator();
+            // collect identifiers before MULTI, as SCAN commands would otherwise be queued in the transaction
+            $entryIdentifiers = iterator_to_array($this->scanEntryIdentifiers(), false);
             $this->redis->multi();
-            foreach ($iterator as $entryIdentifier) {
+            foreach ($entryIdentifiers as $entryIdentifier) {
                 $this->redis->persist($this->getPrefixedIdentifier('entry:' . $entryIdentifier));
             }
             /** @var array|bool $result */
@@ -484,6 +494,16 @@ class RedisBackend extends IndependentAbstractBackend implements TaggableBackend
     }
 
     /**
+     * Sets whether a persistent connection (pconnect) to the Redis server should be used
+     *
+     * @api
+     */
+    public function setPersistentConnection(bool $persistentConnection): void
+    {
+        $this->persistentConnection = $persistentConnection;
+    }
+
+    /**
      * Sets the Maximum number of items for batch operations
      *
      * @api
@@ -528,7 +548,16 @@ class RedisBackend extends IndependentAbstractBackend implements TaggableBackend
         try {
             $connected = false;
             // keep the assignment above! the connect calls below leaves the variable undefined, if an error occurs.
-            if (str_starts_with($this->hostname, '/')) {
+            if ($this->persistentConnection) {
+                // persistent connections are shared within the PHP process and keep their selected database,
+                // so use a separate connection per database
+                $persistentId = 'neos_cache_db' . $this->database;
+                if (str_starts_with($this->hostname, '/')) {
+                    $connected = $redis->pconnect($this->hostname, 0, 0, $persistentId);
+                } else {
+                    $connected = $redis->pconnect($this->hostname, $this->port, 0, $persistentId);
+                }
+            } elseif (str_starts_with($this->hostname, '/')) {
                 // if the "hostname" starts with a slash, assume it's a socket and omit port.
                 $connected = $redis->connect($this->hostname);
             } else {
@@ -597,16 +626,31 @@ class RedisBackend extends IndependentAbstractBackend implements TaggableBackend
     private function getEntryIterator(): \Iterator
     {
         if (!$this->entryIterator) {
-            $prefix = $this->getPrefixedIdentifier('entry:');
-            $prefixLength = strlen($prefix);
-            $keys = $this->redis->keys($prefix . '*');
-            if (is_array($keys)) {
-                $entryIdentifiers = array_map(static fn (string $key) => substr($key, $prefixLength), $keys);
-            } else {
-                $entryIdentifiers = [];
-            }
-            $this->entryIterator = new \ArrayIterator($entryIdentifiers);
+            $this->entryIterator = $this->scanEntryIdentifiers();
         }
         return $this->entryIterator;
+    }
+
+    /**
+     * Lazily iterates over all entry identifiers using SCAN, which, unlike KEYS, does not block the Redis server
+     *
+     * Note: SCAN may return a key more than once.
+     *
+     * @return \Generator<string>
+     */
+    private function scanEntryIdentifiers(): \Generator
+    {
+        $prefix = $this->getPrefixedIdentifier('entry:');
+        $prefixLength = strlen($prefix);
+        $cursor = null;
+        do {
+            $keys = $this->redis->scan($cursor, $prefix . '*', self::SCAN_COUNT);
+            if (!is_array($keys)) {
+                break;
+            }
+            foreach ($keys as $key) {
+                yield substr($key, $prefixLength);
+            }
+        } while ($cursor !== 0);
     }
 }
