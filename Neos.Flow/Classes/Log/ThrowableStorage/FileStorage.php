@@ -3,6 +3,7 @@ namespace Neos\Flow\Log\ThrowableStorage;
 
 use Neos\Flow\Annotations as Flow;
 use Neos\Flow\Core\Bootstrap;
+use Neos\Flow\Error as FlowError;
 use Neos\Flow\Error\Debugger;
 use Neos\Flow\Http\Helper\RequestInformationHelper;
 use Neos\Flow\Http\HttpRequestHandlerInterface;
@@ -274,7 +275,11 @@ class FileStorage implements ThrowableStorageInterface
             $iterator = new \DirectoryIterator($this->storagePath);
             foreach ($iterator as $directoryEntry) {
                 if ($directoryEntry->isFile() && $directoryEntry->getCTime() < $cutoffTime) {
-                    unlink($directoryEntry->getRealPath());
+                    try {
+                        unlink($directoryEntry->getRealPath());
+                    } catch (FlowError\Exception) {
+                        return; // race condition, another process is cleaning up
+                    }
                 }
             }
         }
@@ -287,7 +292,11 @@ class FileStorage implements ThrowableStorageInterface
                 $dumpsToRemove = array_slice($existingDumps, 0, $existingDumpsCount - $this->maximumThrowableDumpCount);
 
                 foreach ($dumpsToRemove as $dumpToRemove) {
-                    unlink($dumpToRemove);
+                    try {
+                        unlink($dumpToRemove);
+                    } catch (FlowError\Exception) {
+                        return; // race condition, another process is cleaning up
+                    }
                 }
             }
         }
